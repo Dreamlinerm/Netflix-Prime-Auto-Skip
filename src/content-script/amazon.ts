@@ -47,6 +47,13 @@ if (isPrimeVideo) {
 async function startAmazon() {
 	await promise
 	logStartOfAddon()
+	setInterval(() => {
+		const video = document.querySelector(AmazonVideoClass) as HTMLVideoElement | null
+		const adTimer = document.querySelector(".dv-player-fullscreen .atvwebplayersdk-ad-timer-remaining-time")
+		if (video && !adTimer?.checkVisibility() && video.playbackRate !== videoSpeed.value) {
+			video.playbackRate = videoSpeed.value
+		}
+	}, 200)
 	if (settings.value?.Video?.doubleClick) Amazon_doubleClick()
 	if (settings.value.Amazon?.speedSlider) Amazon_SpeedKeyboard()
 	AmazonObserver.observe(document, config)
@@ -239,33 +246,6 @@ async function Amazon_SpeedSlider(video: HTMLVideoElement) {
 					AmazonSliderContainerStyle,
 					nextEpisodeButton ?? pauseButton,
 				)
-			}
-		} else {
-			// need to resync the slider with the video sometimes
-			const speed = document.querySelector(".dv-player-fullscreen #videoSpeed") as HTMLElement
-			if (speed) {
-				if (
-					nextEpisodePosition &&
-					(alreadySlider.parentElement !== nextEpisodePosition || speed.parentElement !== nextEpisodePosition)
-				) {
-					nextEpisodePosition.prepend(alreadySlider, speed)
-				}
-				speed.onclick = function () {
-					alreadySlider.style.display = alreadySlider.style.display === "block" ? "none" : "block"
-				}
-				watch(videoSpeed, (newValue) => {
-					speed.textContent = newValue.toFixed(1) + "x"
-					alreadySlider.value = (newValue * 10).toString()
-				})
-			}
-			if (video.playbackRate != parseFloat(alreadySlider.value) / 10) {
-				video.playbackRate = parseFloat(alreadySlider.value) / 10
-			}
-			alreadySlider.oninput = function () {
-				const sliderValue = parseFloat(alreadySlider.value) / 10
-				if (speed) speed.textContent = sliderValue.toFixed(1) + "x"
-				video.playbackRate = sliderValue
-				videoSpeed.value = sliderValue
 			}
 		}
 	}

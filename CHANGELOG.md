@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.1.112
+
+- Amazon: fix bug blackscreen when going to next episode.
+
 # 1.1.111
 
 - Paramount: rm feature: not necessary if change firefox setting
