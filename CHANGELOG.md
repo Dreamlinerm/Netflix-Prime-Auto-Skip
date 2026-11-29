@@ -5,6 +5,7 @@
 - Amazon: new feature "Always use default audio track": Prevents your last audio language from carrying over to the next title.
 - Amazon: fix bug blackscreen when going to next episode.
 - Netflix: improve auto pick profile.
+- Crunchyroll: fix bug in release calendar, if the release time is in the past, but on the current weekday.
 - Add Traditional Chinese (zh_TW) language support.
 
 # 1.1.111
