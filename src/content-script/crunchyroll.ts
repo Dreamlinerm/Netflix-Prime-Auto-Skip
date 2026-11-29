@@ -560,6 +560,12 @@ export function isCalendarReleaseUpcoming(time: string, now = new Date()) {
 	return release.getHours() * 60 + release.getMinutes() > now.getHours() * 60 + now.getMinutes()
 }
 
+function isCalendarReleasePastOnCurrentWeekday(time: string, now: Date) {
+	const release = new Date(time)
+	if (Number.isNaN(release.getTime()) || release.getDay() !== now.getDay()) return false
+	return release.getHours() * 60 + release.getMinutes() <= now.getHours() * 60 + now.getMinutes()
+}
+
 export function isCalendarReleaseOnPastDay(time: string, columns: HTMLElement[], locale: string, now = new Date()) {
 	const releaseWeekday = new Date(time).getDay()
 	const currentColumnIndex = columns.findIndex((column) => {
@@ -612,6 +618,7 @@ export function mergeCalendarItems(
 		if (!item.href || !item.name) return false
 		const alreadyShown = isCalendarReleaseAlreadyShown(item.name, shownTitles, locale)
 		if (isCalendarReleaseOnPastDay(item.time, columns, locale, now)) return alreadyShown
+		if (isCalendarReleasePastOnCurrentWeekday(item.time, now)) return true
 		return isCalendarReleaseUpcoming(item.time, now) && !alreadyShown
 	})
 	const itemsByKey = new Map<string, CrunchyList[number]>()

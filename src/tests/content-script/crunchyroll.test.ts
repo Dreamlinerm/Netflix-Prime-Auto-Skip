@@ -174,6 +174,30 @@ describe("release calendar", () => {
 		expect(shouldDisplaySavedCalendarItem(upcoming, new Set(), columns, "en", now)).toBe(true)
 	})
 
+	it("retains an aired Sunday show until the calendar rolls over, even when it is no longer listed", () => {
+		const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+		const columns = weekdays.map((weekday) => {
+			const column = document.createElement("section")
+			column.innerHTML = `<span class="day-weekday">${weekday}</span>`
+			return column
+		})
+		const lastSunday = new Date(2026, 10, 22, 10, 0).toISOString()
+		const savedShow = {
+			href: "https://www.crunchyroll.com/series/sunday-show",
+			name: "Sunday Show",
+			time: lastSunday,
+		}
+		const sundayAfterAirtime = new Date(2026, 10, 29, 12, 0)
+		const nextMonday = new Date(2026, 10, 30, 12, 0)
+
+		const retained = mergeCalendarItems([savedShow], [], new Set(), columns, "en", sundayAfterAirtime)
+		expect(retained).toEqual([savedShow])
+		expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", sundayAfterAirtime)).toBe(
+			false,
+		)
+		expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", nextMonday)).toBe(true)
+	})
+
 	it("matches already shown releases by show title, regardless of URL or airtime", () => {
 		const shownTitles = new Set(["My Hero Academia"])
 
