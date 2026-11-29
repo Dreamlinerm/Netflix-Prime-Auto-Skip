@@ -113,7 +113,7 @@ export const defaultSettings = {
 		xray: true,
 		improveUI: true,
 		hideTitles: true,
-		defaultAudioTrack: false,
+		defaultAudioTrack: true,
 	},
 	Netflix: {
 		skipIntro: true,
