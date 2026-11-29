@@ -1,12 +1,3 @@
-Desteklenen Akış Hizmetleri:
-
-  • Netflix
-  • Prime Video
-  • Disney+ (Hotstar, STAR+)
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
-
 ✨ Özellikler
 
 Ayarlar'da hangi özelliklerin etkinleştirileceğini özelleştirebilirsiniz.
@@ -44,7 +35,6 @@ Platform-Belirli Özellikler:
       • Son kullandığınız profili otomatik olarak hatırlar ve seçer
       • Kullanılabilir olması için yayın takvimine filtreler ekler
       • Video boyutu tüm pencereye genişletildi
-      • Sayısal tuş takımını devre dışı bırak
 
 Masaüstü modunda Android Desteği:
 

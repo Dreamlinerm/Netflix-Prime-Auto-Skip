@@ -1,13 +1,4 @@
-Serviços de streaming suportados:
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
-Caraterísticas
+✨ Caraterísticas
 
 Pode personalizar as funcionalidades que estão activadas nas Definições.
 

@@ -1,12 +1,3 @@
-支持流媒体服务：
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
 ✨功能
 
 您可以在设置中自定义启用哪些功能。

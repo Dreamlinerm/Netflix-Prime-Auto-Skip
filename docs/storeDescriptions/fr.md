@@ -1,12 +1,3 @@
-Services de streaming pris en charge :
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
 ✨ Caractéristiques
 
 Vous pouvez personnaliser les fonctionnalités activées dans les paramètres.

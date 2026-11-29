@@ -1,12 +1,3 @@
-Obsługiwane usługi przesyłania strumieniowego:
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
 ✨ Funkcje
 
 Możesz dostosować, które funkcje są włączone w Ustawieniach.

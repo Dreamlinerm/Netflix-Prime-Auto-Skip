@@ -1,12 +1,3 @@
-Desteklenen Akış Hizmetleri:
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
 ✨ Özellikler
 
 Ayarlar'da hangi özelliklerin etkinleştirileceğini özelleştirebilirsiniz.

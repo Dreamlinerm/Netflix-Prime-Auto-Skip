@@ -1,12 +1,3 @@
-Servicios de streaming compatibles:
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
 ✨ Características
 
 Puede personalizar las funciones que se activan en los Ajustes.

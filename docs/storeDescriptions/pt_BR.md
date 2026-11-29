@@ -1,12 +1,3 @@
-Serviços de streaming suportados:
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
 ✨ Recursos
 
 Você pode personalizar quais recursos estão ativados em Configurações.

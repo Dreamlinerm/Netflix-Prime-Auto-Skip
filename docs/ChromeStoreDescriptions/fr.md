@@ -1,12 +1,3 @@
-Services de streaming pris en charge :
-
-  • Netflix
-  • Prime Video
-  • Disney+ (Hotstar, STAR+)
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
-
 ✨ Caractéristiques
 
 Vous pouvez personnaliser les fonctionnalités activées dans les paramètres.
@@ -44,7 +35,6 @@ Platforme-Caractéristiques spécifiques:
       • Rappelle et sélectionne automatiquement votre dernier profil utilisé
       • Ajoute des filtres au calendrier des sorties, pour qu'il soit utilisable
       • La taille de la vidéo est étendue à l'ensemble de la fenêtre
-      • Désactive le pavé numérique
 
 Support Android en mode bureau:
 

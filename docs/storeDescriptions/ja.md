@@ -1,12 +1,3 @@
-対応ストリーミング・サービス：
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
 ✨特徴
 
 どの機能を有効にするかは設定でカスタマイズできます

@@ -1,12 +1,3 @@
-Streamingtjänster som stöds:
-
-  • Netflix
-  • Prime Video
-  • Disney+ (Hotstar, STAR+)
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
-
 ✨ Funktioner
 
 Du kan anpassa vilka funktioner som ska aktiveras i Inställningar.

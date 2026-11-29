@@ -1,12 +1,3 @@
-지원되는 스트리밍 서비스:
-
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
-
 ✨ 기능
 
 설정에서 어떤 기능을 활성화할지 사용자 지정할 수 있습니다.
