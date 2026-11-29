@@ -56,8 +56,7 @@ async function startNetflix() {
 	if (settings.value.Netflix?.speedSlider) Netflix_SpeedKeyboard()
 	NetflixObserver.observe(document, config)
 	if (settings.value.Netflix?.profile) {
-		// 100ms timeout wait for page to be loaded.
-		setTimeout(() => AutoPickProfile(), 500)
+		Netflix_WaitForProfileButton()
 	}
 }
 
@@ -144,19 +143,48 @@ function Netflix_profile() {
 		console.log("Profile switched to", currentProfileName, currentProfilePicture)
 	}
 }
+// to test delete cookie profilesNewSession
 function AutoPickProfile() {
 	// if the user is not on the profile selection page, we don't need to pick a profile
 	if (globalThis.location.pathname.includes("ManageProfiles")) return
-	const profileButtons = document.querySelectorAll("button[data-uia*='profile-selector']") as NodeListOf<HTMLElement>
-	profileButtons.forEach((button) => {
-		if (button.textContent === settings.value.General.profileName) {
-			settings.value.General.profilePicture = (button?.firstChild?.firstChild as HTMLImageElement)?.src
-			button.click()
-			console.log("Profile automatically chosen:", settings.value.General.profileName)
-			settings.value.Statistics.SegmentsSkipped++
-			sendMessage("increaseBadge", {}, "background")
+	const button = Netflix_FindProfileButton()
+	if (!button || button.disabled) return
+	const profileName = settings.value.General.profileName
+	const profilePicture = button.querySelector("img")?.src
+	if (profilePicture) settings.value.General.profilePicture = profilePicture
+	button.click()
+	console.log("Profile automatically chosen:", profileName)
+	settings.value.Statistics.SegmentsSkipped++
+	sendMessage("increaseBadge", {}, "background")
+}
+function Netflix_FindProfileButton() {
+	const profileName = settings.value.General.profileName
+	if (!profileName) return
+	return Array.from(document.querySelectorAll<HTMLButtonElement>("button[data-uia*='profile-selector']")).find(
+		(profileButton) => profileButton.textContent?.trim() === profileName,
+	)
+}
+function Netflix_WaitForProfileButton() {
+	let previousButton: HTMLButtonElement | null = null
+	let attempts = 0
+	const pickInterval = setInterval(() => {
+		attempts++
+		if (globalThis.location.pathname.includes("ManageProfiles") || attempts >= 50) {
+			clearInterval(pickInterval)
+			return
 		}
-	})
+		const button = Netflix_FindProfileButton()
+		if (!button) {
+			previousButton = null
+			return
+		}
+		if (button !== previousButton || button.disabled) {
+			previousButton = button
+			return
+		}
+		clearInterval(pickInterval)
+		AutoPickProfile()
+	}, 100)
 }
 function Netflix_General(selector: string, name: string, incBadge = true) {
 	const button = document.querySelector(selector) as HTMLElement

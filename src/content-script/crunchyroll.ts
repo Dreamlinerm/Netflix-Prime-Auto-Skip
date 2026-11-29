@@ -287,7 +287,7 @@ async function Crunchyroll_bigPlayerStyle() {
 	// keep the header above the player in normal flow (not sticky/overlayed)
 	const style = document.createElement("style")
 	style.id = styleId
-	let styles = /*css*/ `
+	const styles = /*css*/ `
       .video-player-wrapper{
 					max-height: calc(100vw / 1.7777);
           height: 100vh;
