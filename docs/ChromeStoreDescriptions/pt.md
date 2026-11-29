@@ -32,9 +32,9 @@ Plataforma-Caraterísticas específicas:
 
   • Amazon Prime Video:
       • Pula anúncios autopromocionais (para produções do Prime Video)
+      • Usar sempre a faixa de áudio padrão: evita que o último idioma de áudio seja levado para o título seguinte
       • Filtra o conteúdo pago (filmes, séries) da página inicial
       • Remove o efeito de desfoque ao passar o mouse sobre os vídeos
-      • Move a categoria "Continuar" para o topo da página
       • Oculte a visualização rápida do raio X em um vídeo
 
   • Disney+ (Hotstar, STAR+):

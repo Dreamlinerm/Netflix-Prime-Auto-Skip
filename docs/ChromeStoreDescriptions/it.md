@@ -33,9 +33,9 @@ Platform-Caratteristiche specifiche:
 
   • Amazon Prime Video:
       • Skipa gli annunci autopromozionali (per le produzioni Prime Video)
+      • Usa sempre la traccia audio predefinita: impedisce che l'ultima lingua audio venga riportata sul titolo successivo
       • Filtra i contenuti a pagamento (film, serie) dalla home page
       • Rimuove l'effetto sfocatura quando si passa il mouse sui video
-      • Sposta la categoria "Continua" all'inizio della pagina
       • Nascondere la visualizzazione rapida Xray su un video
 
   • Disney+ (Hotstar, STAR+):

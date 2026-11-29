@@ -31,9 +31,9 @@ Plattform-spezifische Funktionen:
 
 - Amazon Prime Video: 
     - Überspringt Eigenwerbung (für Prime Video-Produktionen)
+    - Immer die Standard-Tonspur verwenden: Verhindert, dass die zuletzt gewählte Audiosprache auf den nächsten Titel übertragen wird
     - Filtert kostenpflichtige Inhalte (Filme, Serien) auf der Startseite heraus
     - Entfernt den Unschärfe-Effekt, wenn man mit dem Mauszeiger über Videos fährt
-    - Verschiebt die Kategorie "Weiter" an den Anfang der Seite
     - Blenden Sie die Röntgenschnellansicht über einem Video aus
 
 - Disney+ (Hotstar, STAR+): 

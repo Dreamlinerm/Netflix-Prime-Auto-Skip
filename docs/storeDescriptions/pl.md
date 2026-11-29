@@ -32,9 +32,9 @@ Platforma-Cechy szczególne:
 
 - Amazon Prime Video:
     - Omija reklamy autopromocyjne (dla produkcji Prime Video)
+    - Zawsze używaj domyślnej ścieżki audio: zapobiega przeniesieniu ostatnio używanego języka audio do następnego tytułu
     - Filtruje płatne treści (filmy, seriale) ze strony głównej
     - Usuwa efekt rozmycia po najechaniu kursorem na filmy
-    - Przenosi kategorię "Kontynuuj" na górę strony
     - Ukryj szybki widok Xray nad filmem
 
 - Disney+ (Hotstar, STAR+):

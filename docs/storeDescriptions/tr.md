@@ -32,9 +32,9 @@ Platform-Belirli Özellikler:
 
 - Amazon Prime Video:
     - Kendini tanıtan reklamları atlar (Prime Video prodüksiyonları için)
+    - Her zaman varsayılan ses izini kullan: Son seçilen ses dilinin sonraki başlığa taşınmasını önler
     - Ana sayfadan ücretli içeriği (filmler, diziler) filtreler
     - Videoların üzerine gelindiğinde bulanıklaştırma efektini kaldırır
-    - "Devam" kategorisini sayfanın en üstüne taşır
     - Xray Hızlı Görünümünü bir video üzerinde gizleyin
 
 - Disney+ (Hotstar, STAR+):

@@ -32,9 +32,9 @@ Recursos específicos da plataforma:
 
   • Amazon Prime Video:
       • Ignora anúncios de autopromoção (para produções do Prime Video)
+      • Sempre usar a faixa de áudio padrão: evita que o último idioma de áudio seja levado para o próximo título
       • Filtra o conteúdo pago (filmes, séries) da página inicial
       • Remove o efeito de desfoque ao passar o mouse sobre os vídeos
-      • Move a categoria "Continuar" para o topo da página
       • Oculte a visualização rápida do raio X em um vídeo
 
   • Disney+ (Hotstar, STAR+):

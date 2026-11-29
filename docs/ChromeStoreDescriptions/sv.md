@@ -32,6 +32,7 @@ Platform-Specifika funktioner:
 
   • Amazon Prime Video:
       • Skippar självreklamerande annonser (för Prime Video-produktioner)
+      • Använd alltid standardljudspåret: förhindrar att ditt senaste ljudspråk följer med till nästa titel
       • Filtrerar bort betalt innehåll (filmer, serier) från startsidan
       • Tar bort oskärpeeffekten när du håller muspekaren över videoklipp
       • Flyttar kategorin "Fortsätt" till toppen av sidan
