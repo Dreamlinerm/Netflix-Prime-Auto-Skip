@@ -23,6 +23,20 @@ if (process.argv.length === 2) {
 			console.log(`Output: ${stdout}`)
 		},
 	)
+	exec(
+		"jsontt .translation/deepl.EN.json -m google2 -n google2 -fb yes -cl 3 -f en -t zh-TW",
+		(error, stdout, stderr) => {
+			if (error) {
+				console.error(`Error: ${error.message}`)
+				return
+			}
+			if (stderr) {
+				console.error(`Stderr: ${stderr}`)
+				return
+			}
+			console.log(`Output: ${stdout}`)
+		},
+	)
 }
 
 if (process.argv.length === 3) {
@@ -49,6 +63,20 @@ if (process.argv.length === 3) {
 				fs.writeFile(localeFilePath, JSON.stringify(newTranslation, null, 2), "utf8", function (err) {
 					if (err) return console.log(err)
 				})
+			})
+		})
+	})
+
+	fs.readFile(path.join(translationPath, "google2.zh-TW.json"), "utf8", function (err, newKeys) {
+		console.log("lang: zh-TW")
+		if (err) return console.log(err)
+
+		const localeFilePath = path.join(localesPath, "zh_TW.json")
+		fs.readFile(localeFilePath, "utf8", function (err, oldKeys) {
+			if (err) return console.log(err)
+			const newTranslation = { ...JSON.parse(oldKeys), ...JSON.parse(newKeys) }
+			fs.writeFile(localeFilePath, JSON.stringify(newTranslation, null, 2), "utf8", function (err) {
+				if (err) return console.log(err)
 			})
 		})
 	})

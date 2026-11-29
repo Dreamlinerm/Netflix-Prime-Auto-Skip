@@ -8,8 +8,14 @@ export function useLocale() {
 	browser.storage.local.get(localeKey).then(async (result) => {
 		if (result?.[localeKey] == undefined) {
 			// browser lang
+			const browserLocale = navigator.language.replace("-", "_")
 			const lang = navigator.language.split("-")[0]
-			defaultLocale = i18n?.global?.availableLocales?.includes(lang) ? lang : defaultLocale
+			const availableLocales = i18n?.global?.availableLocales
+			defaultLocale = availableLocales?.includes(browserLocale)
+				? browserLocale
+				: availableLocales?.includes(lang)
+					? lang
+					: defaultLocale
 			i18n.global.locale.value = defaultLocale
 		}
 	})
