@@ -148,5 +148,7 @@
   "exportHiddenTitlesDescription": "非表示のタイトルをJSONファイルとしてダウンロードすれば、別のブラウザにインポートできます。",
   "importHiddenTitles": "インポート",
   "importHiddenTitlesDescription": "別のブラウザからエクスポートしたJSONファイルから、非表示のタイトルをインポートします。既存の非表示のタイトルは保持されます。",
-  "importHiddenTitlesResult": "インポートが完了しました：{0}件のタイトルが追加され、{1}件はすでに非表示になっています。"
+  "importHiddenTitlesResult": "インポートが完了しました：{0}件のタイトルが追加され、{1}件はすでに非表示になっています。",
+  "defaultAudioTrackSwitch": "常にデフォルトのオーディオトラックを使用する",
+  "defaultAudioTrackDescription": "直前の音声言語が次のタイトルに引き継がれるのを防ぎます。"
 }

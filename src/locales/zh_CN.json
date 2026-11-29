@@ -148,5 +148,7 @@
   "exportHiddenTitlesDescription": "将您的隐藏标题下载为 JSON 文件，以便在其他浏览器中导入。",
   "importHiddenTitles": "导入",
   "importHiddenTitlesDescription": "从另一个浏览器导出的 JSON 文件中导入隐藏标题。现有的隐藏标题将被保留。",
-  "importHiddenTitlesResult": "导入完成：已添加 {0} 个标题，其中 {1} 个已被隐藏。"
+  "importHiddenTitlesResult": "导入完成：已添加 {0} 个标题，其中 {1} 个已被隐藏。",
+  "defaultAudioTrackSwitch": "始终使用默认音轨",
+  "defaultAudioTrackDescription": "防止上次使用的音频语言被带入下一个片段。"
 }

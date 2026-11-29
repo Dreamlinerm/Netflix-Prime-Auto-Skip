@@ -148,5 +148,7 @@
   "exportHiddenTitlesDescription": "숨겨진 제목을 JSON 파일로 다운로드하여 다른 브라우저에서 가져올 수 있습니다.",
   "importHiddenTitles": "가져오기",
   "importHiddenTitlesDescription": "다른 브라우저에서 내보낸 JSON 파일의 숨겨진 제목을 가져옵니다. 기존에 있던 숨겨진 제목은 그대로 유지됩니다.",
-  "importHiddenTitlesResult": "가져오기 완료: {0}개의 제목이 추가되었으며, {1}개는 이미 숨겨져 있습니다."
+  "importHiddenTitlesResult": "가져오기 완료: {0}개의 제목이 추가되었으며, {1}개는 이미 숨겨져 있습니다.",
+  "defaultAudioTrackSwitch": "항상 기본 오디오 트랙을 사용하십시오",
+  "defaultAudioTrackDescription": "마지막으로 재생한 오디오 언어가 다음 타이틀로 이어지는 것을 방지합니다."
 }

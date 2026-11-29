@@ -148,5 +148,7 @@
   "exportHiddenTitlesDescription": "Téléchargez vos titres cachés sous forme de fichier JSON, afin de pouvoir les importer sur un autre navigateur.",
   "importHiddenTitles": "Importer",
   "importHiddenTitlesDescription": "Importez des titres cachés à partir d'un fichier JSON exporté d'un autre navigateur. Les titres déjà cachés sont conservés.",
-  "importHiddenTitlesResult": "Importation terminée : {0} titre(s) ajouté(s), {1} déjà caché(s)."
+  "importHiddenTitlesResult": "Importation terminée : {0} titre(s) ajouté(s), {1} déjà caché(s).",
+  "defaultAudioTrackSwitch": "Toujours utiliser la piste audio par défaut",
+  "defaultAudioTrackDescription": "Empêche que la dernière langue audio sélectionnée ne soit conservée pour le titre suivant."
 }

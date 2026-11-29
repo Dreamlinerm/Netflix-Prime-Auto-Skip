@@ -151,5 +151,5 @@
   "importHiddenTitlesDescription": "Import hidden titles from a JSON file exported from another browser. Existing hidden titles are kept.",
   "importHiddenTitlesResult": "Import complete: {0} title(s) added, {1} already hidden.",
   "defaultAudioTrackSwitch": "Always use default audio track",
-  "defaultAudioTrackDescription": "Automatically switch to the default audio track for every video (original audio language usually)."
+  "defaultAudioTrackDescription": "Prevents your last audio language from carrying over to the next title."
 }

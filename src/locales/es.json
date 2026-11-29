@@ -148,5 +148,7 @@
   "exportHiddenTitlesDescription": "Descarga tus títulos ocultos en un archivo JSON para poder importarlos a otro navegador.",
   "importHiddenTitles": "Importar",
   "importHiddenTitlesDescription": "Importar títulos ocultos desde un archivo JSON exportado desde otro navegador. Se conservan los títulos ocultos ya existentes.",
-  "importHiddenTitlesResult": "Importación completada: se han añadido {0} títulos, {1} ya estaban ocultos."
+  "importHiddenTitlesResult": "Importación completada: se han añadido {0} títulos, {1} ya estaban ocultos.",
+  "defaultAudioTrackSwitch": "Utiliza siempre la pista de audio predeterminada",
+  "defaultAudioTrackDescription": "Evita que el último idioma de audio se mantenga en el siguiente título."
 }

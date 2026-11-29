@@ -148,5 +148,7 @@
   "exportHiddenTitlesDescription": "Gizli başlıklarınızı bir JSON dosyası olarak indirin; böylece bunları başka bir tarayıcıya aktarabilirsiniz.",
   "importHiddenTitles": "İthalat",
   "importHiddenTitlesDescription": "Başka bir tarayıcıdan dışa aktarılan bir JSON dosyasından gizli başlıkları içe aktarın. Mevcut gizli başlıklar korunur.",
-  "importHiddenTitlesResult": "İçe aktarma tamamlandı: {0} başlık eklendi, {1} zaten gizlenmişti."
+  "importHiddenTitlesResult": "İçe aktarma tamamlandı: {0} başlık eklendi, {1} zaten gizlenmişti.",
+  "defaultAudioTrackSwitch": "Her zaman varsayılan ses parçasını kullanın",
+  "defaultAudioTrackDescription": "En son kullandığınız ses dilinin bir sonraki başlığa aktarılmasını engeller."
 }

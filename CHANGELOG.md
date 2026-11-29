@@ -2,6 +2,7 @@
 
 # 1.1.112
 
+- Amazon: new feature "Always use default audio track": Prevents your last audio language from carrying over to the next title.
 - Amazon: fix bug blackscreen when going to next episode.
 
 # 1.1.111

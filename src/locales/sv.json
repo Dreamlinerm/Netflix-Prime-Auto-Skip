@@ -148,5 +148,7 @@
   "exportHiddenTitlesDescription": "Ladda ner dina dolda titlar som en JSON-fil så att du kan importera dem i en annan webbläsare.",
   "importHiddenTitles": "Importera",
   "importHiddenTitlesDescription": "Importera dolda rubriker från en JSON-fil som exporterats från en annan webbläsare. Befintliga dolda rubriker behålls.",
-  "importHiddenTitlesResult": "Importen är klar: {0} titel(er) har lagts till, {1} är redan dolda."
+  "importHiddenTitlesResult": "Importen är klar: {0} titel(er) har lagts till, {1} är redan dolda.",
+  "defaultAudioTrackSwitch": "Använd alltid standardljudspåret",
+  "defaultAudioTrackDescription": "Förhindrar att det senaste ljudspråket överförs till nästa titel."
 }

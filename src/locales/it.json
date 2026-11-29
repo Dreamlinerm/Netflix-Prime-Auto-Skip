@@ -148,5 +148,7 @@
   "exportHiddenTitlesDescription": "Scarica i tuoi titoli nascosti in un file JSON, in modo da poterli importare su un altro browser.",
   "importHiddenTitles": "Importa",
   "importHiddenTitlesDescription": "Importa i titoli nascosti da un file JSON esportato da un altro browser. I titoli nascosti già presenti vengono mantenuti.",
-  "importHiddenTitlesResult": "Importazione completata: {0} titoli aggiunti, {1} già nascosti."
+  "importHiddenTitlesResult": "Importazione completata: {0} titoli aggiunti, {1} già nascosti.",
+  "defaultAudioTrackSwitch": "Utilizzare sempre la traccia audio predefinita",
+  "defaultAudioTrackDescription": "Impedisce che la lingua audio dell'ultimo titolo venga mantenuta nel titolo successivo."
 }
