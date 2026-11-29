@@ -11,6 +11,7 @@ export type settingsType = {
 		xray: boolean
 		improveUI: boolean
 		hideTitles: boolean
+		defaultAudioTrack: boolean
 	}
 	Netflix: {
 		skipIntro: boolean
@@ -112,6 +113,7 @@ export const defaultSettings = {
 		xray: true,
 		improveUI: true,
 		hideTitles: true,
+		defaultAudioTrack: false,
 	},
 	Netflix: {
 		skipIntro: true,

@@ -1,5 +1,23 @@
 import { describe, it, expect } from "vitest"
-import { isStoreIconTitle, shouldRemoveWholePaidSection, shouldRunAmazonPaidFilter } from "../../content-script/amazon"
+import {
+	isStoreIconTitle,
+	shouldClearAmazonPreviousAudioTrack,
+	shouldRemoveWholePaidSection,
+	shouldRunAmazonPaidFilter,
+} from "../../content-script/amazon"
+
+describe("shouldClearAmazonPreviousAudioTrack", () => {
+	it("matches Prime Video and Amazon Video pages", () => {
+		expect(shouldClearAmazonPreviousAudioTrack("www.primevideo.com", "/storefront")).toBe(true)
+		expect(shouldClearAmazonPreviousAudioTrack("www.amazon.de", "/gp/video/watch")).toBe(true)
+	})
+
+	it("ignores non-video Amazon pages and unrelated hosts", () => {
+		expect(shouldClearAmazonPreviousAudioTrack("www.amazon.de", "/gp/bestsellers")).toBe(false)
+		expect(shouldClearAmazonPreviousAudioTrack("primevideo.com.example.org", "/storefront")).toBe(false)
+		expect(shouldClearAmazonPreviousAudioTrack("example.org", "/gp/video/watch")).toBe(false)
+	})
+})
 
 describe("shouldRunAmazonPaidFilter", () => {
 	it("matches storefront and browse urls", () => {

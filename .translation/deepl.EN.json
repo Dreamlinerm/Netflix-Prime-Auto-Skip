@@ -1,4 +1,4 @@
 {
-	"hideHeaderSwitch": "Hide Header on Player",
-	"hideHeaderDescription": "Also hides the Website header on the video player."
+	"defaultAudioTrackSwitch": "Always use default audio track",
+  "defaultAudioTrackDescription": "Automatically switch to the default audio track for every video (original audio language usually)."
 }

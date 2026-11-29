@@ -16,6 +16,7 @@ const videoSpeed: Ref<number> = ref(1)
 const initialUrl = globalThis.location.href
 const hostname = globalThis.location.hostname
 const title = document.title
+
 const isPrimeVideo = /amazon|primevideo/i.test(hostname) && (/video/i.test(title) || /video/i.test(initialUrl))
 const config = { attributes: true, childList: true, subtree: true }
 const AMAZON_PAID_CARD_SELECTOR = 'article[data-card-entitlement="Unentitled"]'
@@ -66,6 +67,7 @@ async function startAmazon() {
 	}
 	if (settings.value.Video?.userAgent && isMobile) Amazon_customizeMobileView()
 	if (settings.value.Amazon?.improveUI) Amazon_improveUI()
+	if (settings.value.Amazon?.defaultAudioTrack) Amazon_resetAudioTrackToDefault()
 }
 
 // #region Amazon
@@ -496,5 +498,19 @@ async function Amazon_improveUI() {
 			document.body.style.pointerEvents = "auto"
 		}, 400)
 	})
+}
+
+const AMAZON_PREVIOUS_AUDIO_TRACK_KEY = "websdk_previous_audio_track"
+async function Amazon_resetAudioTrackToDefault() {
+	if (typeof window !== "undefined") {
+		try {
+			window.localStorage.removeItem(AMAZON_PREVIOUS_AUDIO_TRACK_KEY)
+			settings.value.Statistics.SegmentsSkipped++
+			sendMessage("increaseBadge", {}, "background")
+			console.log("Cleared Prime Video's previous audio track preference")
+		} catch (error) {
+			console.error("Could not clear Prime Video's previous audio track preference", error)
+		}
+	}
 }
 // #endregion

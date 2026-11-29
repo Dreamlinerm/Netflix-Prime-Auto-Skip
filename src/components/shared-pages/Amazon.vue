@@ -45,11 +45,12 @@ const props = defineProps({
 	},
 })
 
-const settingsList: Array<"selfAd" | "filterPaid" | "xray" | "improveUI"> = [
+const settingsList: Array<"selfAd" | "filterPaid" | "xray" | "improveUI" | "defaultAudioTrack"> = [
 	"selfAd",
 	"filterPaid",
 	"xray",
 	"improveUI",
+	"defaultAudioTrack",
 ]
 </script>
 <style scoped></style>
