@@ -3,7 +3,7 @@
 
 # Streaming enhanced ![Project Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FDreamlinerm%2FNetflix-Prime-Auto-Skip%2Fmain%2Fpackage.json&query=version&label=Version)
 
-## Automatically skip Ads, Intros, Recaps, Credits, etc.
+## Automatically skip Ads, Intros, Recaps, Credits, etc
 
 <a href="https://addons.mozilla.org/firefox/addon/netflix-prime-auto-skip/">
 <img src="docs/Logos/firefox.svg" width="20px">
@@ -93,22 +93,6 @@ The DRM for each streaming service will be installed automatically when a video 
 
 We welcome contributions to the translation of the extension. If you're interested in helping us translate the extension to your language look [here](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/wiki/Add-or-Fix-Language-Localization).
 
-## ✨ Features
-
-Features in other supported languages:
-| [Deutsch](docs/storeDescriptions/de.md) |
-| [Français](docs/storeDescriptions/fr.md) |
-| [Español](docs/storeDescriptions/es.md) |
-| [Português](docs/storeDescriptions/pt.md) |
-| [Português (Brasil)](docs/storeDescriptions/pt_br.md) |
-| [Italiano](docs/storeDescriptions/it.md) |
-| [日本語](docs/storeDescriptions/ja.md) |
-| [Polski](docs/storeDescriptions/pl.md) |
-| [Svenska](docs/storeDescriptions/sv.md) |
-| [汉语](docs/storeDescriptions/zh_CN.md) |
-| [한국어](docs/storeDescriptions/ko.md) |
-| [Türkçe](docs/storeDescriptions/tr.md) |
-
 <!-- description -->
 
 ✨ Features
@@ -130,24 +114,24 @@ This extension enhances your streaming experience by automatically:
 Platform-Specific Features:
 
 - Netflix:
-    - Remembers and selects your last-used profile automatically
-    - Blocks the “Are you still watching?” inactivity warning
-    - Remove games from Netflix
+  - Remembers and selects your last-used profile automatically
+  - Blocks the “Are you still watching?” inactivity warning
+  - Remove games from Netflix
 
 - Amazon Prime Video:
-    - Skips self-promotional ads (for Prime Video productions)
-    - Always use the default audio track: Prevents your last audio language from carrying over to the next title
-    - Filters out paid content (movies, series) from the home page
-    - Hide the Xray Quick View over a video
-    - Removes the blur effect when hovering over videos
+  - Skips self-promotional ads (for Prime Video productions)
+  - Always use the default audio track: Prevents your last audio language from carrying over to the next title
+  - Filters out paid content (movies, series) from the home page
+  - Hide the Xray Quick View over a video
+  - Removes the blur effect when hovering over videos
 
 - Disney+ (Hotstar, STAR+):
-    - Skips self-promotional ads
+  - Skips self-promotional ads
 
 - Crunchyroll:
-    - Remembers and selects your last-used profile automatically
-    - Adds filters to the release calendar, so it is useable
-    - Video size expanded to entire window
+  - Remembers and selects your last-used profile automatically
+  - Adds filters to the release calendar, so it is useable
+  - Video size expanded to entire window
 
 Android Support in Desktop mode:
 
@@ -165,17 +149,35 @@ Broken Features:
 - Since I am a single developer, I may not be able to fix issues immediately. Please be patient and I will do my best to resolve them as soon as possible.
 
 ## ☔ Safe & Open Source
+
 This extension is open-source! Feel free to contribute or explore the code on [Github](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip).
 
 ## 💕 Enjoying Streaming enhanced?
+
 If you'd like to support further development, you can buy me a [coffee](https://github.com/sponsors/Dreamlinerm).
 If you’re enjoying the enhanced streaming experience, please consider leaving a 5-star review!
 
 ## Disclaimer
+
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll and HBO max are trademarks and the author of this addon is not affiliated with these companies.
 
-
 <!-- descriptionEnd -->
+
+## Languages
+
+Features in other supported languages:
+| [Deutsch](docs/storeDescriptions/de.md) |
+| [Français](docs/storeDescriptions/fr.md) |
+| [Español](docs/storeDescriptions/es.md) |
+| [Português](docs/storeDescriptions/pt.md) |
+| [Português (Brasil)](docs/storeDescriptions/pt_br.md) |
+| [Italiano](docs/storeDescriptions/it.md) |
+| [日本語](docs/storeDescriptions/ja.md) |
+| [Polski](docs/storeDescriptions/pl.md) |
+| [Svenska](docs/storeDescriptions/sv.md) |
+| [汉语](docs/storeDescriptions/zh_CN.md) |
+| [한국어](docs/storeDescriptions/ko.md) |
+| [Türkçe](docs/storeDescriptions/tr.md) |
 
 ### Skip Credits, Watch Credits
 
@@ -209,7 +211,7 @@ Skip Credits and Watch Credits are mutally exclusive, but you can turn both of t
 | ?        | don't know if necessary                               |
 | (Ublock) | blocked by Ublock Origin, but can be used as fallback |
 
-| Feature                    | Netflix | Prime Video | Disney+ (Hotstar, STAR+) | Crunchyroll          | HBO max    | Paramount+ |
+| Feature                    | Netflix | Prime Video | Disney+ | Crunchyroll          | HBO max    | Paramount+ |
 | -------------------------- | ------- | ----------- | ------------------------ | -------------------- | ---------- | ---------- |
 | Intro                      | ✅      | ✅          | ✅                       | ✅                   | ✅         | ✅         |
 | Recaps                     | ✅      | ✅          | ✅                       | ?                    | ✅         | ?          |
@@ -219,8 +221,8 @@ Skip Credits and Watch Credits are mutally exclusive, but you can turn both of t
 | Play on Fullscreen         | ✅      | ✅          | ✅                       | ✅                   | ✅         | ✅         |
 | fullscreen on double click | ➖      | ✅          | ➖                       | ✅                   | ✅         | ✅         |
 | Scroll for volume          | ✅      | ✅          | ✅                       | ✅                   | ❌         | ❌         |
-| TMDB Rating                | ✅      | ✅          | ✅                       | ❌(TODO: MAL rating) | ✅         | ✅         |
-| Hide Show button           | ✅      | ➖          | ✅                       | ❌                   | ❌         | ❌         |
+| TMDB Rating                | ✅      | ✅          | ✅                       | ✅(MAL) | ✅         | ✅         |
+| Hide Show button           | ✅      | ✅          | ✅                       | ❌                   | ❌         | ❌         |
 
 <details>
   <summary>Recap links for shows</summary>
