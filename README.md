@@ -54,7 +54,7 @@ The DRM for each streaming service will be installed automatically when a video 
 <table>
     <tr>
       <td align="center" valign="top" width="14.28%">
-        <img src="docs/Logos/Netflix.svg" width="20%">
+        <img src="docs/Logos/netflix.svg" width="20%">
         <img src="docs/Logos/prime-video.svg" width="10%" >
         <img src="docs/Logos/crunchyroll.svg" width="30%">
         <img src="docs/Logos/max.svg" width="20%">
