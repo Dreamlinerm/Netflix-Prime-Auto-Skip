@@ -54,11 +54,11 @@ The DRM for each streaming service will be installed automatically when a video 
 <table>
     <tr>
       <td align="center" valign="top" width="14.28%">
-        <img src="docs/Logos/Netflix.png" width="20%">
-        <img src="docs/Logos/prime%20video.png" width="20%" >
-        <img src="docs/Logos/crunchyroll.avif" width="20%">
-        <img src="docs/Logos/HBO-max.jpg" width="20%">
-        <img src="docs/Logos/disney-plus-logoBackground.jpeg" width="20%">
+        <img src="docs/Logos/Netflix.svg" width="20%">
+        <img src="docs/Logos/prime-video.svg" width="10%" >
+        <img src="docs/Logos/crunchyroll.svg" width="30%">
+        <img src="docs/Logos/max.svg" width="20%">
+        <img src="docs/Logos/disney.svg" width="20%">
         <img src="docs/Logos/Disney-Plus-HotstarBackground.webp" width="20%">
         <img src="docs/Logos/starplus.png" width="20%" style="background-color:white;">
       </td>
@@ -66,7 +66,7 @@ The DRM for each streaming service will be installed automatically when a video 
 </table>
 <details>
   <summary>The above table in markdown</summary>
-  
+
   | Netflix | Prime Video | Disney+ (Hotstar, STAR+) | Crunchyroll | HBO |
   | ------- | ----------- | ------------------------ | ----------- | --- |
   | ✅       | ✅           | ✅                        | ✅           | ✅   |
@@ -224,7 +224,7 @@ Skip Credits and Watch Credits are mutally exclusive, but you can turn both of t
 
 <details>
   <summary>Recap links for shows</summary>
-  
+
 | Feature | Netflix                                                    | Prime Video                                                      | Disney+ (Hotstar, STAR+)                                                                           |
 | ------- | ---------------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | Recaps  | [Outer Banks S2E1](https://www.netflix.com/watch/81274622) | [lucifer S3E3](https://www.amazon.de/gp/video/detail/B07FMF18GN) | [Criminal Minds S1E2](https://www.disneyplus.com/en-gb/video/efe020f1-7a23-42b5-a330-b193eef8531b) |
