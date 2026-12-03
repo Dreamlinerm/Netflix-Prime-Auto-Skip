@@ -74,5 +74,5 @@ export default {
 		128: "src/assets/Logo/NetflixAmazon Auto-Skip--128.png",
 		400: "src/assets/Logo/NetflixAmazon Auto-Skip--400.png",
 	},
-	homepage_url: "https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip",
+	homepage_url: "https://streaming.krebber.dev",
 } as ManifestV3Export
