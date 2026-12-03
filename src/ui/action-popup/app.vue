@@ -26,7 +26,7 @@ browser.tabs.query(query).then(callback)
 <template>
 	<div class="w-[470px] max-w-[470px] h-fit max-h-[700px]">
 		<AppHeader />
-		<div class="px-3 pt-3 pb-4">
+		<div class="px-3 pt-1 pb-3">
 			<div
 				v-if="isMobile"
 				class="setting-group mb-3"
@@ -49,6 +49,6 @@ h1 {
 	@apply text-lg;
 }
 .page-title {
-	@apply mb-2 gap-1;
+	@apply mb-2 gap-3;
 }
 </style>

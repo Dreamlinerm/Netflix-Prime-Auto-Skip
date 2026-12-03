@@ -37,7 +37,7 @@ watch(
 						<h2 class="title">
 							{{ $t("pageTitle") }}
 						</h2>
-						<p class="font text-base text-white">{{ version }}</p>
+						<p class="text-sm text-base-content/60">{{ version }}</p>
 					</div>
 				</div>
 			</div>
@@ -45,7 +45,7 @@ watch(
 				<RouterLink
 					to="/options-page/SharedSettings"
 					class="menuButton flex"
-					:class="hash.endsWith('SharedSettings') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('SharedSettings') ? 'active' : ''"
 					draggable="false"
 				>
 					<i-mdi-transit-connection-variant class="icon" />
@@ -56,13 +56,13 @@ watch(
 				<RouterLink
 					to="/options-page/Amazon"
 					class="menuButton flex"
-					:class="hash.endsWith('Amazon') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('Amazon') ? 'active' : ''"
 					draggable="false"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						viewBox="0 0 24 24"
-						class="icon text-primary-content"
+						class="icon"
 					>
 						<path
 							fill="currentColor"
@@ -74,7 +74,7 @@ watch(
 				<RouterLink
 					to="/options-page/Netflix"
 					class="menuButton flex"
-					:class="hash.endsWith('Netflix') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('Netflix') ? 'active' : ''"
 					draggable="false"
 				>
 					<i-mdi-netflix class="icon" />
@@ -83,7 +83,7 @@ watch(
 				<!-- <RouterLink
 					to="/options-page/Disney"
 					class="menuButton flex"
-					:class="hash.endsWith('Disney') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('Disney') ? 'active' : ''"
 					draggable="false"
 				>
 					<svg
@@ -91,7 +91,7 @@ watch(
 						viewBox="0 0 700 700"
 						width="700pt"
 						xmlns="http://www.w3.org/2000/svg"
-						class="icon text-primary-content"
+						class="icon"
 					>
 						<path
 							transform="matrix(.1 0 0 -.1 0 700)"
@@ -104,13 +104,13 @@ watch(
 				<RouterLink
 					to="/options-page/Crunchyroll"
 					class="menuButton flex"
-					:class="hash.endsWith('Crunchyroll') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('Crunchyroll') ? 'active' : ''"
 					draggable="false"
 				>
 					<svg
 						viewBox="1.8 1.581 247.263 220"
 						xmlns="http://www.w3.org/2000/svg"
-						class="icon text-primary-content"
+						class="icon"
 					>
 						<g>
 							<path
@@ -128,7 +128,7 @@ watch(
 				<RouterLink
 					to="/options-page/HiddenTitles"
 					class="menuButton flex"
-					:class="hash.endsWith('HiddenTitles') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('HiddenTitles') ? 'active' : ''"
 					draggable="false"
 				>
 					<i-mdi-eye-off-outline class="icon" />
@@ -137,7 +137,7 @@ watch(
 				<RouterLink
 					to="/options-page/Backup"
 					class="menuButton flex"
-					:class="hash.endsWith('Backup') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('Backup') ? 'active' : ''"
 					draggable="false"
 				>
 					<i-mdi-dots-horizontal class="icon" />
@@ -146,7 +146,7 @@ watch(
 				<RouterLink
 					to="/options-page/Statistics"
 					class="menuButton flex"
-					:class="hash.endsWith('Statistics') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('Statistics') ? 'active' : ''"
 					draggable="false"
 				>
 					<i-mdi-chart-bar class="icon" />
@@ -155,7 +155,7 @@ watch(
 				<RouterLink
 					to="/options-page/Changelog"
 					class="menuButton flex"
-					:class="hash.endsWith('Changelog') ? 'active' : 'bg-primary'"
+					:class="hash.endsWith('Changelog') ? 'active' : ''"
 					draggable="false"
 				>
 					<i-mdi-format-list-bulleted class="icon" />
@@ -163,7 +163,7 @@ watch(
 				</RouterLink>
 			</div>
 			<div class="mt-auto">
-				<div class="flex flex-col mb-2 MenuButtons">
+				<div class="flex flex-col gap-2 pt-4 pb-5 MenuButtons">
 					<a
 						target="_blank"
 						class="flex justify-center items-center flex-col text-center no-underline"
@@ -173,7 +173,7 @@ watch(
 								: 'https://chromewebstore.google.com/detail/netflixprime-auto-skip/akaimhgappllmlkadblbdknhbfghdgle'
 						"
 					>
-						<p class="text-base text-white">
+						<p class="text-sm text-base-content/60">
 							{{ $t("rateNow") }}
 						</p>
 						<img
@@ -187,7 +187,7 @@ watch(
 						/>
 					</a>
 					<a
-						class="btn btn-secondary rounded-2xl blueButtons m-[5px_15px]"
+						class="btn blueButtons rounded-xl"
 						:href="githubUrl"
 						target="_blank"
 					>
@@ -195,14 +195,11 @@ watch(
 						Github
 					</a>
 					<a
-						class="btn btn-secondary rounded-2xl blueButtons m-[5px_15px]"
+						class="btn btn-secondary blueButtons rounded-xl"
 						href="https://streaming.krebber.dev/donate"
 						target="_blank"
 					>
-						<i-mdi-gift
-							height="2rem"
-							width="2rem"
-						/>
+						<i-mdi-gift class="icon" />
 						{{ $t("donate") }}
 					</a>
 				</div>
@@ -224,19 +221,21 @@ watch(
 @import "@/assets/base.css";
 /* The side navigation menu */
 .sidenav {
-	@apply h-full bg-[#111] px-2.5 gap-3;
+	@apply h-full w-max min-w-68 shrink-0 gap-2 overflow-y-auto border-r border-base-content/10 bg-base-200/50 px-4;
+}
+.MenuButtons {
+	@apply gap-1.5;
 }
 .menuButton {
-	@apply rounded-[15px] m-[5px_15px] p-[13px_20px] max-w-[400px] no-underline whitespace-nowrap cursor-pointer text-primary-content text-[1.5rem] select-none items-center;
+	@apply items-center gap-3 rounded-xl bg-base-content/6 px-4 py-2.5 text-lg whitespace-nowrap text-base-content no-underline cursor-pointer select-none transition-colors;
 	/*TODO: change whitespace according language*/
 }
-/* When you mouse over the navigation links, change their color */
 .menuButton:hover {
-	background-color: #4d0000;
+	@apply bg-base-content/12;
 }
 /* current page: red icon on a dark red button */
 .menuButton.active {
-	@apply bg-netflix/15 text-white;
+	@apply bg-netflix/15;
 }
 .menuButton.active .icon {
 	@apply text-netflix;
@@ -245,16 +244,16 @@ watch(
 	font-size: inherit;
 }
 .sidenav .btn {
-	@apply h-12 text-xl leading-9;
+	@apply h-11 gap-2.5 text-base;
 }
 .IconBox {
-	@apply p-5;
+	@apply py-5;
 }
 .Logo {
-	@apply h-12;
+	@apply mr-2 h-11;
 }
 .title {
-	@apply py-0 text-white;
+	@apply py-0 text-lg text-base-content;
 }
 
 .content {
@@ -267,7 +266,7 @@ watch(
 }
 
 .icon {
-	@apply w-8 h-8 mx-1.5;
+	@apply h-6 w-6 shrink-0;
 }
 .wrapper {
 	@apply flex flex-row;
@@ -287,18 +286,18 @@ watch(
 	}
 }
 
-@media only screen and (max-height: 800px), only screen and (max-width: 1000px) {
+@media only screen and (max-height: 720px), only screen and (max-width: 1200px) {
 	.wrapper {
 		@apply flex flex-col;
 	}
 	.MenuButtons {
-		@apply flex-row justify-center;
+		@apply flex-row flex-wrap items-center justify-center py-1;
 	}
 	.menuButton {
-		@apply m-1.5 px-2.5 py-1.5;
+		@apply px-3 py-1.5 text-base;
 	}
 	.sidenav .blueButtons {
-		@apply mx-1.5 text-base;
+		@apply h-10;
 	}
 	body {
 		@apply flex-col;
@@ -310,7 +309,7 @@ watch(
 		@apply pt-2.5 flex-row;
 	}
 	.sidenav {
-		@apply h-auto block;
+		@apply block h-auto w-full min-w-0 overflow-visible border-r-0 border-b pb-2;
 	}
 }
 </style>
