@@ -8,3 +8,35 @@ paths:
 ---
 
 This project is a browser extension. Assume `npm run dev:firefox`, `npm run firefox`, and `npm run firefox-mcp` are already running. Use them directly with the firefox-mcp tools to test the extension and verify hot reload changes; do not start or restart these commands unless they stop or the task explicitly requires setup.
+
+## Build and hot reload
+
+- The `dev:firefox` watcher writes to `dist/firefox`. If the UI does not show a change, compare the timestamp of `dist/firefox/manifest.json` with the edited file: a template error (e.g. an unbalanced tag) leaves the old build in place.
+- Quick successive edits can leave new JS next to stale CSS. Touch the edited file to trigger a clean rebuild.
+- The watcher only scans `src/components` at startup. A new component renders empty until the watcher restarts, so import it explicitly (`import X from "@/components/X.vue"`).
+- `src/types/components.d.ts` is generated. Commit it together with added or removed components and icons.
+- Chrome is not part of the watcher. Run `npm run build:chrome` to update `dist/chrome`.
+
+## Testing with firefox-mcp
+
+- Send the first call alone: parallel first calls can race while connecting and fail.
+- Check `location.href` before trusting results, since another tab may be selected.
+- `select_page` does not work on `moz-extension://` tabs. Open the extension page with `navigate_page` or `new_page` instead. Get the current extension origin from `list_pages`.
+- After a rebuild, reload the page. If the tab was discarded, open a new one.
+- The popup redirects on load (to Shared Settings or the page of the active streaming service). Wait for that, then set `location.hash`, e.g. `#/action-popup/Netflix`.
+- Use iframes of the extension pages to check several pages and window sizes in one screenshot. Set `data-theme` on their `body` to check the light theme.
+- Do not change saved settings or the language while testing, or restore them afterwards.
+
+## UI conventions
+
+- `app.vue` of the options page sets the content width once (`advanced-page-container`). Pages must not set their own width.
+- Use `SettingItem` for setting rows inside a `setting-group` card, `SettingLabel` for labels and `HelpTip` for tooltips. `SettingItem` with `compact` is the popup variant. The components in `shared-pages` are used by both popup and options page.
+- Put element styles (`h1`, `p`, ...) in a CSS layer. Unlayered rules override Tailwind utilities.
+- Use theme colors (`base-content/10`, `base-200`) instead of `white/10` or fixed colors, so the light theme works.
+- Keep every popup page below 600px, the browser limit. The longest is Shared Settings (594px).
+- The popup needs `min-height: 0` on `html, body, #app`. Otherwise Chrome never shrinks it again after a tall page.
+- Labels vary a lot between languages. Check the longest ones: German, Polish, French and Brazilian Portuguese.
+
+## Checks
+
+- Run `npx prettier --check` and `npx eslint` on changed files.

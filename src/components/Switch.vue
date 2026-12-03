@@ -5,7 +5,7 @@
 			type="checkbox"
 			role="switch"
 			:aria-label="props.label"
-			@input="emit('update:modelValue', $event.target.checked)"
+			@input="emit('update:modelValue', ($event.target as HTMLInputElement).checked)"
 		/>
 		<span class="slider"></span>
 	</label>

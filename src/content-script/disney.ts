@@ -236,7 +236,7 @@ const DisneySliderStyle = "pointer-events: auto;background: rgb(221, 221, 221);d
 const DisneySpeedStyle = "height:20px;color:#f9f9f9;pointer-events: auto;padding: 0 5px;z-index:1000;"
 async function Disney_SpeedSlider(video: HTMLVideoElement) {
 	if (video) {
-		document.querySelector("pointer-actions")?.style?.setProperty("z-index", "0")
+		document.querySelector<HTMLElement>("pointer-actions")?.style?.setProperty("z-index", "0")
 		const disneyControls = document.querySelector("main-app-controls-overlay")?.shadowRoot
 		const alreadySlider: HTMLInputElement | null = disneyControls?.querySelector(
 			"#videoSpeedSlider",

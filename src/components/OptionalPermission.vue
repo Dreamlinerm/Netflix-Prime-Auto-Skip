@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-const optionalPermissions: string[] = ["tabs"]
-const unsetPermissions: Ref<string[]> = ref([])
+const optionalPermissions = ["tabs"] as const
+const unsetPermissions: Ref<Array<(typeof optionalPermissions)[number]>> = ref([])
 checkOptionalPermissions()
 async function checkOptionalPermissions() {
 	for (const permission of optionalPermissions) {

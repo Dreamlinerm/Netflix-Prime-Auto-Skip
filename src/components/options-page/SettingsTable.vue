@@ -347,13 +347,10 @@ const speedSlider = computed({
 })
 
 const showRating = computed({
-	// @ts-expect-error ?. handles the error
 	get: () => streamingServices.every((service) => settings.value[service]?.showRating ?? true),
 	set: (value) => {
 		streamingServices.forEach((service) => {
-			// @ts-expect-error ?. handles the error
 			if (settings.value[service]?.showRating !== undefined) {
-				// @ts-expect-error ?. handles the error
 				settings.value[service].showRating = value
 			}
 		})
