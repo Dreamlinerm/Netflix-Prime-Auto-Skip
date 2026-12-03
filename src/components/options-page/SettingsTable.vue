@@ -2,7 +2,7 @@
 	<table class="featureTable">
 		<thead>
 			<tr>
-				<th class="tooltip">{{ $t("feature") }}</th>
+				<th>{{ $t("feature") }}</th>
 				<th>{{ $t("shared") }}</th>
 				<th class="other">Netflix</th>
 				<th class="other">Prime</th>
@@ -516,7 +516,8 @@ const showRating = computed({
 	},
 })
 const hideTitles = computed({
-	get: () => settings.value?.Netflix.hideTitles && settings.value?.Amazon.hideTitles && settings.value?.Disney.hideTitles,
+	get: () =>
+		settings.value?.Netflix.hideTitles && settings.value?.Amazon.hideTitles && settings.value?.Disney.hideTitles,
 	set: (value) => {
 		settings.value.Netflix.hideTitles = settings.value.Amazon.hideTitles = settings.value.Disney.hideTitles = value
 	},
@@ -526,31 +527,48 @@ const hideTitles = computed({
 <style scoped>
 @reference "@/assets/base.css";
 table {
-	@apply border-[1px] border-solid border-primary-content;
+	@apply w-full table-fixed overflow-hidden rounded-xl border border-white/10 bg-base-200/70;
+	border-collapse: separate;
+	border-spacing: 0;
 }
 .featureTable tr *:nth-of-type(2) {
-	@apply border-r-[1px] border-primary-content;
+	@apply border-r border-white/10;
 }
 .featureTable tr td:nth-of-type(2) label {
-	margin-right: 20px;
+	@apply mx-auto;
 }
-.featureTable {
-	border-collapse: collapse;
+.featureTable th {
+	@apply bg-base-200/70 px-2 py-2 text-xs font-semibold leading-tight text-base-content/70;
 }
-th,
-td {
+.featureTable th:first-child {
+	@apply w-[25%] text-left;
+}
+.featureTable td {
+	@apply border-t border-white/10 px-2 py-1;
+}
+.featureTable th:not(:first-child),
+.featureTable td:not(:first-child) {
 	text-align: center;
+}
+.featureTable td:first-child {
+	@apply text-left;
+}
+.featureTable td:first-child p {
+	@apply text-sm leading-snug;
+}
+.featureTable td:first-child svg {
+	@apply shrink-0 text-base-content/50;
+}
+.featureTable tbody tr:last-child td {
+	@apply border-b-0;
 }
 p {
 	@apply m-0;
 }
 
 @media only screen and (max-width: 800px), only screen and (max-height: 600px) {
-	/* label {
-		transform: scale(0.8);
-	} */
-	.featureTable tr td:nth-of-type(2) label {
-		margin-right: unset;
+	.featureTable th:first-child {
+		@apply w-[45%];
 	}
 	.other {
 		display: none;

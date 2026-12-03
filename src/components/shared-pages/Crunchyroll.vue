@@ -5,75 +5,87 @@
 			{{ $t("pageSpecificTitle", ["Crunchyroll"]) }}
 		</h1>
 	</div>
-	<template
-		v-for="setting in settingsList"
-		:key="setting"
-	>
-		<div class="p-1 m-0 flex">
-			<div class="tooltip flex">
-				<p>{{ $t(setting + "Switch") }}</p>
-				<template v-if="!advancedSettings">
-					<i-mdi-help-circle height="1rem" />
-					<div
-						class="tooltip-content text-primary-content"
-						style="transform: unset; inset: auto auto var(--tt-off) 0%"
-					>
-						{{ $t(setting + "Description") }}
+	<div :class="advancedSettings ? 'advanced-settings-grid' : ''">
+		<template
+			v-for="setting in settingsList"
+			:key="setting"
+		>
+			<article :class="advancedSettings ? 'advanced-setting-card' : ''">
+				<div :class="advancedSettings ? 'advanced-setting-row' : 'p-1 m-0 flex'">
+					<div :class="advancedSettings ? '' : 'tooltip flex'">
+						<p :class="advancedSettings ? 'advanced-setting-title' : ''">
+							{{ $t(setting + "Switch") }}
+						</p>
+						<template v-if="!advancedSettings">
+							<i-mdi-help-circle height="1rem" />
+							<div
+								class="tooltip-content text-primary-content"
+								style="transform: unset; inset: auto auto var(--tt-off) 0%"
+							>
+								{{ $t(setting + "Description") }}
+							</div>
+						</template>
 					</div>
-				</template>
-			</div>
-			<Switch
-				v-model="settings.Crunchyroll[setting]"
-				class="ml-auto"
-			></Switch>
-		</div>
-		<template v-if="advancedSettings">
-			<p class="description">
-				{{ $t(setting + "Description") }}
-			</p>
-			<hr />
-		</template>
-	</template>
-	<div class="py-1 m-0 flex">
-		<p>{{ $t("user") + " " }}</p>
-		<img
-			style="margin-left: auto; height: 40px; border-radius: 4px; margin-right: 8px"
-			alt="profile"
-			:src="
-				settings.General.Crunchyroll_profilePicture
-					? settings.General.Crunchyroll_profilePicture
-					: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
-			"
-		/>
-	</div>
-	<hr v-if="advancedSettings" />
-	<div class="p-1 m-0 flex">
-		<div class="tooltip flex">
-			<p class="whitespace-nowrap mr-2">{{ $t("crunchyrollDelay") }}</p>
-			<template v-if="!advancedSettings">
-				<i-mdi-help-circle height="1rem" />
-				<div
-					class="tooltip-content text-primary-content"
-					style="transform: unset; inset: auto auto var(--tt-off) 0%"
-				>
-					{{ $t("crunchyrollDelayDescription") }}
+					<Switch
+						v-model="settings.Crunchyroll[setting]"
+						:class="advancedSettings ? '' : 'ml-auto'"
+					></Switch>
 				</div>
-			</template>
-		</div>
-		<input
-			v-model="settings.General.Crunchyroll_skipTimeout"
-			type="number"
-			class="w-full p-1 m-0 input border-inherit"
-			min="0"
-			@change="setTimeout(($event.target as HTMLInputElement).value)"
-		/>
+				<p
+					v-if="advancedSettings"
+					class="advanced-setting-description"
+				>
+					{{ $t(setting + "Description") }}
+				</p>
+			</article>
+		</template>
+		<article :class="advancedSettings ? 'advanced-setting-card' : ''">
+			<div :class="advancedSettings ? 'advanced-setting-row' : 'py-1 m-0 flex'">
+				<p :class="advancedSettings ? 'advanced-setting-title' : ''">{{ $t("user") + " " }}</p>
+				<img
+					:class="advancedSettings ? 'h-10 w-10 rounded-lg object-cover' : ''"
+					alt="profile"
+					:src="
+						settings.General.Crunchyroll_profilePicture
+							? settings.General.Crunchyroll_profilePicture
+							: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
+					"
+					style="margin-left: auto; height: 40px; border-radius: 4px; margin-right: 8px"
+				/>
+			</div>
+		</article>
+		<article :class="advancedSettings ? 'advanced-setting-card' : ''">
+			<div :class="advancedSettings ? 'advanced-setting-row' : 'p-1 m-0 flex'">
+				<div :class="advancedSettings ? '' : 'tooltip flex'">
+					<p :class="advancedSettings ? 'advanced-setting-title whitespace-nowrap' : 'whitespace-nowrap mr-2'">
+						{{ $t("crunchyrollDelay") }}
+					</p>
+					<template v-if="!advancedSettings">
+						<i-mdi-help-circle height="1rem" />
+						<div
+							class="tooltip-content text-primary-content"
+							style="transform: unset; inset: auto auto var(--tt-off) 0%"
+						>
+							{{ $t("crunchyrollDelayDescription") }}
+						</div>
+					</template>
+				</div>
+				<input
+					v-model="settings.General.Crunchyroll_skipTimeout"
+					type="number"
+					:class="advancedSettings ? 'input border-inherit w-32' : 'w-full p-1 m-0 input border-inherit'"
+					min="0"
+					@change="setTimeout(($event.target as HTMLInputElement).value)"
+				/>
+			</div>
+			<p
+				v-if="advancedSettings"
+				class="advanced-setting-description"
+			>
+				{{ $t("crunchyrollDelayDescription") }}
+			</p>
+		</article>
 	</div>
-	<template v-if="advancedSettings">
-		<p class="description">
-			{{ $t("crunchyrollDelayDescription") }}
-		</p>
-		<hr />
-	</template>
 </template>
 <script setup lang="ts">
 const optionsStore = useOptionsStore()

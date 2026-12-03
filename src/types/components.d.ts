@@ -17,6 +17,8 @@ declare module 'vue' {
     IMdiChartBar: typeof import('~icons/mdi/chart-bar')['default']
     IMdiClose: typeof import('~icons/mdi/close')['default']
     IMdiCog: typeof import('~icons/mdi/cog')['default']
+    IMdiContentSaveCog: typeof import('~icons/mdi/content-save-cog')['default']
+    IMdiDatabase: typeof import('~icons/mdi/database')['default']
     IMdiDiscord: typeof import('~icons/mdi/discord')['default']
     IMdiDotsHorizontal: typeof import('~icons/mdi/dots-horizontal')['default']
     IMdiDownload: typeof import('~icons/mdi/download')['default']

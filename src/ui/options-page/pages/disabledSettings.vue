@@ -5,8 +5,7 @@ const { t } = useI18n()
 const optionsStore = useOptionsStore()
 const { settings } = storeToRefs(optionsStore)
 type StreamingService = BaseStreamingService | "Video"
-const settingsCategories: Array<StreamingService> = [
-	"Video",
+const settingsCategories: Exclude<StreamingService, "Video">[] = [
 	"Amazon",
 	"Netflix",
 	"Disney",
@@ -61,14 +60,13 @@ function setSharedSettingValue(setting: string, value: boolean) {
 	})
 }
 
-function getCategoryTitle(category: StreamingService) {
-	if (category === "Video") return t("sharedSettings")
+function getCategoryTitle(category: Exclude<StreamingService, "Video">) {
 	if (category === "Amazon") return "Prime Video"
 	if (category === "Disney") return "Disney+"
 	return category
 }
 
-function getCategoryTitleClass(category: StreamingService) {
+function getCategoryTitleClass(category: Exclude<StreamingService, "Video">) {
 	if (category === "Amazon") return "text-amazon"
 	if (category === "Netflix") return "text-netflix"
 	if (category === "Disney") return "text-disney"
@@ -91,6 +89,10 @@ const disabledSettingsByCategory = computed(() => {
 		.filter((group) => group.disabledSettings.length > 0)
 })
 
+const disabledVideoSettings = computed(() => {
+	return Object.keys(settings.value.Video).filter((setting) => isDisabledSetting("Video", setting))
+})
+
 const disabledSharedSettings = computed(() => {
 	return Array.from(sharedServiceSettings).filter((setting) => isSharedSettingDisabled(setting))
 })
@@ -100,11 +102,14 @@ const totalDisabledSettings = computed(() => {
 		(sum, group) => sum + group.disabledSettings.length,
 		0,
 	)
-	return disabledCategorySettings + disabledSharedSettings.value.length
+	return disabledCategorySettings + disabledSharedSettings.value.length + disabledVideoSettings.value.length
 })
 
 const hasDisabledSetting = computed(
-	() => disabledSettingsByCategory.value.length > 0 || disabledSharedSettings.value.length > 0,
+	() =>
+		disabledSettingsByCategory.value.length > 0 ||
+		disabledSharedSettings.value.length > 0 ||
+		disabledVideoSettings.value.length > 0,
 )
 const router = useRouter()
 watch(hasDisabledSetting, (value) => {
@@ -119,7 +124,7 @@ watch(hasDisabledSetting, (value) => {
 			{{
 				$t("disabledSettingsOverviewDescription", [
 					totalDisabledSettings,
-					disabledSettingsByCategory.length + (disabledSharedSettings.length ? 1 : 0),
+					disabledSettingsByCategory.length + (disabledSharedSettings.length || disabledVideoSettings.length ? 1 : 0),
 				])
 			}}
 		</p>
@@ -127,12 +132,12 @@ watch(hasDisabledSetting, (value) => {
 
 	<div class="category-grid">
 		<section
-			v-if="disabledSharedSettings.length"
-			class="category-card"
+			v-if="disabledSharedSettings.length || disabledVideoSettings.length"
+			class="advanced-setting-card category-card"
 		>
 			<div class="category-card-header">
 				<h2>{{ $t("sharedSettings") }}</h2>
-				<span class="count-badge">{{ disabledSharedSettings.length }}</span>
+				<span class="count-badge">{{ disabledSharedSettings.length + disabledVideoSettings.length }}</span>
 			</div>
 
 			<div
@@ -152,12 +157,28 @@ watch(hasDisabledSetting, (value) => {
 					{{ $t(setting + "Description") }}
 				</p>
 			</div>
+			<div
+				v-for="setting in disabledVideoSettings"
+				:key="setting"
+				class="setting-row"
+			>
+				<div class="line flex">
+					<p>{{ $t(setting + "Switch") }}</p>
+					<Switch
+						v-model="(settings.Video as Record<string, boolean>)[setting]"
+						class="ml-auto"
+					></Switch>
+				</div>
+				<p class="description setting-description">
+					{{ $t(setting + "Description") }}
+				</p>
+			</div>
 		</section>
 
 		<section
 			v-for="group in disabledSettingsByCategory"
 			:key="group.category"
-			class="category-card"
+			class="advanced-setting-card category-card"
 		>
 			<div class="category-card-header">
 				<h2 :class="getCategoryTitleClass(group.category)">
@@ -198,15 +219,15 @@ watch(hasDisabledSetting, (value) => {
 }
 
 .category-card {
-	@apply rounded-xl border border-slate-300/60 bg-linear-to-b from-slate-900/5 to-slate-900/2 px-4 py-3;
+	@apply min-w-0;
 }
 
 .category-card-header {
-	@apply mb-2 flex items-center justify-between gap-3;
+	@apply mb-3 flex items-center justify-between gap-3;
 }
 
 .category-card-header h2 {
-	@apply m-0 text-base font-bold;
+	@apply m-0 text-base font-semibold;
 }
 
 .count-badge {
@@ -214,10 +235,10 @@ watch(hasDisabledSetting, (value) => {
 }
 
 .setting-row {
-	@apply border-t border-slate-300/40 py-2.5;
+	@apply border-t border-white/10 py-3;
 }
 
 .setting-description {
-	@apply mt-1;
+	@apply mt-1 p-0 text-sm leading-relaxed text-base-content/65;
 }
 </style>

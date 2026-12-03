@@ -61,6 +61,26 @@ body {
 	@apply text-base p-[10px_80px_20px_20px];
 }
 
+.advanced-settings-grid {
+	@apply grid gap-3 md:grid-cols-2;
+}
+
+.advanced-setting-card {
+	@apply rounded-2xl border border-white/10 bg-base-200/70 p-4 shadow-sm;
+}
+
+.advanced-setting-row {
+	@apply flex items-center justify-between gap-5;
+}
+
+.advanced-setting-title {
+	@apply text-base font-semibold leading-snug;
+}
+
+.advanced-setting-description {
+	@apply mt-2 p-0 text-sm leading-relaxed text-base-content/65;
+}
+
 h1,
 h2,
 h3,
