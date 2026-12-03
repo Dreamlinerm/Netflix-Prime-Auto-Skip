@@ -17,25 +17,26 @@ async function requestUnsetPermissions() {
 }
 </script>
 <template>
-	<div
+	<section
 		v-if="unsetPermissions.length > 0"
-		class="border border-error rounded-lg bg-base-200 p-4 flex flex-col gap-2 w-fit"
+		class="flex items-center justify-between gap-6 rounded-2xl border border-error/40 bg-error/10 px-5 py-4"
 	>
-		<h1>{{ $t("missingPermission") }}</h1>
-		<div
-			v-for="permission in unsetPermissions"
-			:key="permission"
-			class="flex text-primary-content"
-		>
-			<div class="bg-primary w-12 px-2 rounded text-primary-content text-center">{{ permission }}</div>
-			->
-			<div class="bg-primary rounded text-primary-content px-2">{{ $t(permission + "Permission") }}</div>
+		<div class="min-w-0">
+			<h2 class="text-sm font-medium">{{ $t("missingPermission") }}</h2>
+			<p
+				v-for="permission in unsetPermissions"
+				:key="permission"
+				class="mt-1 text-sm leading-relaxed text-base-content/65"
+			>
+				<code class="mr-1 rounded bg-base-content/10 px-1.5 py-0.5 text-xs text-base-content">{{ permission }}</code>
+				{{ $t(permission + "Permission") }}
+			</p>
 		</div>
 		<button
-			class="btn btn-error w-fit"
+			class="btn btn-error shrink-0 rounded-xl"
 			@click="requestUnsetPermissions"
 		>
 			{{ $t("addPermissionButton") }}
 		</button>
-	</div>
+	</section>
 </template>

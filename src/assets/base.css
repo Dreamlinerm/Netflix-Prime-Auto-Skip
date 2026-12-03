@@ -58,61 +58,70 @@ body {
 }
 
 .description {
-	@apply text-base p-[10px_80px_20px_20px];
+	@apply mt-1 text-sm leading-relaxed text-base-content/65;
 }
 
 .advanced-page-container {
 	@apply mx-auto w-full max-w-5xl;
 }
 
-.advanced-settings-grid {
-	@apply grid grid-cols-1 gap-3;
+.page-title {
+	@apply mb-4 flex items-center gap-3;
+}
+
+/* one card, rows separated by hairlines */
+.setting-group {
+	@apply divide-y divide-base-content/10 rounded-2xl border border-base-content/10 bg-base-200/70 shadow-sm;
+}
+
+.setting-group + .setting-group {
+	@apply mt-3;
 }
 
 .advanced-setting-card {
-	@apply rounded-2xl border border-white/10 bg-base-200/70 p-4 shadow-sm;
-}
-
-.advanced-setting-row {
-	@apply flex items-center justify-between gap-5;
+	@apply rounded-2xl border border-base-content/10 bg-base-200/70 p-4 shadow-sm;
 }
 
 .advanced-setting-title {
 	@apply text-base font-semibold leading-snug;
 }
 
-.advanced-setting-description {
-	@apply mt-2 p-0 text-sm leading-relaxed text-base-content/65;
-}
+/* layered so that utility classes can override these */
+@layer base {
+	h1,
+	h2,
+	h3,
+	p {
+		@apply m-0;
+	}
 
-h1,
-h2,
-h3,
-p {
-	@apply m-0;
-}
-
-hr {
-	@apply my-1;
-}
-h1 {
-	@apply text-2xl font-bold;
-}
-h2 {
-	@apply text-xl font-semibold;
-}
-h3 {
-	@apply text-lg;
+	hr {
+		@apply my-1 border-base-content/10;
+	}
+	h1 {
+		@apply text-2xl font-bold tracking-tight;
+	}
+	h2 {
+		@apply text-xl font-semibold;
+	}
+	h3 {
+		@apply text-lg;
+	}
 }
 @layer higher {
-	.btn {
-		@apply text-xl h-12 leading-9;
+	.btn:not(.btn-sm) {
+		@apply h-10 text-sm;
+	}
+	.input,
+	.select,
+	.file-input {
+		border-color: color-mix(in oklab, var(--color-base-content) 20%, transparent);
 	}
 }
 
 @layer globalCss {
 	p {
-		@apply text-2xl;
+		@apply text-base;
 	}
 }
 

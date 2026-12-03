@@ -97,10 +97,6 @@ function replaceSettings(event: Event) {
 	@apply flex flex-col gap-4;
 }
 
-.backup-page h1 {
-	@apply text-3xl font-bold tracking-tight;
-}
-
 .backup-card {
 	@apply flex flex-col gap-3 p-6;
 }
@@ -119,7 +115,7 @@ function replaceSettings(event: Event) {
 }
 
 .backup-actions {
-	@apply divide-y divide-white/10;
+	@apply divide-y divide-base-content/10;
 }
 
 .backup-action-row {

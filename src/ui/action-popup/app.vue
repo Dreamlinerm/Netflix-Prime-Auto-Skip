@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SettingItem from "@/components/SettingItem.vue"
 const router = useRouter()
 // if on streaming page open settings for page
 const query = { active: true, currentWindow: true }
@@ -25,16 +26,16 @@ browser.tabs.query(query).then(callback)
 <template>
 	<div class="w-[470px] max-w-[470px] h-fit max-h-[700px]">
 		<AppHeader />
-		<div class="p-4 pt-0 flex-1">
+		<div class="px-3 pt-3 pb-4">
 			<div
-				class="line flex"
-				:class="isMobile ? '' : 'hidden'"
+				v-if="isMobile"
+				class="setting-group mb-3"
 			>
-				<p>{{ $t("userAgentSwitch") }}</p>
-				<Switch
+				<SettingItem
 					v-model="settings.Video.userAgent"
-					class="ml-auto"
-				></Switch>
+					:title="$t('userAgentSwitch')"
+					compact
+				/>
 			</div>
 			<RouterView />
 		</div>
@@ -43,4 +44,11 @@ browser.tabs.query(query).then(callback)
 
 <style>
 @import "@/assets/base.css";
+
+h1 {
+	@apply text-lg;
+}
+.page-title {
+	@apply mb-2 gap-1;
+}
 </style>

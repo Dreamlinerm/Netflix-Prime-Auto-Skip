@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SettingItem from "@/components/SettingItem.vue"
 import type { StreamingService as BaseStreamingService } from "@/constants/streamingServices"
 
 const { t } = useI18n()
@@ -125,8 +126,7 @@ watch(hasDisabledSetting, (value) => {
 				{{
 					$t("disabledSettingsOverviewDescription", [
 						totalDisabledSettings,
-						disabledSettingsByCategory.length +
-							(disabledSharedSettings.length || disabledVideoSettings.length ? 1 : 0),
+						disabledSettingsByCategory.length + (disabledSharedSettings.length || disabledVideoSettings.length ? 1 : 0),
 					])
 				}}
 			</p>
@@ -135,52 +135,34 @@ watch(hasDisabledSetting, (value) => {
 		<div class="category-grid">
 			<section
 				v-if="disabledSharedSettings.length || disabledVideoSettings.length"
-				class="advanced-setting-card category-card"
+				class="setting-group"
 			>
 				<div class="category-card-header">
 					<h2>{{ $t("sharedSettings") }}</h2>
 					<span class="count-badge">{{ disabledSharedSettings.length + disabledVideoSettings.length }}</span>
 				</div>
 
-				<div
+				<SettingItem
 					v-for="setting in disabledSharedSettings"
 					:key="setting"
-					class="setting-row"
-				>
-					<div class="line flex">
-						<p>{{ $t(setting + "Switch") }}</p>
-						<Switch
-							:model-value="getSharedSettingValue(setting)"
-							class="ml-auto"
-							@update:model-value="setSharedSettingValue(setting, $event as boolean)"
-						></Switch>
-					</div>
-					<p class="description setting-description">
-						{{ $t(setting + "Description") }}
-					</p>
-				</div>
-				<div
+					:model-value="getSharedSettingValue(setting)"
+					:title="$t(setting + 'Switch')"
+					:description="$t(setting + 'Description')"
+					@update:model-value="setSharedSettingValue(setting, $event as boolean)"
+				/>
+				<SettingItem
 					v-for="setting in disabledVideoSettings"
 					:key="setting"
-					class="setting-row"
-				>
-					<div class="line flex">
-						<p>{{ $t(setting + "Switch") }}</p>
-						<Switch
-							v-model="(settings.Video as Record<string, boolean>)[setting]"
-							class="ml-auto"
-						></Switch>
-					</div>
-					<p class="description setting-description">
-						{{ $t(setting + "Description") }}
-					</p>
-				</div>
+					v-model="(settings.Video as Record<string, boolean>)[setting]"
+					:title="$t(setting + 'Switch')"
+					:description="$t(setting + 'Description')"
+				/>
 			</section>
 
 			<section
 				v-for="group in disabledSettingsByCategory"
 				:key="group.category"
-				class="advanced-setting-card category-card"
+				class="setting-group"
 			>
 				<div class="category-card-header">
 					<h2 :class="getCategoryTitleClass(group.category)">
@@ -189,22 +171,13 @@ watch(hasDisabledSetting, (value) => {
 					<span class="count-badge">{{ group.disabledSettings.length }}</span>
 				</div>
 
-				<div
+				<SettingItem
 					v-for="setting in group.disabledSettings"
 					:key="setting"
-					class="setting-row"
-				>
-					<div class="line flex">
-						<p>{{ $t(setting + "Switch") }}</p>
-						<Switch
-							v-model="(settings[group.category] as Record<string, boolean>)[setting]"
-							class="ml-auto"
-						></Switch>
-					</div>
-					<p class="description setting-description">
-						{{ $t(setting + "Description") }}
-					</p>
-				</div>
+					v-model="(settings[group.category] as Record<string, boolean>)[setting]"
+					:title="$t(setting + 'Switch')"
+					:description="$t(setting + 'Description')"
+				/>
 			</section>
 		</div>
 	</main>
@@ -220,12 +193,8 @@ watch(hasDisabledSetting, (value) => {
 	@apply grid grid-cols-1 gap-3;
 }
 
-.category-card {
-	@apply min-w-0;
-}
-
 .category-card-header {
-	@apply mb-3 flex items-center justify-between gap-3;
+	@apply flex items-center justify-between gap-3 px-5 py-3;
 }
 
 .category-card-header h2 {
@@ -233,14 +202,6 @@ watch(hasDisabledSetting, (value) => {
 }
 
 .count-badge {
-	@apply inline-flex min-w-7 items-center justify-center rounded-full border border-red-300/70 bg-red-100 px-2 py-0.5 text-xs font-bold text-red-950;
-}
-
-.setting-row {
-	@apply border-t border-white/10 py-3;
-}
-
-.setting-description {
-	@apply mt-1 p-0 text-sm leading-relaxed text-base-content/65;
+	@apply inline-flex min-w-7 items-center justify-center rounded-full border border-error/40 bg-error/15 px-2 py-0.5 text-xs font-bold text-error;
 }
 </style>

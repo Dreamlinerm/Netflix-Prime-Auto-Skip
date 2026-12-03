@@ -14,358 +14,202 @@
 		</thead>
 		<tbody>
 			<tr>
-				<td class="tooltip flex">
-					<p>{{ $t("skipIntroSwitch") }}</p>
-					<i-mdi-help-circle height="1rem" />
-					<div
-						class="tooltip-content text-primary-content"
-						style="transform: unset; inset: auto auto var(--tt-off) 0%"
-					>
-						{{ $t("skipIntroDescription") }}
-					</div>
+				<td>
+					<SettingLabel
+						:title="$t('skipIntroSwitch')"
+						:help="$t('skipIntroDescription')"
+					/>
 				</td>
 				<td>
-					<Switch
-						v-model="skipIntro"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="skipIntro"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Netflix.skipIntro"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Netflix.skipIntro"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Amazon.skipIntro"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Amazon.skipIntro"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Disney.skipIntro"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Disney.skipIntro"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Crunchyroll.skipIntro"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Crunchyroll.skipIntro"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.HBO.skipIntro"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.HBO.skipIntro"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Paramount.skipIntro"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Paramount.skipIntro"></Switch>
 				</td>
 			</tr>
 			<tr>
-				<td class="tooltip flex">
-					<p>{{ $t("skipCreditsSwitch") }}</p>
-					<i-mdi-help-circle height="1rem" />
-					<div
-						class="tooltip-content text-primary-content"
-						style="transform: unset; inset: auto auto var(--tt-off) 0%"
-					>
-						{{ $t("skipCreditsDescription") }}
-					</div>
+				<td>
+					<SettingLabel
+						:title="$t('skipCreditsSwitch')"
+						:help="$t('skipCreditsDescription')"
+					/>
 				</td>
 				<td>
-					<Switch
-						v-model="skipCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="skipCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="NetflixSkipCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="NetflixSkipCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="AmazonSkipCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="AmazonSkipCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="DisneySkipCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="DisneySkipCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Crunchyroll.skipCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Crunchyroll.skipCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="HBOSkipCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="HBOSkipCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Paramount.skipCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Paramount.skipCredits"></Switch>
 				</td>
 			</tr>
 			<tr>
-				<td class="tooltip flex">
-					<p>{{ $t("watchCreditsSwitch") }}</p>
-					<i-mdi-help-circle height="1rem" />
-					<div
-						class="tooltip-content text-primary-content"
-						style="transform: unset; inset: auto auto var(--tt-off) 0%"
-					>
-						{{ $t("watchCreditsDescription") }}
-					</div>
+				<td>
+					<SettingLabel
+						:title="$t('watchCreditsSwitch')"
+						:help="$t('watchCreditsDescription')"
+					/>
 				</td>
 				<td>
-					<Switch
-						v-model="watchCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="watchCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="NetflixWatchCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="NetflixWatchCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="AmazonWatchCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="AmazonWatchCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="DisneyWatchCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="DisneyWatchCredits"></Switch>
 				</td>
-				<td class="other">➖</td>
+				<td class="other"><span class="text-base-content/30">–</span></td>
 				<td class="other">
-					<Switch
-						v-model="HBOWatchCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="HBOWatchCredits"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Paramount.watchCredits"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Paramount.watchCredits"></Switch>
 				</td>
 			</tr>
 			<tr>
-				<td class="tooltip flex">
-					<p>{{ $t("skipAdSwitch") }}</p>
-					<i-mdi-help-circle height="1rem" />
-					<div
-						class="tooltip-content text-primary-content"
-						style="transform: unset; inset: auto auto var(--tt-off) 0%"
-					>
-						{{ $t("skipAdDescription") }}
-					</div>
+				<td>
+					<SettingLabel
+						:title="$t('skipAdSwitch')"
+						:help="$t('skipAdDescription')"
+					/>
 				</td>
 				<td>
-					<Switch
-						v-model="skipAd"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="skipAd"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Netflix.skipAd"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Netflix.skipAd"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Amazon.skipAd"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Amazon.skipAd"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Disney.skipAd"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Disney.skipAd"></Switch>
 				</td>
-				<td class="other">➖</td>
-				<td class="other">➖</td>
+				<td class="other"><span class="text-base-content/30">–</span></td>
+				<td class="other"><span class="text-base-content/30">–</span></td>
 				<td class="other">
-					<Switch
-						v-model="settings.Paramount.skipAd"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Paramount.skipAd"></Switch>
 				</td>
 			</tr>
 			<tr>
-				<td class="tooltip flex">
-					<p>{{ $t("showRatingSwitch") }}</p>
-					<i-mdi-help-circle height="1rem" />
-					<div
-						class="tooltip-content text-primary-content"
-						style="transform: unset; inset: auto auto var(--tt-off) 0%"
-					>
-						{{ $t("showRatingDescription") }}
-					</div>
+				<td>
+					<SettingLabel
+						:title="$t('showRatingSwitch')"
+						:help="$t('showRatingDescription')"
+					/>
 				</td>
 				<td>
-					<Switch
-						v-model="showRating"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="showRating"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Netflix.showRating"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Netflix.showRating"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Amazon.showRating"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Amazon.showRating"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Disney.showRating"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Disney.showRating"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Crunchyroll.showRating"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Crunchyroll.showRating"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.HBO.showRating"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.HBO.showRating"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Paramount.showRating"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Paramount.showRating"></Switch>
 				</td>
 			</tr>
 			<tr>
-				<td class="tooltip flex">
-					<p>{{ $t("speedSliderSwitch") }}</p>
-					<i-mdi-help-circle height="1rem" />
-					<div
-						class="tooltip-content text-primary-content"
-						style="transform: unset; inset: auto auto var(--tt-off) 0%"
-					>
-						{{ $t("speedSliderDescription") }}
-					</div>
+				<td>
+					<SettingLabel
+						:title="$t('speedSliderSwitch')"
+						:help="$t('speedSliderDescription')"
+					/>
 				</td>
 				<td>
-					<Switch
-						v-model="speedSlider"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="speedSlider"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Netflix.speedSlider"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Netflix.speedSlider"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Amazon.speedSlider"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Amazon.speedSlider"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Disney.speedSlider"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Disney.speedSlider"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Crunchyroll.speedSlider"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Crunchyroll.speedSlider"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.HBO.speedSlider"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.HBO.speedSlider"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Paramount.speedSlider"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Paramount.speedSlider"></Switch>
 				</td>
 			</tr>
 			<tr>
-				<td class="tooltip flex">
-					<p>{{ $t("hideTitlesSwitch") }}</p>
-					<i-mdi-help-circle height="1rem" />
-					<div
-						class="tooltip-content text-primary-content"
-						style="transform: unset; inset: auto auto var(--tt-off) 0%"
-					>
-						{{ $t("hideTitlesDescription") }}
-					</div>
+				<td>
+					<SettingLabel
+						:title="$t('hideTitlesSwitch')"
+						:help="$t('hideTitlesDescription')"
+					/>
 				</td>
 				<td>
-					<Switch
-						v-model="hideTitles"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="hideTitles"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Netflix.hideTitles"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Netflix.hideTitles"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Amazon.hideTitles"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Amazon.hideTitles"></Switch>
 				</td>
 				<td class="other">
-					<Switch
-						v-model="settings.Disney.hideTitles"
-						class="ml-auto"
-					></Switch>
+					<Switch v-model="settings.Disney.hideTitles"></Switch>
 				</td>
-				<td class="other">➖</td>
-				<td class="other">➖</td>
-				<td class="other">➖</td>
+				<td class="other"><span class="text-base-content/30">–</span></td>
+				<td class="other"><span class="text-base-content/30">–</span></td>
+				<td class="other"><span class="text-base-content/30">–</span></td>
 			</tr>
 		</tbody>
 	</table>
 </template>
 
 <script setup lang="ts">
+import SettingLabel from "@/components/SettingLabel.vue"
 import { streamingServices } from "@/constants/streamingServices"
 
 const optionsStore = useOptionsStore()
@@ -527,37 +371,32 @@ const hideTitles = computed({
 <style scoped>
 @reference "@/assets/base.css";
 table {
-	@apply w-full table-fixed overflow-hidden rounded-xl border border-white/10 bg-base-200/70;
+	@apply w-full table-fixed rounded-2xl border border-base-content/10 bg-base-200/70;
 	border-collapse: separate;
 	border-spacing: 0;
 }
 .featureTable tr *:nth-of-type(2) {
-	@apply border-r border-white/10;
+	@apply border-r border-base-content/10;
 }
-.featureTable tr td:nth-of-type(2) label {
-	@apply mx-auto;
+.featureTable tr td label {
+	@apply mx-auto align-middle;
 }
 .featureTable th {
-	@apply bg-base-200/70 px-2 py-2 text-xs font-semibold leading-tight text-base-content/70;
+	@apply px-2 py-3 text-xs font-semibold leading-tight text-base-content/70;
 }
 .featureTable th:first-child {
 	@apply w-[25%] text-left;
 }
 .featureTable td {
-	@apply border-t border-white/10 px-2 py-1;
+	@apply border-t border-base-content/10 px-2 py-2.5;
 }
 .featureTable th:not(:first-child),
 .featureTable td:not(:first-child) {
 	text-align: center;
 }
+.featureTable th:first-child,
 .featureTable td:first-child {
-	@apply text-left;
-}
-.featureTable td:first-child p {
-	@apply text-sm leading-snug;
-}
-.featureTable td:first-child svg {
-	@apply shrink-0 text-base-content/50;
+	@apply pl-5 text-left;
 }
 .featureTable tbody tr:last-child td {
 	@apply border-b-0;

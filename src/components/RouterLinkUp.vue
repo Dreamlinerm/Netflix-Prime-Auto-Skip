@@ -14,10 +14,10 @@ function back() {
 
 <template>
 	<button
-		class="btn btn-sm my-4"
+		class="btn btn-sm btn-ghost btn-square"
 		@click="back"
 	>
-		<i-mdi-arrow-left />
+		<i-mdi-arrow-left class="h-5 w-5" />
 	</button>
 </template>
 

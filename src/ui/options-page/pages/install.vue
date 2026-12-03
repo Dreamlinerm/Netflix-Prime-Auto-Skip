@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SettingItem from "@/components/SettingItem.vue"
 const optionsStore = useOptionsStore()
 const { settings } = storeToRefs(optionsStore)
 const optionalSettings = computed({
@@ -13,7 +14,7 @@ const optionalSettings = computed({
 <template>
 	<div class="w-full h-full flex flex-col justify-center items-center text-center md:my-12">
 		<h1>{{ $t("installPageTitle") }}</h1>
-		<p>
+		<p class="text-2xl">
 			{{ $t("installThanks") }}
 			<br />
 			{{ $t("installTurnOnOptional") }}
@@ -29,37 +30,21 @@ const optionalSettings = computed({
 		</p>
 	</div>
 	<OptionalPermission />
-	<div class="py-1 m-0 flex">
-		<p>{{ $t("filterPaidSwitch") }}</p>
-		<Switch
+	<section class="setting-group mt-5">
+		<SettingItem
 			v-model="settings.Amazon.filterPaid"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<p class="description">
-		{{ $t("defaultfilterPaidDescription") }}
-	</p>
-	<hr />
-	<div class="py-1 m-0 flex">
-		<p>{{ $t("showYearSwitch") }}</p>
-		<Switch
+			:title="$t('filterPaidSwitch')"
+			:description="$t('defaultfilterPaidDescription')"
+		/>
+		<SettingItem
 			v-model="settings.Video.showYear"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<p class="description">
-		{{ $t("showYearDescription") }}
-	</p>
-	<hr />
-	<div class="py-1 m-0 flex">
-		<p>{{ $t("epilepsySwitch") }}</p>
-		<Switch
+			:title="$t('showYearSwitch')"
+			:description="$t('showYearDescription')"
+		/>
+		<SettingItem
 			v-model="settings.Video.epilepsy"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<p class="description">
-		{{ $t("epilepsyDescription") }}
-	</p>
-	<hr />
+			:title="$t('epilepsySwitch')"
+			:description="$t('epilepsyDescription')"
+		/>
+	</section>
 </template>

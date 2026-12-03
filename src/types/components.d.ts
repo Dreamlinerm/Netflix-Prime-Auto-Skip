@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppHeader: typeof import('./../components/AppHeader.vue')['default']
     ColorPicker: typeof import('./../components/ColorPicker.vue')['default']
+    IMdiAccountCircle: typeof import('~icons/mdi/account-circle')['default']
     IMdiArrowLeft: typeof import('~icons/mdi/arrow-left')['default']
     IMdiChartBar: typeof import('~icons/mdi/chart-bar')['default']
     IMdiClose: typeof import('~icons/mdi/close')['default']
@@ -27,6 +28,7 @@ declare module 'vue' {
     IMdiGift: typeof import('~icons/mdi/gift')['default']
     IMdiGithub: typeof import('~icons/mdi/github')['default']
     IMdiHelpCircle: typeof import('~icons/mdi/help-circle')['default']
+    IMdiHelpCircleOutline: typeof import('~icons/mdi/help-circle-outline')['default']
     IMdiNetflix: typeof import('~icons/mdi/netflix')['default']
     IMdiSortAscending: typeof import('~icons/mdi/sort-ascending')['default']
     IMdiSortDescending: typeof import('~icons/mdi/sort-descending')['default']

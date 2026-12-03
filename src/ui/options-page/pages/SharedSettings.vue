@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SettingLabel from "@/components/SettingLabel.vue"
 import { streamingServices } from "@/constants/streamingServices"
 
 const optionsStore = useOptionsStore()
@@ -30,7 +31,7 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 		>
 			<div class="setting-row">
 				<div class="setting-copy">
-					<h2>{{ $t("userAgentSwitch") }}</h2>
+					<h2><SettingLabel :title="$t('userAgentSwitch')" /></h2>
 					<p>{{ $t("userAgentDescription") }}</p>
 				</div>
 				<Switch v-model="settings.Video.userAgent"></Switch>
@@ -46,14 +47,14 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 		<section class="settings-card">
 			<div class="setting-row">
 				<div class="setting-copy">
-					<h2>{{ $t("dimLowRatingsSwitch") }}</h2>
+					<h2><SettingLabel :title="$t('dimLowRatingsSwitch')" /></h2>
 					<p>{{ $t("dimLowRatingsDescription") }}</p>
 				</div>
 				<Switch v-model="settings.Video.dimLowRatings"></Switch>
 			</div>
 
 			<div class="rating-settings">
-				<h2>{{ $t("editRatings") }}</h2>
+				<h2><SettingLabel :title="$t('editRatings')" /></h2>
 				<div class="rating-grid">
 					<div
 						v-for="(threshold, index) in settings.General.RatingThresholds"
@@ -63,7 +64,7 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 						<div class="rating-color dropdown">
 							<button
 								type="button"
-								class="color-swatch"
+								class="color-swatch block"
 								:style="{ backgroundColor: threshold.color }"
 								:aria-label="$t('pickColor')"
 							></button>
@@ -75,17 +76,17 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 							</div>
 						</div>
 						<label class="rating-value">
-							<span>&lt;=</span>
+							<span>≤</span>
 							<input
 								v-model="threshold.value"
 								type="number"
-								class="input border-inherit"
+								class="input"
 								:disabled="threshold.value === 10"
 								:aria-label="$t('pickRating')"
 							/>
 						</label>
 						<button
-							class="btn btn-error btn-sm"
+							class="btn btn-ghost btn-sm"
 							@click="settings.General.RatingThresholds[index] = defaultSettings.General.RatingThresholds[index]"
 						>
 							{{ $t("reset") }}
@@ -98,35 +99,35 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 		<section class="settings-card setting-list">
 			<div class="setting-row">
 				<div class="setting-copy">
-					<h2>{{ $t("playOnFullScreenSwitch") }}</h2>
+					<h2><SettingLabel :title="$t('playOnFullScreenSwitch')" /></h2>
 					<p>{{ $t("playOnFullScreenDescription") }}</p>
 				</div>
 				<Switch v-model="settings.Video.playOnFullScreen"></Switch>
 			</div>
 			<div class="setting-row">
 				<div class="setting-copy">
-					<h2>{{ $t("doubleClickSwitch") }}</h2>
+					<h2><SettingLabel :title="$t('doubleClickSwitch')" /></h2>
 					<p>{{ $t("doubleClickDescription") }}</p>
 				</div>
 				<Switch v-model="settings.Video.doubleClick"></Switch>
 			</div>
 			<div class="setting-row">
 				<div class="setting-copy">
-					<h2>{{ $t("scrollVolumeSwitch") }}</h2>
+					<h2><SettingLabel :title="$t('scrollVolumeSwitch')" /></h2>
 					<p>{{ $t("scrollVolumeDescription") }}</p>
 				</div>
 				<Switch v-model="settings.Video.scrollVolume"></Switch>
 			</div>
 			<div class="setting-row">
 				<div class="setting-copy">
-					<h2>{{ $t("showYearSwitch") }}</h2>
+					<h2><SettingLabel :title="$t('showYearSwitch')" /></h2>
 					<p>{{ $t("showYearDescription") }}</p>
 				</div>
 				<Switch v-model="settings.Video.showYear"></Switch>
 			</div>
 			<div class="setting-row">
 				<div class="setting-copy">
-					<h2>{{ $t("epilepsySwitch") }}</h2>
+					<h2><SettingLabel :title="$t('epilepsySwitch')" /></h2>
 					<p>{{ $t("epilepsyDescription") }}</p>
 				</div>
 				<Switch v-model="settings.Video.epilepsy"></Switch>
@@ -136,20 +137,20 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 		<section class="settings-card">
 			<div class="setting-row">
 				<div class="setting-copy">
-					<h2>{{ $t("speedSliderSwitch") }}</h2>
+					<h2><SettingLabel :title="$t('speedSliderSwitch')" /></h2>
 					<p>{{ $t("speedSliderDescription") }}</p>
 				</div>
 				<Switch v-model="speedSlider"></Switch>
 			</div>
 
 			<div class="slider-settings">
-				<h2>{{ $t("sliderOptions") }}</h2>
+				<h2><SettingLabel :title="$t('sliderOptions')" /></h2>
 				<label>
 					<span>{{ $t("sliderStepSize") }}</span>
 					<input
 						v-model="settings.General.sliderSteps"
 						type="number"
-						class="input border-inherit"
+						class="input"
 					/>
 				</label>
 				<label>
@@ -157,7 +158,7 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 					<input
 						v-model="settings.General.sliderMin"
 						type="number"
-						class="input border-inherit"
+						class="input"
 					/>
 				</label>
 				<label>
@@ -165,7 +166,7 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 					<input
 						v-model="settings.General.sliderMax"
 						type="number"
-						class="input border-inherit"
+						class="input"
 					/>
 				</label>
 				<div class="preview-control">
@@ -198,24 +199,16 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 	@apply mb-1;
 }
 
-.page-header h1 {
-	@apply text-3xl font-bold tracking-tight;
-}
-
 .page-header p {
-	@apply mt-2 max-w-3xl text-base leading-relaxed text-base-content/70;
+	@apply mt-2 max-w-3xl text-sm leading-relaxed text-base-content/70;
 }
 
 .settings-card {
-	@apply rounded-2xl border border-white/10 bg-base-200/70 p-5 shadow-sm;
-}
-
-.feature-card {
-	@apply overflow-x-auto;
+	@apply rounded-2xl border border-base-content/10 bg-base-200/70 px-5 py-1 shadow-sm;
 }
 
 .setting-row {
-	@apply flex items-center justify-between gap-6 py-3;
+	@apply flex items-center justify-between gap-6 py-4;
 }
 
 .setting-copy {
@@ -225,7 +218,7 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 .setting-copy h2,
 .rating-settings h2,
 .slider-settings h2 {
-	@apply text-base font-semibold leading-snug;
+	@apply text-sm font-medium leading-snug;
 }
 
 .setting-copy p {
@@ -233,11 +226,11 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 }
 
 .setting-list .setting-row + .setting-row {
-	@apply border-t border-white/10;
+	@apply border-t border-base-content/10;
 }
 
 .rating-settings {
-	@apply mt-4 border-t border-white/10 pt-4;
+	@apply pb-4 border-t border-base-content/10 pt-4;
 }
 
 .rating-grid {
@@ -245,15 +238,11 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 }
 
 .rating-row {
-	@apply flex items-center gap-3 rounded-xl border border-white/10 bg-base-100/70 p-3;
-}
-
-.rating-row .btn {
-	@apply h-9 min-h-9 px-3 text-sm leading-tight;
+	@apply flex items-center gap-3 rounded-xl border border-base-content/10 bg-base-100/70 p-3;
 }
 
 .color-swatch {
-	@apply h-8 w-8 cursor-pointer rounded-lg border border-white/20 shadow-sm;
+	@apply h-8 w-8 cursor-pointer rounded-lg border border-base-content/20 shadow-sm;
 }
 
 .rating-value {
@@ -261,11 +250,11 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 }
 
 .rating-value .input {
-	@apply h-10 w-full;
+	@apply h-9 w-28;
 }
 
 .slider-settings {
-	@apply mt-4 grid gap-3 border-t border-white/10 pt-4 sm:grid-cols-2;
+	@apply pb-4 grid gap-3 border-t border-base-content/10 pt-4 sm:grid-cols-2;
 }
 
 .slider-settings h2 {
@@ -277,7 +266,7 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 }
 
 .slider-settings > label .input {
-	@apply h-10 w-28;
+	@apply h-9 w-28;
 }
 
 .preview-control {
@@ -298,7 +287,7 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 
 @media (max-width: 640px) {
 	.settings-card {
-		@apply rounded-xl p-4;
+		@apply rounded-xl px-4;
 	}
 
 	.setting-row {

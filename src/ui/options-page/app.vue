@@ -45,7 +45,7 @@ watch(
 				<RouterLink
 					to="/options-page/SharedSettings"
 					class="menuButton flex"
-					:class="hash.endsWith('SharedSettings') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('SharedSettings') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<i-mdi-transit-connection-variant class="icon" />
@@ -56,7 +56,7 @@ watch(
 				<RouterLink
 					to="/options-page/Amazon"
 					class="menuButton flex"
-					:class="hash.endsWith('Amazon') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('Amazon') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<svg
@@ -74,7 +74,7 @@ watch(
 				<RouterLink
 					to="/options-page/Netflix"
 					class="menuButton flex"
-					:class="hash.endsWith('Netflix') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('Netflix') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<i-mdi-netflix class="icon" />
@@ -83,7 +83,7 @@ watch(
 				<!-- <RouterLink
 					to="/options-page/Disney"
 					class="menuButton flex"
-					:class="hash.endsWith('Disney') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('Disney') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<svg
@@ -104,7 +104,7 @@ watch(
 				<RouterLink
 					to="/options-page/Crunchyroll"
 					class="menuButton flex"
-					:class="hash.endsWith('Crunchyroll') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('Crunchyroll') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<svg
@@ -128,7 +128,7 @@ watch(
 				<RouterLink
 					to="/options-page/HiddenTitles"
 					class="menuButton flex"
-					:class="hash.endsWith('HiddenTitles') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('HiddenTitles') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<i-mdi-eye-off-outline class="icon" />
@@ -137,7 +137,7 @@ watch(
 				<RouterLink
 					to="/options-page/Backup"
 					class="menuButton flex"
-					:class="hash.endsWith('Backup') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('Backup') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<i-mdi-dots-horizontal class="icon" />
@@ -146,7 +146,7 @@ watch(
 				<RouterLink
 					to="/options-page/Statistics"
 					class="menuButton flex"
-					:class="hash.endsWith('Statistics') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('Statistics') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<i-mdi-chart-bar class="icon" />
@@ -155,7 +155,7 @@ watch(
 				<RouterLink
 					to="/options-page/Changelog"
 					class="menuButton flex"
-					:class="hash.endsWith('Changelog') ? 'bg-netflix' : 'bg-primary'"
+					:class="hash.endsWith('Changelog') ? 'active' : 'bg-primary'"
 					draggable="false"
 				>
 					<i-mdi-format-list-bulleted class="icon" />
@@ -234,6 +234,19 @@ watch(
 .menuButton:hover {
 	background-color: #4d0000;
 }
+/* current page: red icon on a dark red button */
+.menuButton.active {
+	@apply bg-netflix/15 text-white;
+}
+.menuButton.active .icon {
+	@apply text-netflix;
+}
+.menuButton p {
+	font-size: inherit;
+}
+.sidenav .btn {
+	@apply h-12 text-xl leading-9;
+}
 .IconBox {
 	@apply p-5;
 }
@@ -250,7 +263,7 @@ watch(
 	scrollbar-gutter: stable;
 }
 .page {
-	@apply p-[80px_0_0_3%] w-[97%];
+	@apply px-6 py-10;
 }
 
 .icon {
@@ -284,14 +297,14 @@ watch(
 	.menuButton {
 		@apply m-1.5 px-2.5 py-1.5;
 	}
-	.blueButtons {
+	.sidenav .blueButtons {
 		@apply mx-1.5 text-base;
 	}
 	body {
 		@apply flex-col;
 	}
 	.page {
-		@apply p-0 mx-3.5 w-[calc(100%-30px)];
+		@apply p-2;
 	}
 	.IconBox {
 		@apply pt-2.5 flex-row;

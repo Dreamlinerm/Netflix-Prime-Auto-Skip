@@ -3,79 +3,72 @@
 		<input
 			:checked="props.modelValue"
 			type="checkbox"
+			role="switch"
+			:aria-label="props.label"
 			@input="emit('update:modelValue', $event.target.checked)"
 		/>
-		<span class="slider round"></span>
+		<span class="slider"></span>
 	</label>
 </template>
 
 <script setup lang="ts">
 // components emits value
-const props = defineProps(["modelValue"])
+const props = defineProps(["modelValue", "label"])
 const emit = defineEmits(["update:modelValue"])
 </script>
 
 <style scoped>
-/* The switch - the box around the slider */
 .switch {
 	position: relative;
 	display: inline-block;
-	width: 60px;
-	height: 34px;
+	width: 44px;
+	height: 24px;
 	flex-shrink: 0;
 }
-
-/* Hide default HTML checkbox */
 .switch input {
+	position: absolute;
 	opacity: 0;
-	width: 0;
-	height: 0;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
 }
-
-/* The slider */
 .slider {
 	position: absolute;
+	inset: 0;
 	cursor: pointer;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background-color: #ccc;
-	-webkit-transition: 0.4s;
-	transition: 0.4s;
+	border-radius: 24px;
+	background-color: color-mix(in oklab, var(--color-base-content) 28%, transparent);
+	transition: background-color 0.2s;
 }
-
 .slider:before {
-	position: absolute;
 	content: "";
-	height: 26px;
-	width: 26px;
-	left: 4px;
-	bottom: 4px;
-	background-color: white;
-}
-
-input:checked + .slider {
-	background-color: #00a205;
-}
-
-/* change color on hover */
-input:checked + .slider:hover {
-	background-color: #006303;
-}
-
-input:checked + .slider:before {
-	-webkit-transform: translateX(26px);
-	-ms-transform: translateX(26px);
-	transform: translateX(26px);
-}
-
-/* Rounded sliders */
-.slider.round {
-	border-radius: 34px;
-}
-
-.slider.round:before {
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	left: 3px;
+	top: 3px;
 	border-radius: 50%;
+	background-color: white;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+	transition: transform 0.2s;
+}
+.switch:hover .slider {
+	filter: brightness(1.12);
+}
+input:checked + .slider {
+	background-color: #12923a;
+}
+input:checked + .slider:before {
+	transform: translateX(20px);
+}
+input:focus-visible + .slider {
+	outline: 2px solid var(--color-secondary);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.slider,
+	.slider:before {
+		transition: none;
+	}
 }
 </style>

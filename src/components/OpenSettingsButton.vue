@@ -7,7 +7,7 @@ const gotoSettings = () => {
 </script>
 <template>
 	<button
-		class="btn btn-secondary rounded-2xl w-full mt-auto"
+		class="btn btn-secondary mt-3 w-full rounded-xl"
 		@click="gotoSettings"
 	>
 		{{ $t("openSharedSettings") }}

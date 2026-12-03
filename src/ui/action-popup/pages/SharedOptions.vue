@@ -1,200 +1,94 @@
 <template>
-	<div class="flex items-center">
+	<div class="page-title">
 		<RouterLinkUp />
-		<h1 class="text-amazon">
-			{{ $t("sharedPageTitle") }}
-		</h1>
+		<h1>{{ $t("sharedPageTitle") }}</h1>
 	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("skipIntroSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("skipIntroDescription") }}
-			</div>
-		</div>
-		<Switch
+	<section class="setting-group">
+		<SettingItem
 			v-model="skipIntro"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<hr />
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("skipCreditsSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("skipCreditsDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('skipIntroSwitch')"
+			:description="$t('skipIntroDescription')"
+			compact
+		/>
+		<SettingItem
 			v-model="skipCredits"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("watchCreditsSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("watchCreditsDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('skipCreditsSwitch')"
+			:description="$t('skipCreditsDescription')"
+			compact
+		/>
+		<SettingItem
 			v-model="watchCredits"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<hr />
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("skipAdSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("skipAdDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('watchCreditsSwitch')"
+			:description="$t('watchCreditsDescription')"
+			compact
+		/>
+		<SettingItem
 			v-model="blockAds"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("speedSliderSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("speedSliderDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('skipAdSwitch')"
+			:description="$t('skipAdDescription')"
+			compact
+		/>
+	</section>
+	<section class="setting-group">
+		<SettingItem
 			v-model="speedSlider"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("playOnFullScreenSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("playOnFullScreenDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('speedSliderSwitch')"
+			:description="$t('speedSliderDescription')"
+			compact
+		/>
+		<SettingItem
 			v-model="settings.Video.playOnFullScreen"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("doubleClickSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("doubleClickDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('playOnFullScreenSwitch')"
+			:description="$t('playOnFullScreenDescription')"
+			compact
+		/>
+		<SettingItem
 			v-model="settings.Video.doubleClick"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("scrollVolumeSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("scrollVolumeDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('doubleClickSwitch')"
+			:description="$t('doubleClickDescription')"
+			compact
+		/>
+		<SettingItem
 			v-model="settings.Video.scrollVolume"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("hideTitlesSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("hideTitlesDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('scrollVolumeSwitch')"
+			:description="$t('scrollVolumeDescription')"
+			compact
+		/>
+	</section>
+	<section class="setting-group">
+		<SettingItem
 			v-model="hideTitles"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("showRatingSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("showRatingDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('hideTitlesSwitch')"
+			:description="$t('hideTitlesDescription')"
+			compact
+		/>
+		<SettingItem
 			v-model="showRating"
-			class="ml-auto"
-		></Switch>
-	</div>
-	<div class="py-1 m-0 flex">
-		<div class="tooltip flex">
-			<p>{{ $t("showYearSwitch") }}</p>
-			<i-mdi-help-circle height="1rem" />
-			<div
-				class="tooltip-content text-primary-content"
-				style="transform: unset; inset: auto auto var(--tt-off) 0%"
-			>
-				{{ $t("showYearDescription") }}
-			</div>
-		</div>
-		<Switch
+			:title="$t('showRatingSwitch')"
+			:description="$t('showRatingDescription')"
+			compact
+		/>
+		<SettingItem
 			v-model="settings.Video.showYear"
-			class="ml-auto"
-		></Switch>
-	</div>
+			:title="$t('showYearSwitch')"
+			:description="$t('showYearDescription')"
+			compact
+		/>
+	</section>
 	<a
 		href="https://www.themoviedb.org"
 		target="_blank"
-		class="py-1 m-0 flex"
+		class="mx-auto mt-3 block w-fit opacity-70 hover:opacity-100"
 	>
 		<img
 			src="@assets/TMDB.svg"
 			alt="TMDB"
+			class="h-3"
 		/>
 	</a>
 </template>
 <script setup lang="ts">
+import SettingItem from "@/components/SettingItem.vue"
 import { streamingServices } from "@/constants/streamingServices"
 
 const optionsStore = useOptionsStore()

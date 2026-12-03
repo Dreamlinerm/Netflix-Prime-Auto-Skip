@@ -1,75 +1,41 @@
 <template>
 	<main>
-		<div
-			class="flex items-center"
-			:class="advancedSettings ? 'mb-5' : ''"
-		>
+		<div class="page-title">
 			<RouterLinkUp v-if="!advancedSettings" />
-			<h1 class="text-netflix">
-				{{ $t("pageSpecificTitle", ["Netflix"]) }}
-			</h1>
+			<h1 class="text-netflix">{{ $t("pageSpecificTitle", ["Netflix"]) }}</h1>
 		</div>
-		<div :class="advancedSettings ? 'advanced-settings-grid' : ''">
-			<template
+		<section class="setting-group">
+			<SettingItem
 				v-for="setting in settingsList"
 				:key="setting"
+				v-model="settings.Netflix[setting]"
+				:title="$t(setting + 'Switch')"
+				:description="$t(setting + 'Description')"
+				:compact="!advancedSettings"
+			/>
+			<SettingItem
+				:title="$t('user')"
+				:compact="!advancedSettings"
 			>
-				<article :class="advancedSettings ? 'advanced-setting-card' : ''">
-					<div :class="advancedSettings ? 'advanced-setting-row' : 'py-1 m-0 flex'">
-						<div :class="advancedSettings ? '' : 'tooltip flex'">
-							<p :class="advancedSettings ? 'advanced-setting-title' : ''">
-								{{ $t(setting + "Switch") }}
-							</p>
-							<template v-if="!advancedSettings">
-								<i-mdi-help-circle height="1rem" />
-								<div
-									class="tooltip-content text-primary-content"
-									style="transform: unset; inset: auto auto var(--tt-off) 0%"
-								>
-									{{ $t(setting + "Description") }}
-								</div>
-							</template>
-						</div>
-						<Switch
-							v-model="settings.Netflix[setting]"
-							:class="advancedSettings ? '' : 'ml-auto'"
-						></Switch>
-					</div>
-					<p
-						v-if="advancedSettings"
-						class="advanced-setting-description"
-					>
-						{{ $t(setting + "Description") }}
-					</p>
-				</article>
-			</template>
-			<article :class="advancedSettings ? 'advanced-setting-card' : ''">
-				<div :class="advancedSettings ? 'advanced-setting-row' : 'py-1 m-0 flex'">
-					<div class="flex min-w-0 items-center gap-2">
-						<p :class="advancedSettings ? 'advanced-setting-title' : ''">{{ $t("user") + " " }}</p>
-						<p
-							:class="advancedSettings ? 'text-sm' : ''"
-							style="text-transform: capitalize"
-						>
-							{{ settings.General.profileName }}
-						</p>
-					</div>
+				<div class="flex items-center gap-2">
+					<span class="text-sm capitalize text-base-content/65">{{ settings.General.profileName }}</span>
 					<img
-						:class="advancedSettings ? 'h-10 w-10 rounded-lg object-cover' : ''"
+						v-if="settings.General.profilePicture"
+						class="h-8 w-8 rounded-md object-cover"
 						alt="profile"
-						:src="
-							settings.General.profilePicture
-								? settings.General.profilePicture
-								: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
-						"
-						style="margin-left: auto; height: 40px; border-radius: 4px; margin-right: 8px"
+						:src="settings.General.profilePicture"
+					/>
+					<i-mdi-account-circle
+						v-else
+						class="h-8 w-8 text-base-content/40"
 					/>
 				</div>
-			</article>
-		</div>
+			</SettingItem>
+		</section>
 	</main>
 </template>
 <script setup lang="ts">
+import SettingItem from "@/components/SettingItem.vue"
 const optionsStore = useOptionsStore()
 const { settings } = storeToRefs(optionsStore)
 const props = defineProps({
