@@ -211,7 +211,9 @@ watch(
 		<div class="content flex flex-col overflow-y-auto w-full">
 			<div class="page">
 				<div class="p-4 prose">
-					<RouterView />
+					<div class="advanced-page-container">
+						<RouterView />
+					</div>
 				</div>
 			</div>
 		</div>
@@ -244,6 +246,8 @@ watch(
 
 .content {
 	@apply min-w-[200px] min-h-[450px];
+	/* keep pages aligned whether or not they scroll */
+	scrollbar-gutter: stable;
 }
 .page {
 	@apply p-[80px_0_0_3%] w-[97%];

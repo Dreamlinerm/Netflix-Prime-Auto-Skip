@@ -94,7 +94,7 @@ function replaceSettings(event: Event) {
 @reference "@/assets/base.css";
 
 .backup-page {
-	@apply mx-auto flex w-full max-w-3xl flex-col gap-4;
+	@apply flex flex-col gap-4;
 }
 
 .backup-page h1 {

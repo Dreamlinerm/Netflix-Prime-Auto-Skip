@@ -118,93 +118,96 @@ watch(hasDisabledSetting, (value) => {
 </script>
 
 <template>
-	<div class="overview-header">
-		<h1>{{ $t("disabledSettingsOverviewTitle") }}</h1>
-		<p class="description">
-			{{
-				$t("disabledSettingsOverviewDescription", [
-					totalDisabledSettings,
-					disabledSettingsByCategory.length + (disabledSharedSettings.length || disabledVideoSettings.length ? 1 : 0),
-				])
-			}}
-		</p>
-	</div>
+	<main>
+		<div class="overview-header">
+			<h1>{{ $t("disabledSettingsOverviewTitle") }}</h1>
+			<p class="description">
+				{{
+					$t("disabledSettingsOverviewDescription", [
+						totalDisabledSettings,
+						disabledSettingsByCategory.length +
+							(disabledSharedSettings.length || disabledVideoSettings.length ? 1 : 0),
+					])
+				}}
+			</p>
+		</div>
 
-	<div class="category-grid">
-		<section
-			v-if="disabledSharedSettings.length || disabledVideoSettings.length"
-			class="advanced-setting-card category-card"
-		>
-			<div class="category-card-header">
-				<h2>{{ $t("sharedSettings") }}</h2>
-				<span class="count-badge">{{ disabledSharedSettings.length + disabledVideoSettings.length }}</span>
-			</div>
-
-			<div
-				v-for="setting in disabledSharedSettings"
-				:key="setting"
-				class="setting-row"
+		<div class="category-grid">
+			<section
+				v-if="disabledSharedSettings.length || disabledVideoSettings.length"
+				class="advanced-setting-card category-card"
 			>
-				<div class="line flex">
-					<p>{{ $t(setting + "Switch") }}</p>
-					<Switch
-						:model-value="getSharedSettingValue(setting)"
-						class="ml-auto"
-						@update:model-value="setSharedSettingValue(setting, $event as boolean)"
-					></Switch>
+				<div class="category-card-header">
+					<h2>{{ $t("sharedSettings") }}</h2>
+					<span class="count-badge">{{ disabledSharedSettings.length + disabledVideoSettings.length }}</span>
 				</div>
-				<p class="description setting-description">
-					{{ $t(setting + "Description") }}
-				</p>
-			</div>
-			<div
-				v-for="setting in disabledVideoSettings"
-				:key="setting"
-				class="setting-row"
-			>
-				<div class="line flex">
-					<p>{{ $t(setting + "Switch") }}</p>
-					<Switch
-						v-model="(settings.Video as Record<string, boolean>)[setting]"
-						class="ml-auto"
-					></Switch>
-				</div>
-				<p class="description setting-description">
-					{{ $t(setting + "Description") }}
-				</p>
-			</div>
-		</section>
 
-		<section
-			v-for="group in disabledSettingsByCategory"
-			:key="group.category"
-			class="advanced-setting-card category-card"
-		>
-			<div class="category-card-header">
-				<h2 :class="getCategoryTitleClass(group.category)">
-					{{ getCategoryTitle(group.category) }}
-				</h2>
-				<span class="count-badge">{{ group.disabledSettings.length }}</span>
-			</div>
-
-			<div
-				v-for="setting in group.disabledSettings"
-				:key="setting"
-				class="setting-row"
-			>
-				<div class="line flex">
-					<p>{{ $t(setting + "Switch") }}</p>
-					<Switch
-						v-model="(settings[group.category] as Record<string, boolean>)[setting]"
-						class="ml-auto"
-					></Switch>
+				<div
+					v-for="setting in disabledSharedSettings"
+					:key="setting"
+					class="setting-row"
+				>
+					<div class="line flex">
+						<p>{{ $t(setting + "Switch") }}</p>
+						<Switch
+							:model-value="getSharedSettingValue(setting)"
+							class="ml-auto"
+							@update:model-value="setSharedSettingValue(setting, $event as boolean)"
+						></Switch>
+					</div>
+					<p class="description setting-description">
+						{{ $t(setting + "Description") }}
+					</p>
 				</div>
-				<p class="description setting-description">
-					{{ $t(setting + "Description") }}
-				</p>
-			</div>
-		</section>
-	</div>
+				<div
+					v-for="setting in disabledVideoSettings"
+					:key="setting"
+					class="setting-row"
+				>
+					<div class="line flex">
+						<p>{{ $t(setting + "Switch") }}</p>
+						<Switch
+							v-model="(settings.Video as Record<string, boolean>)[setting]"
+							class="ml-auto"
+						></Switch>
+					</div>
+					<p class="description setting-description">
+						{{ $t(setting + "Description") }}
+					</p>
+				</div>
+			</section>
+
+			<section
+				v-for="group in disabledSettingsByCategory"
+				:key="group.category"
+				class="advanced-setting-card category-card"
+			>
+				<div class="category-card-header">
+					<h2 :class="getCategoryTitleClass(group.category)">
+						{{ getCategoryTitle(group.category) }}
+					</h2>
+					<span class="count-badge">{{ group.disabledSettings.length }}</span>
+				</div>
+
+				<div
+					v-for="setting in group.disabledSettings"
+					:key="setting"
+					class="setting-row"
+				>
+					<div class="line flex">
+						<p>{{ $t(setting + "Switch") }}</p>
+						<Switch
+							v-model="(settings[group.category] as Record<string, boolean>)[setting]"
+							class="ml-auto"
+						></Switch>
+					</div>
+					<p class="description setting-description">
+						{{ $t(setting + "Description") }}
+					</p>
+				</div>
+			</section>
+		</div>
+	</main>
 </template>
 
 <style scoped>
@@ -214,8 +217,7 @@ watch(hasDisabledSetting, (value) => {
 }
 
 .category-grid {
-	@apply grid gap-4;
-	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	@apply grid grid-cols-1 gap-3;
 }
 
 .category-card {

@@ -61,8 +61,12 @@ body {
 	@apply text-base p-[10px_80px_20px_20px];
 }
 
+.advanced-page-container {
+	@apply mx-auto w-full max-w-5xl;
+}
+
 .advanced-settings-grid {
-	@apply grid gap-3 md:grid-cols-2;
+	@apply grid grid-cols-1 gap-3;
 }
 
 .advanced-setting-card {

@@ -191,7 +191,7 @@ const isMobile = /mobile|streamingEnhanced/i.test(navigator.userAgent)
 @reference "@/assets/base.css";
 
 .shared-settings {
-	@apply mx-auto flex w-full max-w-5xl flex-col gap-5 pb-10;
+	@apply flex flex-col gap-5 pb-10;
 }
 
 .page-header {

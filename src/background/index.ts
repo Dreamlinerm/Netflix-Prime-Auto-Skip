@@ -41,7 +41,7 @@ browser.runtime.onInstalled.addListener(async (opt) => {
 	if (opt.reason === "update" && is_DEV) {
 		browser.tabs.create({
 			active: true,
-			url: browser.runtime.getURL("src/ui/options-page/index.html#/options-page/install"),
+			url: browser.runtime.getURL("src/ui/options-page/index.html#/options-page/SharedSettings"),
 			// url: browser.runtime.getURL("src/ui/action-popup/index.html#/action-popup"),
 		})
 		// browser.tabs.create({
