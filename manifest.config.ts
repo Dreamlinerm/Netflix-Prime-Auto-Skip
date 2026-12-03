@@ -1,8 +1,7 @@
-import { env } from "node:process"
 import type { ManifestV3Export } from "@crxjs/vite-plugin"
 import packageJson from "./package.json" with { type: "json" }
 
-const { version, name, description, displayName } = packageJson
+const { version } = packageJson
 // Convert from Semver (example: 0.1.0-beta6)
 const [major, minor, patch] = version
 	// can only contain digits, dots, or dash
@@ -11,8 +10,9 @@ const [major, minor, patch] = version
 	.split(/[.-]/)
 
 export default {
-	name: env.mode === "staging" ? `[INTERNAL] ${name}` : displayName || name,
-	description,
+	name: "__MSG_extensionName__",
+	description: "__MSG_extensionDescription__",
+	default_locale: "en",
 	// up to four numbers separated by dots
 	version: `${major}.${minor}.${patch}`,
 	// semver is OK in "version_name"

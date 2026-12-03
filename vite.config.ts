@@ -7,7 +7,7 @@ import Icons from "unplugin-icons/vite"
 import Components from "unplugin-vue-components/vite"
 import { createHtmlPlugin } from "vite-plugin-html"
 import VueRouter from "vue-router/vite"
-import { defineConfig } from "vite"
+import { defineConfig, type Plugin } from "vite"
 import { configDefaults } from "vitest/config"
 // @ts-expect-error commonjs module
 import { defineViteConfig as define } from "./define.config.mjs"
@@ -35,6 +35,39 @@ function getImmediateDirectories(dirPath: string): string[] {
 	}
 }
 
+function webExtensionLocales(): Plugin {
+	return {
+		name: "web-extension-locales",
+		apply: "build" as const,
+		buildStart() {
+			const localesDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "src/locales")
+			for (const file of fs.readdirSync(localesDirectory)) {
+				if (!file.endsWith(".json")) continue
+
+				const locale = file.slice(0, -".json".length)
+				const translations = JSON.parse(
+					fs.readFileSync(resolve(localesDirectory, file), "utf8"),
+				) as Record<string, string>
+				const messages = Object.fromEntries(
+					(["extensionName", "extensionDescription"] as const).map((key) => {
+						const message = translations[key]
+						if (!message) {
+							throw new Error(`Missing "${key}" in locale file ${file}`)
+						}
+						return [key, { message }]
+					}),
+				)
+
+				this.emitFile({
+					type: "asset",
+					fileName: `_locales/${locale}/messages.json`,
+					source: JSON.stringify(messages, null, "\t"),
+				})
+			}
+		},
+	}
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
 	resolve: {
@@ -47,6 +80,7 @@ export default defineConfig({
 	},
 
 	plugins: [
+		webExtensionLocales(),
 		VueI18nPlugin({
 			include: resolve(dirname(fileURLToPath(import.meta.url)), "./src/locales/**"),
 			globalSFCScope: true,

@@ -93,6 +93,8 @@ The DRM for each streaming service will be installed automatically when a video 
 
 We welcome contributions to the translation of the extension. If you're interested in helping us translate the extension to your language look [here](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/wiki/Add-or-Fix-Language-Localization).
 
+Browser extension metadata and packaged `_locales/<language>/messages.json` catalogs are generated from `src/locales/*.json` during both browser builds. The catalogs include only `extensionName` and `extensionDescription`; the extension UI continues to use its existing i18n module.
+
 <!-- description -->
 
 ✨ Features
