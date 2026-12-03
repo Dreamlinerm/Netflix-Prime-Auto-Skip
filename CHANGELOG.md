@@ -1,5 +1,10 @@
 # Changelog
 
+# 1.1.113
+
+- Add Store description localization
+- Add new homepage streaming.krebber.dev
+
 # 1.1.112
 
 - Amazon: new feature "Always use default audio track": Prevents your last audio language from carrying over to the next title.
