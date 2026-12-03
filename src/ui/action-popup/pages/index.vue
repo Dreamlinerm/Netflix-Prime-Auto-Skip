@@ -150,7 +150,7 @@ function openHiddenTitles() {
 		</a>
 		<a
 			class="btn btn-secondary rounded-2xl"
-			href="https://github.com/sponsors/Dreamlinerm"
+			href="https://streaming.krebber.dev/donate"
 			target="_blank"
 		>
 			<i-mdi-gift

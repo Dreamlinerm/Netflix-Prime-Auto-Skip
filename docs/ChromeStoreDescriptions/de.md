@@ -49,7 +49,7 @@ Diese Erweiterung ist quelloffen! Fühlen Sie sich frei, zum Code auf [Github](h
 
 💕 Genießen Sie Streaming enhanced?
 Wenn Ihnen das verbesserte Streaming-Erlebnis gefällt, hinterlassen Sie bitte eine 5-Sterne-Bewertung! Bewertungen helfen dabei, Vertrauen aufzubauen und neue Nutzer zu gewinnen.
-Wenn Sie die weitere Entwicklung unterstützen möchten, können Sie mir einen [Kaffee](https://github.com/sponsors/Dreamlinerm) ausgeben.
+Wenn Sie die weitere Entwicklung unterstützen möchten, können Sie mir einen [Kaffee](https://streaming.krebber.dev/donate) ausgeben.
 
 Haftungsausschluss
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll und HBO max sind Marken und der Autor dieses Addons ist nicht mit diesen Unternehmen verbunden.

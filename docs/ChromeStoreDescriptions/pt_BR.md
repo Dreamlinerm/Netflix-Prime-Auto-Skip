@@ -49,7 +49,7 @@ Esta extensão é de código aberto! Sinta-se à vontade para contribuir ou expl
 
 💕 Gostou do streaming aprimorado?
 Se estiver gostando da experiência de streaming aprimorada, considere deixar uma avaliação de 5 estrelas! As avaliações ajudam a criar confiança e a atrair novos usuários.
-Se quiser apoiar o desenvolvimento, você pode me pagar um [café](https://github.com/sponsors/Dreamlinerm).
+Se quiser apoiar o desenvolvimento, você pode me pagar um [café](https://streaming.krebber.dev/donate).
 
 Isenção de responsabilidade
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll e HBO max são marcas registradas e o autor deste complemento não é afiliado a essas empresas.

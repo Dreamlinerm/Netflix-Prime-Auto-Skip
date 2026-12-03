@@ -49,7 +49,7 @@ To rozszerzenie jest open-source! Zachęcamy do współtworzenia lub zapoznania 
 
 💕 Korzystasz z ulepszonego strumieniowania?
 Jeśli korzystasz z ulepszonego strumieniowania, rozważ pozostawienie 5-gwiazdkowej recenzji! Recenzje pomagają budować zaufanie i przyciągać nowych użytkowników.
-Jeśli chcesz wesprzeć dalszy rozwój, możesz kupić mi [kawę](https://github.com/sponsors/Dreamlinerm).
+Jeśli chcesz wesprzeć dalszy rozwój, możesz kupić mi [kawę](https://streaming.krebber.dev/donate).
 
 Zastrzeżenie
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll i HBO max są znakami towarowymi, a autor tego dodatku nie jest powiązany z tymi firmami.

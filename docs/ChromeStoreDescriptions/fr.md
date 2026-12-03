@@ -49,7 +49,7 @@ Cette extension est open-source ! N'hésitez pas à contribuer ou à explorer le
 
 💕 Enjoying Streaming enhanced?
 Si vous appréciez l'expérience de streaming améliorée, n'hésitez pas à laisser un commentaire 5 étoiles ! Les commentaires aident à établir la confiance et à attirer de nouveaux utilisateurs.
-Si vous souhaitez soutenir le développement futur, vous pouvez m'acheter un [café](https://github.com/sponsors/Dreamlinerm).
+Si vous souhaitez soutenir le développement futur, vous pouvez m'acheter un [café](https://streaming.krebber.dev/donate).
 
 Disclaimer
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll et HBO max sont des marques déposées et l'auteur de cet addon n'est pas affilié à ces sociétés.

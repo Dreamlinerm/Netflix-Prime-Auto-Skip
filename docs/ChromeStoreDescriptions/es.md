@@ -49,7 +49,7 @@ Soporte Android en modo Escritorio:
 
 💕 ¿Disfrutas de la experiencia de streaming mejorada?
 Si estás disfrutando de la experiencia de streaming mejorada, por favor, ¡considera dejar un comentario de 5 estrellas! Los comentarios ayudan a generar confianza y atraer a nuevos usuarios.
-Si desea apoyar el desarrollo, puede comprarme un [café](https://github.com/sponsors/Dreamlinerm).
+Si desea apoyar el desarrollo, puede comprarme un [café](https://streaming.krebber.dev/donate).
 
 Aviso legal
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll y HBO max son marcas comerciales y el autor de este complemento no está afiliado a estas empresas.

@@ -55,7 +55,7 @@ Broken Features:
 This extension is open-source! Feel free to contribute or explore the code on [Github](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip).
 
 💕 Enjoying Streaming enhanced?
-If you'd like to support further development, you can buy me a [coffee](https://github.com/sponsors/Dreamlinerm).
+If you'd like to support further development, you can buy me a [coffee](https://streaming.krebber.dev/donate).
 If you’re enjoying the enhanced streaming experience, please consider leaving a 5-star review!
 
 Disclaimer

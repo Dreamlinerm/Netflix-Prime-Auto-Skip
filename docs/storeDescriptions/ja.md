@@ -49,7 +49,7 @@
 
 💕 強化されたストリーミングをお楽しみですか?
 強化されたストリーミング体験をお楽しみいただけている場合は、5 つ星のレビューを残すことを検討してくださいレビューは信頼を築き、新しいユーザーを引き付けるのに役立ちます
-さらなる開発をサポートしたい場合は、私に[コーヒー](https://github.com/sponsors/Dreamlinerm)をおごっていただけます
+さらなる開発をサポートしたい場合は、私に[コーヒー](https://streaming.krebber.dev/donate)をおごっていただけます
 
 免責事項
 Netflix、Prime Video、Disney+ (Hotstar、STAR+)、Crunchyroll、HBO max は商標であり、このアドオンの作者はこれらの企業と提携していません

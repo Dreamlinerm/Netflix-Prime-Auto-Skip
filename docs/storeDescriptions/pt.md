@@ -49,7 +49,7 @@ Esta extensão é de código aberto! Sinta-se à vontade para contribuir ou expl
 
 💕 Está a gostar do streaming melhorado?
 Se está a gostar da experiência de streaming melhorada, considere deixar uma avaliação de 5 estrelas! As avaliações ajudam a criar confiança e a atrair novos utilizadores.
-Se quiser apoiar o desenvolvimento, pode comprar-me um [café](https://github.com/sponsors/Dreamlinerm).
+Se quiser apoiar o desenvolvimento, pode comprar-me um [café](https://streaming.krebber.dev/donate).
 
 Disclaimer
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll e HBO max são marcas comerciais e o autor deste addon não é afiliado a estas empresas.

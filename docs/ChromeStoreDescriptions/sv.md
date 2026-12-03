@@ -50,7 +50,7 @@ Det här tillägget är öppen källkod! Känn dig fri att bidra eller utforska 
 
 💕 Njuter du av förbättrad streaming?
 Om du njuter av den förbättrade streamingupplevelsen, överväg att lämna en 5-stjärnig recension! Recensioner hjälper till att bygga förtroende och locka nya användare.
-Om du vill stödja vidareutveckling kan du köpa mig en [kaffe](https://github.com/sponsors/Dreamlinerm).
+Om du vill stödja vidareutveckling kan du köpa mig en [kaffe](https://streaming.krebber.dev/donate).
 
 Disclaimer
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll och HBO max är varumärken och författaren till detta tillägg är inte ansluten till dessa företag.

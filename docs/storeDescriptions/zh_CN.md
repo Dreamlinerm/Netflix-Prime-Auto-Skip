@@ -49,7 +49,7 @@
 
 💕 喜欢增强的流媒体体验吗？
 如果您喜欢增强的流媒体体验，请考虑留下 5 星评价！评论有助于建立信任并吸引新用户。
-如果您想支持进一步开发，可以给我买一杯[咖啡](https://github.com/sponsors/Dreamlinerm)。
+如果您想支持进一步开发，可以给我买一杯[咖啡](https://streaming.krebber.dev/donate)。
 
 免责声明
 Netflix、Prime Video、Disney+ (Hotstar、STAR+)、Crunchyroll 和 HBO max 是商标，此插件的作者与这些公司没有任何关联。

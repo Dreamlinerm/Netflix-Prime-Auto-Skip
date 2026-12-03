@@ -64,7 +64,7 @@ function openSettings() {
 			</a>
 			<a
 				class="flex flex-center"
-				href="https://github.com/sponsors/Dreamlinerm"
+				href="https://streaming.krebber.dev/donate"
 				target="_blank"
 			>
 				<i-mdi-gift

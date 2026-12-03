@@ -49,7 +49,7 @@ Bu uzantı açık kaynaklıdır! Katkıda bulunmaktan veya [Github](https://gith
 
 💕 Geliştirilmiş Akışın Keyfini Çıkarıyor musunuz?
 Geliştirilmiş akış deneyiminin keyfini çıkarıyorsanız, lütfen 5 yıldızlı bir yorum bırakmayı düşünün! Yorumlar güven oluşturmaya ve yeni kullanıcılar çekmeye yardımcı olur.
-Daha fazla geliştirmeyi desteklemek isterseniz, bana bir [kahve](https://github.com/sponsors/Dreamlinerm) satın alabilirsiniz.
+Daha fazla geliştirmeyi desteklemek isterseniz, bana bir [kahve](https://streaming.krebber.dev/donate) satın alabilirsiniz.
 
 Bildirim
 Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll ve HBO max ticari markalardır ve bu eklentinin yazarı bu şirketlerle bağlantılı değildir.
