@@ -8,6 +8,8 @@
 	--color-amazon: #00aeef;
 	--color-disney: #1d1fff;
 	--color-crunchyroll: #f78b24;
+	--color-surface-hover-strong: #343434;
+	--color-border: #303030;
 }
 
 @plugin "daisyui";
@@ -29,15 +31,30 @@
 	prefersdark: true;
 	color-scheme: dark;
 
-	--color-primary: #242424;
-	--color-primary-content: #fff;
+	--color-primary: #252525;
+	--color-primary-content: #f5f5f5;
 	--color-secondary: #0082fc;
 	--color-secondary-content: #fff;
-	--color-accent: #00ffff;
-	--color-neutral: #161616;
-	--color-base-100: #212121;
+	--color-accent: #ff414b;
+	--color-neutral: #242424;
+	--color-neutral-content: #999;
+	--color-base-100: #111;
+	--color-base-200: #1c1c1c;
+	--color-base-300: #222;
+	--color-base-content: #f5f5f5;
 	--color-error: #ff5861;
 	--color-error-content: #fff;
+}
+
+html,
+body,
+#app {
+	min-height: 100%;
+}
+
+body {
+	background-color: var(--color-base-100);
+	color: var(--color-base-content);
 }
 
 .description {
@@ -79,7 +96,7 @@ h3 {
 ::-webkit-scrollbar {
 	width: 8px;
 	height: 8px;
-	background-color: #212121;
+	background-color: var(--color-base-100);
 }
 ::-webkit-scrollbar-thumb {
 	background: grey;

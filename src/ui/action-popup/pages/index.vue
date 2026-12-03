@@ -164,14 +164,19 @@ function openHiddenTitles() {
 
 <style scoped>
 @reference "@/assets/base.css";
+
+.tooltip-content {
+	@apply text-white;
+}
+
 /* When you mouse over the navigation links, change their color */
 .menuButton:hover,
 .popupMenuButton:hover {
-	background-color: #4d0000;
+	background-color: var(--color-surface-hover-strong);
 }
 
 .popupMenuButton {
-	@apply rounded-[15px] p-5 bg-[#242424] cursor-pointer text-white flex items-center select-none;
+	@apply rounded-[15px] p-5 bg-primary cursor-pointer text-white flex items-center select-none;
 }
 .popupMenuButton .icon {
 	@apply m-0 w-full h-auto;

@@ -414,7 +414,7 @@ watch(filteredRows, ensurePosters, { immediate: true })
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	border: 1px solid #ccc;
+	border: 1px solid var(--color-border);
 	border-radius: 8px;
 	padding: 6px;
 	overflow: hidden;
@@ -424,7 +424,7 @@ watch(filteredRows, ensurePosters, { immediate: true })
 	aspect-ratio: 2 / 3;
 	object-fit: cover;
 	border-radius: 4px;
-	background: #333;
+	background: var(--color-base-200);
 }
 .poster-placeholder {
 	display: flex;
@@ -432,7 +432,7 @@ watch(filteredRows, ensurePosters, { immediate: true })
 	justify-content: center;
 	font-size: 2rem;
 	color: #999;
-	background: #222;
+	background: var(--color-base-300);
 }
 .card-title {
 	margin: 4px 0 0 0;
@@ -469,7 +469,7 @@ watch(filteredRows, ensurePosters, { immediate: true })
 	height: 60px;
 	object-fit: cover;
 	border-radius: 4px;
-	background: #333;
+	background: var(--color-base-200);
 }
 .detail-table th,
 .detail-table td {

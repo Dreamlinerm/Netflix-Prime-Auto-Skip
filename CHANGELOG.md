@@ -4,6 +4,7 @@
 
 - Add Store description localization
 - Add new homepage streaming.krebber.dev
+- New popup design
 
 # 1.1.112
 
