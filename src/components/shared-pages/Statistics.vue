@@ -1,5 +1,8 @@
 <template>
-	<div class="flex items-center">
+	<div
+		class="flex items-center"
+		:class="advancedSettings ? 'mb-5' : ''"
+	>
 		<RouterLinkUp v-if="!advancedSettings" />
 		<h1>
 			{{ $t("skippedTime") }}
