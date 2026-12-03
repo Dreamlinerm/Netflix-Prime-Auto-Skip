@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const githubUrl = __GITHUB_URL__
 function openHiddenTitles() {
 	browser.tabs.create({ url: browser.runtime.getURL("src/ui/options-page/index.html#/options-page/HiddenTitles") })
 }
@@ -139,25 +138,36 @@ function openHiddenTitles() {
 			</div>
 		</div>
 	</div>
-	<div class="grid grid-cols-2 gap-2 pt-2">
+	<div class="grid grid-cols-3 gap-2 pt-2">
 		<a
-			class="btn btn-secondary rounded-2xl"
-			:href="githubUrl"
+			class="btn btn-primary rounded-2xl"
+			href="https://streaming.krebber.dev"
 			target="_blank"
 		>
-			<i-mdi-github class="icon" />
-			Github
+			<span class="flex items-center justify-center gap-2 whitespace-nowrap">
+				<i-mdi-web class="icon h-5 w-5 shrink-0" />
+				Website
+			</span>
 		</a>
 		<a
 			class="btn btn-secondary rounded-2xl"
 			href="https://streaming.krebber.dev/donate"
 			target="_blank"
 		>
-			<i-mdi-gift
-				height="2rem"
-				width="2rem"
-			/>
-			{{ $t("donate") }}
+			<span class="flex items-center justify-center gap-2 whitespace-nowrap">
+				<i-mdi-gift class="icon h-5 w-5 shrink-0" />
+				{{ $t("donate") }}
+			</span>
+		</a>
+		<a
+			class="btn btn-primary rounded-2xl"
+			href="https://discord.gg/5fBYathA7d"
+			target="_blank"
+		>
+			<span class="flex items-center justify-center gap-2 whitespace-nowrap">
+				<i-mdi-discord class="icon h-5 w-5 shrink-0" />
+				Discord
+			</span>
 		</a>
 	</div>
 </template>
@@ -176,7 +186,7 @@ function openHiddenTitles() {
 }
 
 .popupMenuButton {
-	@apply rounded-[15px] p-5 bg-primary cursor-pointer text-white flex items-center select-none;
+	@apply aspect-square w-full rounded-[15px] p-5 bg-primary cursor-pointer text-white flex items-center select-none;
 }
 .popupMenuButton .icon {
 	@apply m-0 w-full h-auto;
