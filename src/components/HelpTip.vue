@@ -1,17 +1,37 @@
 <script setup lang="ts">
 defineProps<{ text: string }>()
+
+// only rendered while open and shifted into the window, otherwise it causes a horizontal scrollbar
+const MAX_WIDTH = 224 // max-w-56
+const MARGIN = 8
+const tip = ref<HTMLElement | null>(null)
+const open = ref(false)
+const left = ref(-MARGIN)
+function show() {
+	const iconLeft = tip.value?.getBoundingClientRect().left ?? 0
+	const maxLeft = document.documentElement.clientWidth - MARGIN - MAX_WIDTH - iconLeft
+	left.value = Math.min(-MARGIN, maxLeft)
+	open.value = true
+}
 </script>
 
 <template>
 	<span
+		ref="tip"
 		class="tooltip help-tip"
+		:class="{ 'tooltip-open': open }"
 		tabindex="0"
 		:aria-label="text"
+		@mouseenter="show"
+		@mouseleave="open = false"
+		@focus="show"
+		@blur="open = false"
 	>
 		<i-mdi-help-circle-outline class="h-4 w-4" />
 		<span
+			v-if="open"
 			class="tooltip-content help-tip-content"
-			style="transform: unset; inset: auto auto var(--tt-off) -0.5rem"
+			:style="{ transform: 'unset', inset: `auto auto var(--tt-off) ${left}px` }"
 		>
 			{{ text }}
 		</span>
