@@ -45,6 +45,13 @@ browser.tabs.query(query).then(callback)
 <style>
 @import "@/assets/base.css";
 
+/* otherwise chrome never shrinks the popup again after a taller page */
+html,
+body,
+#app {
+	min-height: 0;
+}
+
 h1 {
 	@apply text-lg;
 }
