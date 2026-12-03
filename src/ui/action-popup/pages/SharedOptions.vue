@@ -1,7 +1,15 @@
 <template>
 	<div class="page-title">
 		<RouterLinkUp />
-		<h1>{{ $t("sharedPageTitle") }}</h1>
+		<h1 class="min-w-0 leading-tight">{{ $t("sharedPageTitle") }}</h1>
+		<a
+			class="btn btn-secondary ml-auto shrink-0 gap-2 rounded-xl"
+			href="https://streaming.krebber.dev/donate"
+			target="_blank"
+		>
+			<i-mdi-gift class="h-5 w-5" />
+			{{ $t("donate") }}
+		</a>
 	</div>
 	<section class="setting-group">
 		<SettingItem
