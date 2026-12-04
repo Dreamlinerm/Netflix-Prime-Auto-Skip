@@ -31,7 +31,7 @@ Plattformsspecifika funktioner:
 
 - Crunchyroll:
     - Väljer automatiskt din senast använda profil
-    - Lägger till filter i utgivningskalendern
+    - Utgivningskalendern: visar bara din bevakningslista, lägger till kommande sändningstider för dina serier och markerar avsnitt du redan sett
     - Förstorar videon till hela fönstret
 
 Fungerar på Android i Firefox (skrivbordsläge) för:

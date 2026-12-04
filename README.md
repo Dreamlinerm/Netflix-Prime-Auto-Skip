@@ -130,7 +130,7 @@ Platform-specific features:
 
 - Crunchyroll:
     - Automatically selects your last-used profile
-    - Adds filters to the release calendar
+    - Release calendar: shows only your watchlist, adds the upcoming air times of your shows and marks episodes you already watched
     - Expands the video to fill the whole window
 
 Works on Android in Firefox (desktop mode) for:

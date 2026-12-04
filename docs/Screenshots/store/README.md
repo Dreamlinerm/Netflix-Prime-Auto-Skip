@@ -2,7 +2,7 @@
 
 Each `*.html` file here is one 1280x800 store image. `Platforms.html` uses the logos in `docs/Logos`.
 `npm run screenshots` renders all of them to `docs/Screenshots/<name>.png` with Microsoft Edge (or Chrome).
-Render only some with `npm run screenshots -- "Platforms" "Upcoming Air Times"`.
+Render only some with `npm run screenshots -- "Platforms" "Calendar Fixes"`.
 
 - **Title:** the `<h1>` text.
 - **Picture:** the `<img>` in `.shot`, taken from `raw/`. Replace a raw PNG and render again to update an image.

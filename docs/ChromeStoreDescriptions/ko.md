@@ -31,7 +31,7 @@ Netflix, Prime Video, Disney+, Crunchyroll, HBO Max, Paramount+에서 인트로,
 
   • Crunchyroll:
       • 마지막으로 사용한 프로필을 자동으로 선택
-      • 출시 캘린더에 필터 추가
+      • 출시 캘린더: 관심 목록만 표시, 내 작품의 다음 방영 시간 추가, 이미 본 에피소드 표시
       • 동영상을 창 전체로 확대
 
 Android의 Firefox(데스크톱 모드)에서 지원:

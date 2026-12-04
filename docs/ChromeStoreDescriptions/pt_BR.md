@@ -31,7 +31,7 @@ Recursos específicos de cada plataforma:
 
   • Crunchyroll:
       • Seleciona automaticamente o último perfil usado
-      • Adiciona filtros ao calendário de lançamentos
+      • Calendário de lançamentos: mostra só a sua lista, adiciona os próximos horários das suas séries e marca os episódios já assistidos
       • Amplia o vídeo para a janela inteira
 
 Funciona no Android com o Firefox (modo desktop) para:

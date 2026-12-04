@@ -31,7 +31,7 @@ Plattformspezifische Funktionen:
 
   • Crunchyroll:
       • Wählt automatisch dein zuletzt verwendetes Profil aus
-      • Fügt dem Veröffentlichungskalender Filter hinzu
+      • Veröffentlichungskalender: zeigt nur deine Watchlist, ergänzt kommende Sendezeiten deiner Serien und markiert bereits gesehene Folgen
       • Vergrößert das Video auf das ganze Fenster
 
 Funktioniert auf Android in Firefox (Desktop-Modus) für:

@@ -31,7 +31,7 @@ Funciones específicas de cada plataforma:
 
   • Crunchyroll:
       • Selecciona automáticamente tu último perfil utilizado
-      • Añade filtros al calendario de estrenos
+      • Calendario de estrenos: muestra solo tu lista, añade los próximos horarios de tus series y marca los episodios que ya has visto
       • Amplía el vídeo a toda la ventana
 
 Funciona en Android con Firefox (modo escritorio) para:

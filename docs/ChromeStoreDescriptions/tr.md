@@ -31,7 +31,7 @@ Platforma özel özellikler:
 
   • Crunchyroll:
       • Son kullandığınız profili otomatik olarak seçer
-      • Yayın takvimine filtreler ekler
+      • Yayın takvimi: yalnızca izleme listenizi gösterir, dizilerinizin yaklaşan yayın saatlerini ekler ve izlediğiniz bölümleri işaretler
       • Videoyu tüm pencereye genişletir
 
 Android'de Firefox'ta (masaüstü modu) şunlar için çalışır:

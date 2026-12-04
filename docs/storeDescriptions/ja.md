@@ -31,7 +31,7 @@ Netflix、Prime Video、Disney+、Crunchyroll、HBO Max、Paramount+ で、イ�
 
 - Crunchyroll:
     - 最後に使用したプロフィールを自動的に選択
-    - リリースカレンダーにフィルターを追加
+    - リリースカレンダー: ウォッチリストのみを表示、視聴中の作品の今後の配信時間を追加、視聴済みのエピソードをマーク
     - 動画をウィンドウ全体に拡大
 
 Android の Firefox（デスクトップモード）で次のサービスに対応:
