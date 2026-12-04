@@ -60,7 +60,7 @@ The DRM for each streaming service will be installed automatically when a video 
         <img src="docs/Logos/max.svg" width="20%">
         <img src="docs/Logos/disney.svg" width="20%">
         <img src="docs/Logos/Disney-Plus-HotstarBackground.webp" width="20%">
-        <img src="docs/Logos/starplus.png" width="20%" style="background-color:white;">
+        <img src="docs/Logos/starplus.svg" width="20%" style="background-color:white;">
       </td>
     </tr>
 </table>
