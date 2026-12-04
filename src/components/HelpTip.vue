@@ -13,6 +13,11 @@ function show() {
 	left.value = Math.min(-MARGIN, maxLeft)
 	open.value = true
 }
+function hide() {
+	open.value = false
+}
+// lets the label next to the icon open the tooltip as well
+defineExpose({ show, hide })
 </script>
 
 <template>
@@ -23,9 +28,9 @@ function show() {
 		tabindex="0"
 		:aria-label="text"
 		@mouseenter="show"
-		@mouseleave="open = false"
+		@mouseleave="hide"
 		@focus="show"
-		@blur="open = false"
+		@blur="hide"
 	>
 		<i-mdi-help-circle-outline class="h-4 w-4" />
 		<span
@@ -43,7 +48,7 @@ function show() {
 
 .help-tip {
 	--tt-bg: var(--color-base-content);
-	@apply inline-flex shrink-0 cursor-help rounded-full text-base-content/45 hover:text-base-content focus-visible:text-base-content;
+	@apply inline-flex shrink-0 cursor-pointer rounded-full text-base-content/45 hover:text-base-content focus-visible:text-base-content;
 }
 .help-tip-content {
 	@apply w-max max-w-56 rounded-lg bg-base-content text-base-100 px-3 py-2 text-left text-xs leading-relaxed font-normal whitespace-normal;
