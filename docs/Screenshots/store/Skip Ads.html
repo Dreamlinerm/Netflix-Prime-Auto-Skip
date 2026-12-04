@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link
+			rel="stylesheet"
+			href="store.css"
+		/>
+		<style>
+			/* fast-forward badge on the ad frame */
+			.badge {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				display: flex;
+				align-items: center;
+				gap: 18px;
+				padding: 18px 34px 18px 28px;
+				border-radius: 999px;
+				background: rgb(0 0 0 / 72%);
+				box-shadow: 0 0 0 2px rgb(255 255 255 / 25%);
+				color: #fff;
+				font:
+					600 64px / 1 "Segoe UI",
+					sans-serif;
+				transform: translate(-50%, -50%);
+			}
+			.badge svg {
+				width: 76px;
+				height: 76px;
+				fill: #e50914;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Skip Ads</h1>
+		<div class="content">
+			<div
+				class="shot"
+				style="--crop-x: 0; --crop-y: 0; --crop-w: 1920; --crop-h: 980"
+			>
+				<img src="raw/Netflix-ad.png" />
+				<div class="badge">
+					<svg
+						viewBox="0 0 24 24"
+						aria-hidden="true"
+					>
+						<path d="M2 5v14l9-7zm10 0v14l9-7z" />
+					</svg>
+					Ad
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

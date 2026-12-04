@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link
+			rel="stylesheet"
+			href="store.css"
+		/>
+		<style>
+			/* marks the slider; positions are in pixels of the cropped raw image, so they scale with the shot */
+			.highlight {
+				position: absolute;
+				left: calc(var(--x) * var(--scale) * 1px);
+				top: calc(var(--y) * var(--scale) * 1px);
+				width: calc(var(--w) * var(--scale) * 1px);
+				height: calc(var(--h) * var(--scale) * 1px);
+				border: 3px solid #e50914;
+				border-radius: 999px;
+				box-shadow: 0 0 24px rgb(229 9 20 / 60%);
+			}
+			.keys {
+				position: absolute;
+				right: calc(var(--right) * var(--scale) * 1px);
+				bottom: calc(var(--bottom) * var(--scale) * 1px);
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				padding: 10px 18px;
+				border-radius: 12px;
+				background: rgb(0 0 0 / 72%);
+				box-shadow: 0 0 0 1.5px rgb(255 255 255 / 25%);
+				color: #fff;
+				font:
+					400 24px / 1 "Segoe UI",
+					sans-serif;
+			}
+			.keys kbd {
+				min-width: 36px;
+				padding: 5px 9px;
+				border-radius: 6px;
+				background: #fff;
+				color: #111;
+				font:
+					600 22px / 1 "Segoe UI",
+					sans-serif;
+				text-align: center;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Speed Slider</h1>
+		<div class="content">
+			<div
+				class="shot"
+				style="--crop-x: 720; --crop-y: 430; --crop-w: 1200; --crop-h: 650"
+			>
+				<img src="raw/netflix-slider.png" />
+				<div
+					class="highlight"
+					style="--x: 698; --y: 562; --w: 304; --h: 64"
+				></div>
+				<div
+					class="keys"
+					style="--right: 60; --bottom: 200"
+				>
+					Keyboard:
+					<kbd>s</kbd>
+					slower
+					<kbd>d</kbd>
+					faster
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
