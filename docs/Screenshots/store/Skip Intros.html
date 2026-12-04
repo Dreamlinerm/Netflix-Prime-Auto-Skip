@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link
+			rel="stylesheet"
+			href="store.css"
+		/>
+		<style>
+			/* two steps side by side: the intro is skipped, then it can be rewound */
+			.content {
+				gap: 30px;
+			}
+			figure {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			figcaption {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				color: #fff;
+				font:
+					400 28px / 1 "Segoe UI",
+					sans-serif;
+			}
+			figcaption b {
+				display: grid;
+				width: 38px;
+				height: 38px;
+				place-items: center;
+				border-radius: 50%;
+				background: #e50914;
+				font-size: 22px;
+				font-weight: 600;
+			}
+			.shot {
+				--scale: 0.4795;
+			}
+			/* marks a button; positions are in pixels of the cropped raw image, so they scale with the shot */
+			.highlight {
+				position: absolute;
+				left: calc(var(--x) * var(--scale) * 1px);
+				top: calc(var(--y) * var(--scale) * 1px);
+				width: calc(var(--w) * var(--scale) * 1px);
+				height: calc(var(--h) * var(--scale) * 1px);
+				border: 3px solid #e50914;
+				border-radius: var(--radius, 10px);
+				box-shadow: 0 0 24px rgb(229 9 20 / 70%);
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Skip Intros</h1>
+		<div class="content">
+			<figure>
+				<figcaption>
+					<b>1</b>
+					Skipped for you
+				</figcaption>
+				<div
+					class="shot"
+					style="--crop-x: 700; --crop-y: 38; --crop-w: 1220; --crop-h: 1042"
+				>
+					<img src="raw/crunchyroll-intro.png" />
+					<div
+						class="highlight"
+						style="--x: 1022; --y: 872; --w: 168; --h: 64; --radius: 999px"
+					></div>
+				</div>
+			</figure>
+			<figure>
+				<figcaption>
+					<b>2</b>
+					Rewind if you want to watch it
+				</figcaption>
+				<div
+					class="shot"
+					style="--crop-x: 700; --crop-y: 38; --crop-w: 1220; --crop-h: 1042"
+				>
+					<img src="raw/crunchyroll-rewind.png" />
+					<div
+						class="highlight"
+						style="--x: 1064; --y: 872; --w: 126; --h: 64; --radius: 999px"
+					></div>
+				</div>
+			</figure>
+		</div>
+	</body>
+</html>
