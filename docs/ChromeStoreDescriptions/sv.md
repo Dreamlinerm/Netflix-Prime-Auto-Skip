@@ -1,56 +1,54 @@
 ✨ Funktioner
 
-Du kan anpassa vilka funktioner som ska aktiveras i Inställningar.
+Hoppar automatiskt över intron, sammanfattningar, eftertexter och annonser på Netflix, Prime Video, Disney+, Crunchyroll, HBO Max och Paramount+. Varje funktion kan slås på eller av, för alla tjänster på en gång eller för varje tjänst för sig.
 
-Detta tillägg förbättrar din streamingupplevelse genom att automatiskt:
+  • Hoppa över annonser
+  • Hoppa över intron och sammanfattningar
+  • Hoppa över eftertexter, eller alltid titta på dem
+  • Visa TMDB-betyg för alla filmer och serier (MyAnimeList-betyg på Crunchyroll)
+  • Dölj titlar som inte intresserar dig (Netflix, Prime Video, Disney+)
+  • Justera uppspelningshastigheten (kortkommandon: s, d)
+  • Spela upp automatiskt när du går till helskärm
+  • Gå till helskärm med ett dubbelklick
+  • Scrolla för att ändra volymen
 
-  • Blockera annonser
-  • Skippa intron och sammanfattningar
-  • Skippa eftertexter
-  • Visa TMDB-betyg för alla program
-  • Göm film-knappen
-  • Lägga till anpassningsbar uppspelningshastighet kontroll  (kortkommandon för tangentbord: s, d)
-  • Automatiskt börja spela upp videor i helskärm
-  • Gå till helskärm vid dubbelklick
-  • Bläddra för att ändra volymen
-
-Platform-Specifika funktioner:
+Plattformsspecifika funktioner:
 
   • Netflix:
-      • Kommer ihåg och väljer din senast använda profil automatiskt
-      • Blockerar inaktivitetsvarningen "Tittar du fortfarande?"
-      • Ta bort spel från Netflix
+      • Väljer automatiskt din senast använda profil
+      • Blockerar frågan "Tittar du fortfarande?"
+      • Tar bort spel från Netflix
 
-  • Amazon Prime Video:
-      • Skippar självreklamerande annonser (för Prime Video-produktioner)
-      • Använd alltid standardljudspåret: förhindrar att ditt senaste ljudspråk följer med till nästa titel
-      • Filtrerar bort betalt innehåll (filmer, serier) från startsidan
-      • Tar bort oskärpeeffekten när du håller muspekaren över videoklipp
-      • Flyttar kategorin "Fortsätt" till toppen av sidan
-      • Dölj Xray Quick View över en video
+  • Prime Video:
+      • Hoppar över egenreklam för Prime Video-produktioner
+      • Använder alltid standardljudspåret, så att ditt senaste ljudspråk inte följer med till nästa titel
+      • Tar bort betalda filmer och serier från startsidan
+      • Döljer X-Ray-snabbvyn över videon
+      • Tar bort oskärpeeffekten när du håller muspekaren över videor
 
   • Disney+ (Hotstar, STAR+):
-      • Skippar självpromoterande annonser
+      • Hoppar över egenreklam
 
   • Crunchyroll:
-      • Kommer ihåg och väljer din senast använda profil automatiskt
-      • Lägger till filter i utgivningskalendern så att den blir användbar
-      • Videostorlek utökas till hela fönstret
+      • Väljer automatiskt din senast använda profil
+      • Lägger till filter i utgivningskalendern
+      • Förstorar videon till hela fönstret
 
-Androidstöd i skrivbordsläge:
+Fungerar på Android i Firefox (skrivbordsläge) för:
 
   • Prime Video
   • Disney+ (Hotstar, STAR+)
   • Crunchyroll
   • HBO Max
-  För att använda tillägget på en Android-telefon, ladda ner Firefox.
+
+Fungerar något inte?
+Streamingtjänster ändrar sina sidor då och då, vilket kan få en funktion att sluta fungera. Rapportera det i [GitHubs ärendehantering](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) så åtgärdar jag det så snart jag kan.
 
 ☔ Säker och öppen källkod
-Det här tillägget är öppen källkod! Känn dig fri att bidra eller utforska koden på [Github](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip).
+Inget konto och ingen spårning. Dina inställningar stannar i din webbläsare. För att visa betyg slås titlar upp på TMDB och MyAnimeList. Koden är öppen källkod på [GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip), utforska den gärna eller bidra.
 
-💕 Njuter du av förbättrad streaming?
-Om du njuter av den förbättrade streamingupplevelsen, överväg att lämna en 5-stjärnig recension! Recensioner hjälper till att bygga förtroende och locka nya användare.
-Om du vill stödja vidareutveckling kan du köpa mig en [kaffe](https://streaming.krebber.dev/donate).
+💕 Gillar du Streaming enhanced?
+Lämna gärna en recension, det hjälper andra att hitta tillägget. Om du vill stödja vidareutvecklingen kan du bjuda mig på en [kaffe](https://streaming.krebber.dev/donate).
 
-Disclaimer
-Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll och HBO max är varumärken och författaren till detta tillägg är inte ansluten till dessa företag.
+Ansvarsfriskrivning
+Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max och Paramount+ är varumärken som tillhör respektive ägare. Detta tillägg är inte anslutet till dessa företag.

@@ -1,62 +1,54 @@
 ✨ Features
 
-You can customize which features are enabled in the Settings.
+Automatically skip intros, recaps, credits and ads on Netflix, Prime Video, Disney+, Crunchyroll, HBO Max and Paramount+. Every feature can be turned on or off, for all services at once or for each service separately.
 
-This extension enhances your streaming experience by automatically:
-
-- Block Ads
-- Skipping Intros & Recaps
-- Skipping Credits
-- Displaying TMDB ratings for all shows
-- Hide Movie button
-- Adding customizable playback speed control (keyboard shortcuts: s, d)
-- Automatically start to play videos in fullscreen
-- Go fullscreen on double click
+- Skip ads
+- Skip intros & recaps
+- Skip credits, or always watch them
+- Show TMDB ratings on every movie and series (MyAnimeList ratings on Crunchyroll)
+- Hide titles you are not interested in (Netflix, Prime Video, Disney+)
+- Adjust the playback speed (keyboard shortcuts: s, d)
+- Play automatically when you go fullscreen
+- Go fullscreen with a double click
 - Scroll to change the volume
 
-Platform-Specific Features:
+Platform-specific features:
 
 - Netflix:
-    - Remembers and selects your last-used profile automatically
-    - Blocks the “Are you still watching?” inactivity warning
-    - Remove games from Netflix
+    - Automatically selects your last-used profile
+    - Blocks the “Are you still watching?” prompt
+    - Removes games from Netflix
 
-- Amazon Prime Video:
-    - Skips self-promotional ads (for Prime Video productions)
-    - Always use the default audio track: Prevents your last audio language from carrying over to the next title
-    - Filters out paid content (movies, series) from the home page
-    - Hide the Xray Quick View over a video
+- Prime Video:
+    - Skips self-promotional ads for Prime Video productions
+    - Always uses the default audio track, so your last audio language does not carry over to the next title
+    - Removes paid movies and series from the home page
+    - Hides the X-Ray quick view over the video
     - Removes the blur effect when hovering over videos
 
 - Disney+ (Hotstar, STAR+):
     - Skips self-promotional ads
 
 - Crunchyroll:
-    - Remembers and selects your last-used profile automatically
-    - Adds filters to the release calendar, so it is useable
-    - Video size expanded to entire window
+    - Automatically selects your last-used profile
+    - Adds filters to the release calendar
+    - Expands the video to fill the whole window
 
-Android Support in Desktop mode:
+Works on Android in Firefox (desktop mode) for:
 
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
-  To use the extension on an Android phone, download Firefox.
 
-Broken Features:
-
-- At any time the websites can update their UI, which may break various features of the extension.
-- If you encounter any issues, please report them on the [Github issue tracker](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues).
-- You can also write a review to report issues. Please avoid giving a bad rating, as I will always respond regardless of the rating, since I receive an E-mail.
-- Since I am a single developer, I may not be able to fix issues immediately. Please be patient and I will do my best to resolve them as soon as possible.
+Something not working?
+Streaming sites change their pages from time to time, which can break a feature. Please report it on the [GitHub issue tracker](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) and I will fix it as soon as I can.
 
 ☔ Safe & Open Source
-This extension is open-source! Feel free to contribute or explore the code on [Github](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip).
+No account and no tracking. Your settings stay in your browser. To show ratings, titles are looked up on TMDB and MyAnimeList. The code is open source on [GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip), feel free to explore it or contribute.
 
 💕 Enjoying Streaming enhanced?
-If you'd like to support further development, you can buy me a [coffee](https://streaming.krebber.dev/donate).
-If you’re enjoying the enhanced streaming experience, please consider leaving a 5-star review!
+Please leave a review, it helps others find the extension. If you would like to support further development, you can buy me a [coffee](https://streaming.krebber.dev/donate).
 
 Disclaimer
-Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll and HBO max are trademarks and the author of this addon is not affiliated with these companies.
+Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max and Paramount+ are trademarks of their respective owners. This extension is not affiliated with these companies.

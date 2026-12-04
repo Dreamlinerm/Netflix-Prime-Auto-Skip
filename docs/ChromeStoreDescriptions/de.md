@@ -1,55 +1,54 @@
 ✨ Funktionen
 
-Sie können in den Einstellungen festlegen, welche Funktionen aktiviert sind.
+Überspringt automatisch Intros, Zusammenfassungen, Abspann und Werbung auf Netflix, Prime Video, Disney+, Crunchyroll, HBO Max und Paramount+. Jede Funktion lässt sich ein  • und ausschalten, für alle Dienste auf einmal oder für jeden Dienst einzeln.
 
-Diese Erweiterung verbessert Ihr Streaming-Erlebnis durch automatisch:
-
-  • Werbung blockieren
-  • Überspringen von Intros & Zusammenfassungen
-  • Überspringen von Credits
-  • Anzeigen von TMDB-Bewertungen für alle Shows
-  • Film ausblenden button
-  • Hinzufügen eines anpassbaren Geschwindigkeitsreglers (Tastaturkürzel: s, d)
-  • Automatische Videowiedergabe im Vollbildmodus
-  • In Vollbildmodus gehen mit Doppelklick
+  • Werbung überspringen
+  • Intros & Zusammenfassungen überspringen
+  • Abspann überspringen oder immer ansehen
+  • TMDB-Bewertungen bei allen Filmen und Serien anzeigen (MyAnimeList-Bewertungen auf Crunchyroll)
+  • Titel ausblenden, die dich nicht interessieren (Netflix, Prime Video, Disney+)
+  • Wiedergabegeschwindigkeit anpassen (Tastenkürzel: s, d)
+  • Automatisch abspielen, wenn du in den Vollbildmodus wechselst
+  • Mit Doppelklick in den Vollbildmodus wechseln
   • Scrollen, um die Lautstärke zu ändern
 
-Plattform-spezifische Funktionen:
+Plattformspezifische Funktionen:
 
-  • Netflix: 
-      • Wählt das zuletzt verwendetes Profil automatisch aus
-      • Blockiert die Inaktivitätswarnung „Sehen Sie immer noch zu?
-      • Spiele aus Netflix entfernen
+  • Netflix:
+      • Wählt automatisch dein zuletzt verwendetes Profil aus
+      • Blockiert die Frage „Schaust du noch?“
+      • Entfernt Spiele aus Netflix
 
-  • Amazon Prime Video: 
-      • Überspringt Eigenwerbung (für Prime Video-Produktionen)
-      • Immer die Standard-Tonspur verwenden: Verhindert, dass die zuletzt gewählte Audiosprache auf den nächsten Titel übertragen wird
-      • Filtert kostenpflichtige Inhalte (Filme, Serien) auf der Startseite heraus
-      • Entfernt den Unschärfe-Effekt, wenn man mit dem Mauszeiger über Videos fährt
-      • Blenden Sie die Röntgenschnellansicht über einem Video aus
+  • Prime Video:
+      • Überspringt Eigenwerbung für Prime Video-Produktionen
+      • Verwendet immer die Standard-Tonspur, damit deine zuletzt gewählte Audiosprache nicht auf den nächsten Titel übertragen wird
+      • Entfernt kostenpflichtige Filme und Serien von der Startseite
+      • Blendet die X-Ray-Schnellansicht über dem Video aus
+      • Entfernt den Unschärfe-Effekt, wenn du mit der Maus über Videos fährst
 
-  • Disney+ (Hotstar, STAR+): 
+  • Disney+ (Hotstar, STAR+):
       • Überspringt Eigenwerbung
 
-  • Crunchyroll: 
-      • Wählt das zuletzt verwendetes Profil automatisch aus
-      • Fügt Filter zum Veröffentlichungskalender hinzu, so dass dieser nutzbar ist
-      • Erweitert die größe des Videos zum gesamten Browserfenster
+  • Crunchyroll:
+      • Wählt automatisch dein zuletzt verwendetes Profil aus
+      • Fügt dem Veröffentlichungskalender Filter hinzu
+      • Vergrößert das Video auf das ganze Fenster
 
-Android-Unterstützung im Desktop-Modus:
+Funktioniert auf Android in Firefox (Desktop-Modus) für:
 
   • Prime Video
   • Disney+ (Hotstar, STAR+)
   • Crunchyroll
   • HBO Max
-Um die Erweiterung auf Android zu verwenden, laden Sie Firefox herunter.
+
+Funktioniert etwas nicht?
+Streaming-Seiten ändern ihre Seiten von Zeit zu Zeit, wodurch eine Funktion kaputtgehen kann. Melde es bitte im [GitHub Issue Tracker](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues), dann behebe ich es so schnell wie möglich.
 
 ☔ Sicher & Open Source
-Diese Erweiterung ist quelloffen! Fühlen Sie sich frei, zum Code auf [Github](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip) beizutragen oder ihn zu erforschen.
+Kein Konto und kein Tracking. Deine Einstellungen bleiben in deinem Browser. Um Bewertungen anzuzeigen, werden Titel bei TMDB und MyAnimeList nachgeschlagen. Der Code ist Open Source auf [GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip), du kannst ihn dir gerne ansehen oder mitentwickeln.
 
-💕 Genießen Sie Streaming enhanced?
-Wenn Ihnen das verbesserte Streaming-Erlebnis gefällt, hinterlassen Sie bitte eine 5-Sterne-Bewertung! Bewertungen helfen dabei, Vertrauen aufzubauen und neue Nutzer zu gewinnen.
-Wenn Sie die weitere Entwicklung unterstützen möchten, können Sie mir einen [Kaffee](https://streaming.krebber.dev/donate) ausgeben.
+💕 Gefällt dir Streaming enhanced?
+Hinterlasse bitte eine Bewertung, das hilft anderen, die Erweiterung zu finden. Wenn du die weitere Entwicklung unterstützen möchtest, kannst du mir einen [Kaffee](https://streaming.krebber.dev/donate) ausgeben.
 
 Haftungsausschluss
-Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll und HBO max sind Marken und der Autor dieses Addons ist nicht mit diesen Unternehmen verbunden.
+Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max und Paramount+ sind Marken ihrer jeweiligen Inhaber. Diese Erweiterung ist nicht mit diesen Unternehmen verbunden.

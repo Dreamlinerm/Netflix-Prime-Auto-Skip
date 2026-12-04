@@ -1,55 +1,54 @@
 ✨ Funkcje
 
-Możesz dostosować, które funkcje są włączone w Ustawieniach.
+Automatycznie pomija czołówki, streszczenia, napisy końcowe i reklamy na Netflix, Prime Video, Disney+, Crunchyroll, HBO Max i Paramount+. Każdą funkcję można włączyć lub wyłączyć, dla wszystkich serwisów naraz albo dla każdego serwisu osobno.
 
-To rozszerzenie poprawia jakość streamowania w serwisach poprzez automatyczne:
+  • Pomijanie reklam
+  • Pomijanie czołówek i streszczeń
+  • Pomijanie napisów końcowych lub zawsze ich oglądanie
+  • Oceny TMDB przy każdym filmie i serialu (oceny MyAnimeList na Crunchyroll)
+  • Ukrywanie tytułów, które cię nie interesują (Netflix, Prime Video, Disney+)
+  • Regulacja prędkości odtwarzania (skróty klawiszowe: s, d)
+  • Automatyczne odtwarzanie po przejściu na pełny ekran
+  • Przejście na pełny ekran dwukrotnym kliknięciem
+  • Zmiana głośności przewijaniem
 
-  • Block Ads
-  • Skipping Intros & Recaps
-  • Skipping Credits
-  • Displaying TMDB ratings for all shows
-  • Przycisk Ukryj film
-  • Adding customizable playback speed odtwarzania (skróty klawiaturowe: s, d)
-  • Automatyczne uruchamianie odtwarzania filmów na pełnym ekranie
-  • Przejście na pełny ekran po dwukrotnym kliknięciu
-  • Przewiń, aby zmienić głośność
-
-Platforma-Cechy szczególne:
+Funkcje dla poszczególnych platform:
 
   • Netflix:
-      • Zapamiętuje i automatycznie wybiera ostatnio używany profil
-      • Blokuje ostrzeżenie o braku aktywności "Czy nadal oglądasz?"
-      • Usuwanie gier z serwisu Netflix
+      • Automatycznie wybiera ostatnio używany profil
+      • Blokuje pytanie „Czy nadal oglądasz?”
+      • Usuwa gry z Netflixa
 
-  • Amazon Prime Video:
-      • Omija reklamy autopromocyjne (dla produkcji Prime Video)
-      • Zawsze używaj domyślnej ścieżki audio: zapobiega przeniesieniu ostatnio używanego języka audio do następnego tytułu
-      • Filtruje płatne treści (filmy, seriale) ze strony głównej
+  • Prime Video:
+      • Pomija reklamy autopromocyjne produkcji Prime Video
+      • Zawsze używa domyślnej ścieżki audio, aby ostatnio wybrany język nie przechodził na kolejny tytuł
+      • Usuwa płatne filmy i seriale ze strony głównej
+      • Ukrywa szybki podgląd X-Ray nad filmem
       • Usuwa efekt rozmycia po najechaniu kursorem na filmy
-      • Ukryj szybki widok Xray nad filmem
 
   • Disney+ (Hotstar, STAR+):
-      • Omija reklamy autopromocyjne
+      • Pomija reklamy autopromocyjne
 
   • Crunchyroll:
-      • Zapamiętuje i automatycznie wybiera ostatnio używany profil
-      • Dodaje filtry do kalendarza wydań, dzięki czemu jest on użyteczny
-      • Rozszerzenie rozmiaru wideo do całego okna
+      • Automatycznie wybiera ostatnio używany profil
+      • Dodaje filtry do kalendarza premier
+      • Powiększa wideo na całe okno
 
-Obsługa Androida w trybie pulpitu:
+Działa na Androidzie w Firefoksie (tryb komputerowy) dla:
 
   • Prime Video
   • Disney+ (Hotstar, STAR+)
   • Crunchyroll
   • HBO Max
-  Aby korzystać z rozszerzenia na telefonie z Androidem, pobierz Firefox.
 
-☔ Bezpieczne i otwarte źródło
-To rozszerzenie jest open-source! Zachęcamy do współtworzenia lub zapoznania się z kodem na [Github](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip).
+Coś nie działa?
+Serwisy streamingowe od czasu do czasu zmieniają swoje strony, co może zepsuć którąś funkcję. Zgłoś to w [systemie zgłoszeń na GitHubie](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues), a naprawię to najszybciej, jak to możliwe.
 
-💕 Korzystasz z ulepszonego strumieniowania?
-Jeśli korzystasz z ulepszonego strumieniowania, rozważ pozostawienie 5-gwiazdkowej recenzji! Recenzje pomagają budować zaufanie i przyciągać nowych użytkowników.
-Jeśli chcesz wesprzeć dalszy rozwój, możesz kupić mi [kawę](https://streaming.krebber.dev/donate).
+☔ Bezpieczne i open source
+Bez konta i bez śledzenia. Twoje ustawienia zostają w przeglądarce. Aby wyświetlić oceny, tytuły są wyszukiwane w TMDB i MyAnimeList. Kod jest otwarty na [GitHubie](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip), możesz go przeglądać lub współtworzyć.
+
+💕 Podoba ci się Streaming enhanced?
+Zostaw recenzję, to pomaga innym znaleźć rozszerzenie. Jeśli chcesz wesprzeć dalszy rozwój, możesz postawić mi [kawę](https://streaming.krebber.dev/donate).
 
 Zastrzeżenie
-Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll i HBO max są znakami towarowymi, a autor tego dodatku nie jest powiązany z tymi firmami.
+Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max i Paramount+ są znakami towarowymi ich właścicieli. To rozszerzenie nie jest powiązane z tymi firmami.

@@ -1,55 +1,54 @@
-✨ Caraterísticas
+✨ Funcionalidades
 
-Pode personalizar as funcionalidades que estão activadas nas Definições.
+Salta automaticamente introduções, resumos, créditos e anúncios na Netflix, Prime Video, Disney+, Crunchyroll, HBO Max e Paramount+. Cada funcionalidade pode ser ligada ou desligada, para todos os serviços de uma vez ou para cada serviço em separado.
 
-Esta extensão melhora a sua experiência de streaming automaticamente:
+- Saltar anúncios
+- Saltar introduções e resumos
+- Saltar os créditos, ou vê-los sempre
+- Mostrar as classificações do TMDB em todos os filmes e séries (classificações do MyAnimeList na Crunchyroll)
+- Ocultar títulos que não lhe interessam (Netflix, Prime Video, Disney+)
+- Ajustar a velocidade de reprodução (atalhos de teclado: s, d)
+- Reproduzir automaticamente ao passar para ecrã inteiro
+- Passar para ecrã inteiro com um duplo clique
+- Deslizar para alterar o volume
 
-- Bloquear anúncios
-- Pular introduções e recapitulações
-- Pular créditos
-- Exibir classificações TMDB para todos os programas
-- Botão Ocultar filme
-- Adicionar velocidade de reprodução personalizável de reprodução personalizável (atalhos de teclado: s, d)
-- Iniciar automaticamente a reprodução de vídeos em ecrã total
-- Ir para ecrã total com um duplo clique
-- Deslocar-se para alterar o volume
-
-Plataforma-Caraterísticas específicas:
+Funcionalidades específicas de cada plataforma:
 
 - Netflix:
-    - Lembra e seleciona automaticamente o seu último perfil utilizado
-    - Bloqueia o aviso de inatividade "Ainda estás a ver?"
-    - Remover jogos da Netflix
+    - Seleciona automaticamente o último perfil utilizado
+    - Bloqueia o aviso "Ainda está a ver?"
+    - Remove os jogos da Netflix
 
-- Amazon Prime Video:
-    - Pula anúncios autopromocionais (para produções do Prime Video)
-    - Usar sempre a faixa de áudio padrão: evita que o último idioma de áudio seja levado para o título seguinte
-    - Filtra o conteúdo pago (filmes, séries) da página inicial
-    - Remove o efeito de desfoque ao passar o mouse sobre os vídeos
-    - Oculte a visualização rápida do raio X em um vídeo
+- Prime Video:
+    - Salta os anúncios autopromocionais das produções Prime Video
+    - Usa sempre a faixa de áudio predefinida, para que o último idioma de áudio não passe para o título seguinte
+    - Remove filmes e séries pagos da página inicial
+    - Oculta a vista rápida X-Ray sobre o vídeo
+    - Remove o efeito de desfocagem ao passar o rato sobre os vídeos
 
 - Disney+ (Hotstar, STAR+):
-    - Pula anúncios autopromocionais
+    - Salta os anúncios autopromocionais
 
 - Crunchyroll:
-    - Lembra e seleciona automaticamente o seu último perfil utilizado
-    - Adiciona filtros ao calendário de lançamentos, para que seja utilizável
-    - Tamanho do vídeo expandido para toda a janela
+    - Seleciona automaticamente o último perfil utilizado
+    - Adiciona filtros ao calendário de lançamentos
+    - Amplia o vídeo para toda a janela
 
-Suporte para Android no modo Desktop:
+Funciona no Android com o Firefox (modo computador) para:
 
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
-  Para usar a extensão num telemóvel Android, descarregue o Firefox.
+
+Alguma coisa não funciona?
+Os sites de streaming alteram as suas páginas de vez em quando, o que pode avariar uma funcionalidade. Comunique-o no [gestor de problemas do GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) e corrigirei o mais depressa possível.
 
 ☔ Seguro e de código aberto
-Esta extensão é de código aberto! Sinta-se à vontade para contribuir ou explorar o código no [Github](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip).
+Sem conta e sem rastreio. As suas definições ficam no seu navegador. Para mostrar as classificações, os títulos são pesquisados no TMDB e no MyAnimeList. O código é aberto no [GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip), esteja à vontade para o explorar ou contribuir.
 
-💕 Está a gostar do streaming melhorado?
-Se está a gostar da experiência de streaming melhorada, considere deixar uma avaliação de 5 estrelas! As avaliações ajudam a criar confiança e a atrair novos utilizadores.
-Se quiser apoiar o desenvolvimento, pode comprar-me um [café](https://streaming.krebber.dev/donate).
+💕 Está a gostar do Streaming enhanced?
+Deixe uma avaliação, ajuda outras pessoas a encontrar a extensão. Se quiser apoiar o desenvolvimento, pode pagar-me um [café](https://streaming.krebber.dev/donate).
 
-Disclaimer
-Netflix, Prime Video, Disney+ (Hotstar, STAR+), Crunchyroll e HBO max são marcas comerciais e o autor deste addon não é afiliado a estas empresas.
+Aviso legal
+Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max e Paramount+ são marcas dos respetivos proprietários. Esta extensão não está afiliada a estas empresas.
