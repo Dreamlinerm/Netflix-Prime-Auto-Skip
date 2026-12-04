@@ -200,5 +200,6 @@ export const defaultSettings = {
 }
 
 export type Nullable<T> = T | null | undefined
-export type CrunchyListElement = { href: Nullable<string>; name: Nullable<string>; time: string }
+// banner: file name of the series banner under imgsrv's catalog/crunchyroll/, kept short for sync storage
+export type CrunchyListElement = { href: Nullable<string>; name: Nullable<string>; time: string; banner?: string }
 export type CrunchyList = Array<CrunchyListElement>

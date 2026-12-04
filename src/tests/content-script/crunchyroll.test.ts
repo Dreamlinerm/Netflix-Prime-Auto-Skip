@@ -17,6 +17,9 @@ import {
 	getCalendarEpisodeId,
 	getCalendarWatchState,
 	getCrunchyrollClientId,
+	getCalendarImageKey,
+	getCalendarImageUrl,
+	getSavedCalendarImageSrc,
 } from "../../content-script/crunchyroll"
 
 describe("calendar watched episodes", () => {
@@ -102,12 +105,13 @@ describe("release calendar", () => {
 		expect(items[0].href).toBe("https://www.crunchyroll.com/series/series-id/series-title")
 	})
 
-	it("builds restored calendar tiles with Crunchyroll's card structure and the extension SVG", () => {
+	it("builds restored calendar tiles with Crunchyroll's card structure and the series banner", () => {
 		const cell = createSavedCalendarCell(
 			{
 				href: "https://www.crunchyroll.com/series/series-id/series-title",
 				name: "Series Name",
 				time: new Date(2026, 0, 4, 14, 30).toISOString(),
+				banner: "7a6fc2f29da759d886badb5fb53e11a9.png",
 			},
 			"en",
 			true,
@@ -118,7 +122,49 @@ describe("release calendar", () => {
 		expect(cell.querySelector(".release-calendar-card__body--qWW18")).not.toBeNull()
 		expect(cell.querySelector('[data-t="publish-time"]')?.textContent).toBe("14:30")
 		expect(cell.querySelector(".release-calendar-card__title-link--49V7a")?.textContent).toBe("Series Name")
-		expect(cell.querySelector("img")?.getAttribute("src")).toMatch(/^data:image\/svg\+xml/)
+		expect(cell.querySelector("img")?.getAttribute("src")).toBe(
+			getCalendarImageUrl("7a6fc2f29da759d886badb5fb53e11a9.png"),
+		)
+	})
+
+	it("leaves the image empty while the series banner loads and falls back to the logo without a series", () => {
+		const time = new Date(2026, 0, 4, 14, 30).toISOString()
+		expect(getSavedCalendarImageSrc({ href: "https://www.crunchyroll.com/series/GT1/x", name: "a", time })).toBe("")
+		expect(getSavedCalendarImageSrc({ href: null, name: "a", time })).toMatch(/^data:image\/svg\+xml/)
+	})
+
+	it("extracts the image key from Crunchyroll image URLs", () => {
+		expect(
+			getCalendarImageKey(
+				"https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=contain%2Cwidth=320/catalog/crunchyroll/7a6fc2f29da759d886badb5fb53e11a9.png",
+			),
+		).toBe("7a6fc2f29da759d886badb5fb53e11a9.png")
+		expect(
+			getCalendarImageKey(
+				"https://www.crunchyroll.com/imgsrv/display/thumbnail/320x180/catalog/crunchyroll/2ed2b0730a6e31b19d89e87926fc9a38.png",
+			),
+		).toBe("2ed2b0730a6e31b19d89e87926fc9a38.png")
+		expect(getCalendarImageKey("data:image/svg+xml,abc")).toBeUndefined()
+	})
+
+	it("keeps the saved banner when the live card replaces the saved release", () => {
+		const time = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString()
+		const href = "https://www.crunchyroll.com/series/GT1/x"
+		const merged = mergeCalendarItems(
+			[{ href, name: "a", time, banner: "saved.png" }],
+			[{ href, name: "a", time }],
+			new Set(),
+			[],
+			"en",
+		)
+		expect(merged).toEqual([{ href, name: "a", time, banner: "saved.png" }])
+	})
+
+	it("drops episode thumbnails that older versions saved", () => {
+		const time = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString()
+		const href = "https://www.crunchyroll.com/series/GT1/x"
+		const oldItem = { href, name: "a", time, image: "episode.png" } as CrunchyList[number]
+		expect(mergeCalendarItems([oldItem], [], new Set(), [], "en")).toEqual([{ href, name: "a", time }])
 	})
 
 	it("keeps premieres visible when filtering to watchlist shows", () => {

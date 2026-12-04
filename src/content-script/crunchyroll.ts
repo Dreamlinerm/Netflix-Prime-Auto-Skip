@@ -622,9 +622,13 @@ export function mergeCalendarItems(
 		return isCalendarReleaseUpcoming(item.time, now) && !alreadyShown
 	})
 	const itemsByKey = new Map<string, CrunchyList[number]>()
-	;[...retainedItems, ...liveItems.filter((item) => isCalendarReleaseUpcoming(item.time, now))].forEach((item) =>
-		itemsByKey.set(getCalendarItemKey(item), item),
-	)
+	;[...retainedItems, ...liveItems.filter((item) => isCalendarReleaseUpcoming(item.time, now))].forEach((item) => {
+		const key = getCalendarItemKey(item)
+		// live cards carry no banner, so keep the one already saved for this release
+		const banner = item.banner ?? itemsByKey.get(key)?.banner
+		const { href, name, time } = item
+		itemsByKey.set(key, banner ? { href, name, time, banner } : { href, name, time })
+	})
 	return [...itemsByKey.values()].sort((a, b) => Date.parse(a.time) - Date.parse(b.time))
 }
 
@@ -640,6 +644,64 @@ export function shouldDisplaySavedCalendarItem(
 		!isCalendarReleaseOnPastDay(item.time, columns, locale, now) &&
 		!isCalendarReleaseAlreadyShown(item.name, shownTitles, locale)
 	)
+}
+
+const calendarImageRegex = /\/catalog\/crunchyroll\/([\w-]+\.\w+)(?:[?#]|$)/
+export function getCalendarImageKey(src: string | null | undefined) {
+	return src?.match(calendarImageRegex)?.[1]
+}
+
+export function getCalendarImageUrl(image: string) {
+	return `https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=contain,format=auto,quality=70,width=320,height=180/catalog/crunchyroll/${image}`
+}
+
+export function getSeriesId(href: string | null | undefined) {
+	return href?.match(/\/series\/([^/?#]+)/)?.[1]
+}
+
+// Saved (not yet aired) shows always use the series banner, never an episode thumbnail,
+// so they are easy to tell apart from episodes that actually aired
+const seriesBanners = new Map<string, string | null>()
+let seriesBannerFetch: Promise<void> | undefined
+type CmsSeries = { id: string; images?: { poster_wide?: Array<Array<{ source: string; width: number }>> } }
+async function fetchSeriesBanners(seriesIds: string[]) {
+	const token = await getCrunchyrollToken()
+	if (!token) return
+	for (const idChunk of chunk(seriesIds, 50)) {
+		const data = await getCrunchyrollApi<{ data?: CmsSeries[] }>(
+			`/content/v2/cms/objects/${idChunk.join(",")}?ratings=false`,
+			token,
+		)
+		data?.data?.forEach((series) => {
+			seriesBanners.set(series.id, getCalendarImageKey(series.images?.poster_wide?.[0]?.[0]?.source) ?? null)
+		})
+	}
+	// don't ask again for series that returned nothing
+	seriesIds.forEach((id) => {
+		if (!seriesBanners.has(id)) seriesBanners.set(id, null)
+	})
+}
+
+function addSeriesBanners(items: CrunchyList, onLoaded: () => void): CrunchyList {
+	const missing: string[] = []
+	const result = items.map((item) => {
+		if (item.banner) return item
+		const seriesId = getSeriesId(item.href)
+		if (!seriesId) return item
+		const banner = seriesBanners.get(seriesId)
+		if (banner) return { ...item, banner }
+		if (banner === undefined) missing.push(seriesId)
+		return item
+	})
+	if (missing.length > 0 && !seriesBannerFetch) {
+		seriesBannerFetch = fetchSeriesBanners([...new Set(missing)])
+			.catch((error) => console.log("Release calendar: could not load series banners", error))
+			.finally(() => {
+				seriesBannerFetch = undefined
+				onLoaded()
+			})
+	}
+	return result
 }
 
 export function getCalendarItemsFromPage(
@@ -680,12 +742,13 @@ export function createSavedCalendarCell(item: CrunchyList[number], locale: strin
 	const thumbnail = document.createElement("div")
 	thumbnail.className = "release-calendar-card__thumbnail--2l0P2"
 	const image = document.createElement("img")
-	image.src = extensionLogo
 	image.alt = ""
 	image.loading = "lazy"
+	image.style.display = "block"
 	image.style.width = "100%"
 	image.style.aspectRatio = "16 / 9"
-	image.style.objectFit = "contain"
+	image.style.background = "#23252b"
+	updateSavedCalendarCellImage(image, item)
 	thumbnail.appendChild(image)
 	imageLink.appendChild(thumbnail)
 	card.appendChild(imageLink)
@@ -712,6 +775,23 @@ export function createSavedCalendarCell(item: CrunchyList[number], locale: strin
 	return cell
 }
 
+// last episode thumbnail or series banner; the logo only if Crunchyroll has neither
+export function getSavedCalendarImageSrc(item: CrunchyList[number]) {
+	if (item.banner) return getCalendarImageUrl(item.banner)
+	const seriesId = getSeriesId(item.href)
+	// banner still loading: leave the placeholder empty instead of flashing the logo
+	if (seriesId && seriesBanners.get(seriesId) === undefined) return ""
+	return extensionLogo
+}
+
+function updateSavedCalendarCellImage(image: HTMLImageElement, item: CrunchyList[number]) {
+	const src = getSavedCalendarImageSrc(item)
+	if (image.getAttribute("src") === src || (!src && !image.hasAttribute("src"))) return
+	if (src) image.src = src
+	else image.removeAttribute("src")
+	image.style.objectFit = item.banner ? "cover" : "contain"
+}
+
 export function updateSavedCalendarCellTime(cell: ParentNode, time: string, locale: string, use24Hour: boolean) {
 	const timeElement = cell.querySelector<HTMLElement>('[data-t="publish-time"]')
 	if (timeElement) timeElement.textContent = formatCalendarReleaseTime(time, locale, use24Hour)
@@ -722,7 +802,10 @@ function syncSavedCalendar(columns: HTMLElement[], locale: string) {
 	const use24Hour =
 		document.querySelector<HTMLInputElement>('input[name="release-calendar-time-format"]')?.checked ?? false
 	const { items: liveItems, shownTitles } = getCalendarItemsFromPage(columns, locale)
-	const savedItems = mergeCalendarItems(toRaw(crunchyList.value), liveItems, shownTitles, columns, locale, currentDate)
+	const savedItems = addSeriesBanners(
+		mergeCalendarItems(toRaw(crunchyList.value), liveItems, shownTitles, columns, locale, currentDate),
+		() => syncSavedCalendar(columns, locale),
+	)
 	if (JSON.stringify(toRaw(crunchyList.value)) !== JSON.stringify(savedItems)) crunchyList.value = savedItems
 
 	document.querySelectorAll('[data-t="day-empty-message"]').forEach((message) => message.remove())
@@ -738,6 +821,8 @@ function syncSavedCalendar(columns: HTMLElement[], locale: string) {
 			cell.remove()
 		} else {
 			updateSavedCalendarCellTime(cell, item.time, locale, use24Hour)
+			const image = cell.querySelector<HTMLImageElement>("img")
+			if (image) updateSavedCalendarCellImage(image, item)
 			tilesToDisplay.delete(key)
 		}
 	})
