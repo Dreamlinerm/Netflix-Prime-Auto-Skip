@@ -55,7 +55,8 @@ async function startNetflix() {
 	if (settings.value.Netflix?.skipAd) Netflix_SkipAdInterval()
 	if (settings.value.Netflix?.speedSlider) Netflix_SpeedKeyboard()
 	NetflixObserver.observe(document, config)
-	if (settings.value.Netflix?.profile) {
+	// only pick on the profile gate shown when opening Netflix, not when the user came from another Netflix page to switch profiles
+	if (settings.value.Netflix?.profile && !document.referrer.startsWith(globalThis.location.origin)) {
 		Netflix_WaitForProfileButton()
 	}
 }
