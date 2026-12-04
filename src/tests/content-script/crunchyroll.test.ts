@@ -14,7 +14,37 @@ import {
 	shouldDisplaySavedCalendarItem,
 	shouldHideCalendarRelease,
 	shouldBlockPreviewSkip,
+	getCalendarEpisodeId,
+	getCalendarWatchState,
+	getCrunchyrollClientId,
 } from "../../content-script/crunchyroll"
+
+describe("calendar watched episodes", () => {
+	it("reads the episode id from the watch link", () => {
+		const card = document.createElement("div")
+		card.innerHTML = '<a href="/de/watch/GE00378322JAJP/episode-9">x</a>'
+		expect(getCalendarEpisodeId(card)).toBe("GE00378322JAJP")
+		expect(getCalendarEpisodeId(document.createElement("div"))).toBeNull()
+	})
+	it("computes the watch state from the playhead", () => {
+		expect(getCalendarWatchState(undefined, 1000)).toEqual({ fullyWatched: false, progress: 0 })
+		expect(getCalendarWatchState({ playhead: 600, fully_watched: false }, 1_200_000)).toEqual({
+			fullyWatched: false,
+			progress: 0.5,
+		})
+		expect(getCalendarWatchState({ playhead: 1100, fully_watched: true }, 1_200_000)).toEqual({
+			fullyWatched: true,
+			progress: 1,
+		})
+	})
+	it("reads the client id from the inline config, also when it is escaped", () => {
+		expect(getCrunchyrollClientId([{ textContent: 'window.__APP_CONFIG__ = {"accountAuthClientId":"abc_1"}' }])).toBe(
+			"abc_1",
+		)
+		expect(getCrunchyrollClientId([{ textContent: 'push("{\\"accountAuthClientId\\":\\"abc_2\\"}")' }])).toBe("abc_2")
+		expect(getCrunchyrollClientId([{ textContent: "nothing" }])).toBeUndefined()
+	})
+})
 
 describe("getEpisodeRegex", () => {
 	it("Folgen 1-4 Verfügbar", () => {
@@ -192,9 +222,7 @@ describe("release calendar", () => {
 
 		const retained = mergeCalendarItems([savedShow], [], new Set(), columns, "en", sundayAfterAirtime)
 		expect(retained).toEqual([savedShow])
-		expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", sundayAfterAirtime)).toBe(
-			false,
-		)
+		expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", sundayAfterAirtime)).toBe(false)
 		expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", nextMonday)).toBe(true)
 	})
 

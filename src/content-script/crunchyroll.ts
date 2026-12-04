@@ -775,6 +775,18 @@ function addCalendarStyles() {
 	style.textContent = `
 		.${calendarHiddenClass} { display: none !important; }
 		.enhanced-calendar-filter { display: inline-flex; align-items: center; gap: 0.5rem; }
+		[${calendarProgressAttribute}] { position: relative; }
+		[${calendarProgressAttribute}]::after {
+			content: ""; position: absolute; left: 0; bottom: 0; height: 4px; z-index: 2;
+			width: var(--enhanced-progress); background: #ff640a;
+		}
+		.${calendarWatchedClass} [${calendarProgressAttribute}] img { opacity: 0.4; }
+		.${calendarWatchedClass} [${calendarProgressAttribute}]::before {
+			content: "✓"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
+			width: 2rem; height: 2rem; border-radius: 50%; background: rgba(0, 0, 0, 0.7); color: #fff;
+			display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;
+		}
+		.${calendarWatchedClass} [data-t="playable-icon"] { display: none; }
 	`
 	document.head.appendChild(style)
 }
@@ -799,6 +811,163 @@ function addQueuedCalendarFilter() {
 	titleGroup.appendChild(label)
 }
 
+// #region Watched episodes
+// Crunchyroll stores the playhead per audio version, so look up every version of a calendar episode
+// and mark the card as watched if any of them was fully watched.
+type CrunchyrollToken = { accessToken: string; accountId: string; expires: number }
+type CalendarWatchState = { fullyWatched: boolean; progress: number }
+const calendarWatchedClass = "enhanced-calendar-watched"
+const calendarProgressAttribute = "data-enhanced-progress"
+const calendarWatchStates = new Map<string, CalendarWatchState>()
+const calendarIdsRequested = new Set<string>()
+let crunchyrollToken: CrunchyrollToken | undefined
+let calendarWatchFetch: Promise<void> | undefined
+
+// Firefox content scripts need content.fetch to send the request with the page's cookies
+const pageFetch: typeof fetch = (globalThis as { content?: { fetch: typeof fetch } }).content?.fetch ?? fetch
+
+export function getCalendarEpisodeId(card: ParentNode) {
+	const href = card.querySelector<HTMLAnchorElement>('a[href*="/watch/"]')?.getAttribute("href")
+	return href?.match(/\/watch\/([^/?#]+)/)?.[1] ?? null
+}
+
+export function getCalendarWatchState(
+	playhead: { playhead: number; fully_watched: boolean } | undefined,
+	durationMs: number | undefined,
+): CalendarWatchState {
+	if (!playhead) return { fullyWatched: false, progress: 0 }
+	const progress = durationMs ? Math.min(1, (playhead.playhead * 1000) / durationMs) : 0
+	return { fullyWatched: playhead.fully_watched, progress: playhead.fully_watched ? 1 : progress }
+}
+
+// page globals are not reachable from the content script, so read the client id from the inline config script
+export function getCrunchyrollClientId(scripts: ArrayLike<{ textContent: string | null }> = document.scripts) {
+	for (const script of Array.from(scripts)) {
+		const match = script.textContent?.match(/\\?"accountAuthClientId\\?":\s*\\?"([^"\\]+)/)
+		if (match) return match[1]
+	}
+	return undefined
+}
+
+async function getCrunchyrollToken() {
+	if (crunchyrollToken && crunchyrollToken.expires > Date.now()) return crunchyrollToken
+	const clientId = getCrunchyrollClientId()
+	const deviceId = document.cookie.match(/(?:^|;\s*)device_id=([^;]+)/)?.[1]
+	if (!clientId || !deviceId) return undefined
+	const response = await pageFetch(`${location.origin}/auth/v1/token`, {
+		method: "POST",
+		credentials: "include",
+		headers: {
+			Authorization: `Basic ${btoa(`${clientId}:`)}`,
+			"Content-Type": "application/x-www-form-urlencoded",
+		},
+		body: new URLSearchParams({ grant_type: "etp_rt_cookie", device_id: deviceId, device_type: "Streaming Enhanced" }),
+	})
+	if (!response.ok) return undefined
+	const data = await response.json()
+	crunchyrollToken = {
+		accessToken: data.access_token,
+		accountId: data.account_id,
+		// refresh a minute before it expires
+		expires: Date.now() + (data.expires_in - 60) * 1000,
+	}
+	return crunchyrollToken
+}
+
+async function getCrunchyrollApi<T>(path: string, token: CrunchyrollToken): Promise<T | undefined> {
+	const response = await pageFetch(`${location.origin}${path}`, {
+		headers: { Authorization: `Bearer ${token.accessToken}` },
+	})
+	return response.ok ? response.json() : undefined
+}
+
+function chunk<T>(items: T[], size: number) {
+	const chunks: T[][] = []
+	for (let i = 0; i < items.length; i += size) chunks.push(items.slice(i, i + size))
+	return chunks
+}
+
+type CmsEpisode = { id: string; episode_metadata?: { duration_ms?: number; versions?: Array<{ guid: string }> } }
+type Playhead = { content_id: string; playhead: number; fully_watched: boolean }
+async function fetchCalendarWatchStates(ids: string[]) {
+	const token = await getCrunchyrollToken()
+	if (!token) return
+	const episodes: CmsEpisode[] = []
+	for (const idChunk of chunk(ids, 50)) {
+		const data = await getCrunchyrollApi<{ data?: CmsEpisode[] }>(
+			`/content/v2/cms/objects/${idChunk.join(",")}?ratings=false`,
+			token,
+		)
+		episodes.push(...(data?.data ?? []))
+	}
+	const versionIds = [
+		...new Set(
+			episodes.flatMap((episode) => [episode.id, ...(episode.episode_metadata?.versions ?? []).map((v) => v.guid)]),
+		),
+	]
+	const playheads = new Map<string, Playhead>()
+	for (const idChunk of chunk(versionIds, 50)) {
+		const data = await getCrunchyrollApi<{ data?: Playhead[] }>(
+			`/content/v2/${token.accountId}/playheads?content_ids=${idChunk.join(",")}`,
+			token,
+		)
+		data?.data?.forEach((playhead) => playheads.set(playhead.content_id, playhead))
+	}
+	episodes.forEach((episode) => {
+		const versions = [episode.id, ...(episode.episode_metadata?.versions ?? []).map((v) => v.guid)]
+		const versionPlayheads = versions.map((id) => playheads.get(id)).filter((p) => p !== undefined)
+		// prefer a fully watched version, otherwise the furthest progress
+		const playhead =
+			versionPlayheads.find((p) => p.fully_watched) ?? versionPlayheads.sort((a, b) => b.playhead - a.playhead)[0]
+		calendarWatchStates.set(episode.id, getCalendarWatchState(playhead, episode.episode_metadata?.duration_ms))
+	})
+}
+
+function applyCalendarWatchStates() {
+	document
+		.querySelectorAll<HTMLElement>('[data-t="release-calendar-card"]:not([data-enhanced-saved-calendar])')
+		.forEach((card) => {
+			const id = getCalendarEpisodeId(card)
+			const state = id ? calendarWatchStates.get(id) : undefined
+			const fullyWatched = state?.fullyWatched ?? false
+			if (card.classList.contains(calendarWatchedClass) !== fullyWatched) {
+				card.classList.toggle(calendarWatchedClass, fullyWatched)
+			}
+			const thumbnail = card.querySelector<HTMLElement>('[class*="release-calendar-card__thumbnail--"]')
+			if (!thumbnail) return
+			const progress = state && state.progress > 0 ? String(Math.round(state.progress * 100)) : null
+			if (thumbnail.getAttribute(calendarProgressAttribute) !== progress) {
+				if (progress === null) thumbnail.removeAttribute(calendarProgressAttribute)
+				else thumbnail.setAttribute(calendarProgressAttribute, progress)
+				thumbnail.style.setProperty("--enhanced-progress", `${progress ?? 0}%`)
+			}
+		})
+}
+
+function markWatchedCalendarEpisodes() {
+	applyCalendarWatchStates()
+	if (calendarWatchFetch) return
+	const ids = Array.from(document.querySelectorAll<HTMLElement>('[data-t="release-calendar-card"]'))
+		.map(getCalendarEpisodeId)
+		.filter((id): id is string => id !== null && !calendarIdsRequested.has(id))
+	if (ids.length === 0) return
+	ids.forEach((id) => calendarIdsRequested.add(id))
+	calendarWatchFetch = fetchCalendarWatchStates([...new Set(ids)])
+		.catch((error) => console.log("Release calendar: could not load watched episodes", error))
+		.finally(() => {
+			calendarWatchFetch = undefined
+			applyCalendarWatchStates()
+		})
+}
+
+// refetch when the user comes back to the tab, e.g. after watching an episode
+document.addEventListener("visibilitychange", () => {
+	if (document.visibilityState !== "visible" || !location.pathname.includes("/releasecalendar")) return
+	calendarIdsRequested.clear()
+	markWatchedCalendarEpisodes()
+})
+// #endregion
+
 let calendarSyncTimeout: ReturnType<typeof setTimeout> | undefined
 let calendarObserver: MutationObserver | undefined
 function syncReleaseCalendar() {
@@ -808,6 +977,7 @@ function syncReleaseCalendar() {
 	addCalendarStyles()
 	addQueuedCalendarFilter()
 	applyQueuedCalendarFilter()
+	markWatchedCalendarEpisodes()
 	syncSavedCalendar(columns, document.documentElement.lang || navigator.language)
 }
 

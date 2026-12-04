@@ -5,6 +5,7 @@
 - Add Store description localization
 - Add new homepage streaming.krebber.dev
 - New popup design
+- Crunchyroll: Release calendar show watched episodes.
 
 # 1.1.112
 
