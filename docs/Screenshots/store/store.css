@@ -1,0 +1,78 @@
+/*
+ * Store screenshot layout, matching docs/Screenshots/Platforms.png:
+ * 1280x800, #212121 background, white Segoe UI title, one framed picture below.
+ *
+ * Each template sets these on its .shot element (plain numbers, in pixels of the raw image):
+ *   --crop-x, --crop-y   top left corner of the part of the raw image to show (default 0)
+ *   --crop-w, --crop-h   size of that part (required)
+ * The picture is scaled to fit the area below the title, at most --max-w x --max-h.
+ * Set --scale to a number to override the automatic fit.
+ */
+:root {
+	--background: #212121;
+	--title-color: #fff;
+	--title-size: 132px;
+	--title-top: 20px;
+	--content-top: 200px;
+	--max-w: 1200;
+	--max-h: 572;
+	--radius: 14px;
+	--border: rgb(255 255 255 / 12%);
+}
+
+* {
+	margin: 0;
+	box-sizing: border-box;
+}
+
+body {
+	position: relative;
+	width: 1280px;
+	height: 800px;
+	overflow: hidden;
+	background: var(--background);
+}
+
+h1 {
+	position: absolute;
+	top: var(--title-top);
+	right: 0;
+	left: 0;
+	color: var(--title-color);
+	font:
+		normal var(--title-size) / 1 "Segoe UI",
+		sans-serif;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.content {
+	position: absolute;
+	top: var(--content-top);
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.shot {
+	--crop-x: 0;
+	--crop-y: 0;
+	--scale: min(calc(var(--max-w) / var(--crop-w)), calc(var(--max-h) / var(--crop-h)));
+	position: relative;
+	width: calc(var(--crop-w) * var(--scale) * 1px);
+	height: calc(var(--crop-h) * var(--scale) * 1px);
+	overflow: hidden;
+	border-radius: var(--radius);
+	box-shadow: 0 0 0 1.5px var(--border);
+}
+
+.shot img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: 0 0;
+	transform: scale(var(--scale)) translate(calc(var(--crop-x) * -1px), calc(var(--crop-y) * -1px));
+}
