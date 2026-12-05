@@ -5,9 +5,10 @@ import path from "path"
 const storeDescriptionsPath = path.join("docs", "storeDescriptions")
 const ChromeStoreDescriptionsPath = path.join("docs", "ChromeStoreDescriptions")
 const storeDescriptions = fs.readdirSync(storeDescriptionsPath)
-const replacesForDescription = [
-	["    - ", "      • "],
-	["- ", "  • "],
+// Only replace list markers at the start of a line, not hyphens inside words ("ein- und")
+const replacesForDescription: [RegExp, string][] = [
+	[/^ {4}- /gm, "      • "],
+	[/^- /gm, "  • "],
 ]
 // pick last file
 storeDescriptions.forEach((file) => {
@@ -15,7 +16,7 @@ storeDescriptions.forEach((file) => {
 	fs.readFile(path.join(storeDescriptionsPath, file), "utf8", function (err, data) {
 		if (err) return console.log(err)
 		for (const replace of replacesForDescription) {
-			data = data.replaceAll(replace[0], replace[1] as string)
+			data = data.replaceAll(replace[0], replace[1])
 		}
 		fs.writeFile(path.join(ChromeStoreDescriptionsPath, file), data, "utf8", function (err) {
 			if (err) return console.log(err)

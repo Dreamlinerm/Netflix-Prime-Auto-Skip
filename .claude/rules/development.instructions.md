@@ -5,6 +5,9 @@ paths:
   - "manifest*.config.ts"
   - "vite*.config.ts"
   - "package.json"
+  - "docs/storeDescriptions/**"
+  - "docs/ChromeStoreDescriptions/**"
+  - "scripts/**"
 ---
 
 This project is a browser extension. Assume `npm run dev:firefox`, `npm run firefox`, and `npm run firefox-mcp` are already running. Use them directly with the firefox-mcp tools to test the extension and verify hot reload changes; do not start or restart these commands unless they stop or the task explicitly requires setup.
@@ -36,6 +39,13 @@ This project is a browser extension. Assume `npm run dev:firefox`, `npm run fire
 - Keep every popup page below 600px, the browser limit. The longest is Shared Settings (594px).
 - The popup needs `min-height: 0` on `html, body, #app`. Otherwise Chrome never shrinks it again after a tall page.
 - Labels vary a lot between languages. Check the longest ones: German, Polish, French and Brazilian Portuguese.
+
+## Store descriptions
+
+- Edit only `docs/storeDescriptions/<lang>.md` (Firefox, Markdown lists). Then run `npm run copyDocsFtoC` (`scripts/copyDocsFtoC.ts`): it writes `docs/ChromeStoreDescriptions` with `•` bullets and copies `en.md` into the README between `<!-- description -->` and `<!-- descriptionEnd -->`. Do not edit those by hand.
+- For a new language, also add it to the language table in the README.
+- The Chrome Web Store rejects listings for keyword spam ("Yellow Argon"). Do not list streaming services in running text such as the intro or the disclaimer. Per-service feature sections are fine.
+- The extension name already contains Netflix, Disney+ and Prime Video. Do not repeat them in `extensionDescription` (`src/locales`), which must stay under 132 characters, Chrome's limit.
 
 ## Checks
 
