@@ -2,7 +2,7 @@
 	"displayName": "Streaming enhanced Netflix Disney Prime Video",
 	"description": "Skip ads, intros, credits and add adjust speed, etc. on Netflix, Prime video, Disney+, Crunchyroll and HBO max.",
 	"name": "streaming-enhanced",
-	"version": "1.1.112",
+	"version": "1.1.113",
 	"scripts": {
 		"web-ext": "web-ext run",
 		"firefox": "cross-env MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 web-ext run --keep-profile-changes --firefox-profile=test --arg='--marionette' --arg='--remote-debugging-port'",
