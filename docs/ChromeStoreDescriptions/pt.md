@@ -1,6 +1,6 @@
 ✨ Funcionalidades
 
-Salta automaticamente introduções, resumos, créditos e anúncios na Netflix, Prime Video, Disney+, Crunchyroll, HBO Max e Paramount+. Cada funcionalidade pode ser ligada ou desligada, para todos os serviços de uma vez ou para cada serviço em separado.
+Salta automaticamente introduções, resumos, créditos e anúncios nos serviços de streaming mais populares. Cada funcionalidade pode ser ligada ou desligada, para todos os serviços de uma vez ou para cada serviço em separado.
 
   • Saltar anúncios
   • Saltar introduções e resumos
@@ -51,4 +51,4 @@ Sem conta e sem rastreio. As suas definições ficam no seu navegador. Para most
 Deixe uma avaliação, ajuda outras pessoas a encontrar a extensão. Se quiser apoiar o desenvolvimento, pode pagar-me um [café](https://streaming.krebber.dev/donate).
 
 Aviso legal
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max e Paramount+ são marcas dos respetivos proprietários. Esta extensão não está afiliada a estas empresas.
+Todos os nomes de produtos e marcas pertencem aos respetivos proprietários. Esta extensão não está afiliada a nenhum serviço de streaming.

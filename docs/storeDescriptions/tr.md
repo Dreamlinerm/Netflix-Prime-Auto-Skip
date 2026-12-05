@@ -1,6 +1,6 @@
 ✨ Özellikler
 
-Netflix, Prime Video, Disney+, Crunchyroll, HBO Max ve Paramount+'ta girişleri, özetleri, jenerikleri ve reklamları otomatik olarak atlar. Her özellik tüm hizmetler için tek seferde veya her hizmet için ayrı ayrı açılıp kapatılabilir.
+Popüler yayın hizmetlerinde girişleri, özetleri, jenerikleri ve reklamları otomatik olarak atlar. Her özellik tüm hizmetler için tek seferde veya her hizmet için ayrı ayrı açılıp kapatılabilir.
 
 - Reklamları atlama
 - Girişleri ve özetleri atlama
@@ -51,4 +51,4 @@ Hesap yok, takip yok. Ayarlarınız tarayıcınızda kalır. Puanları gösterme
 Lütfen bir değerlendirme bırakın, başkalarının uzantıyı bulmasına yardımcı olur. Geliştirmeyi desteklemek isterseniz bana bir [kahve](https://streaming.krebber.dev/donate) ısmarlayabilirsiniz.
 
 Feragatname
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max ve Paramount+ ilgili sahiplerinin ticari markalarıdır. Bu uzantının bu şirketlerle hiçbir bağlantısı yoktur.
+Tüm ürün adları ve ticari markalar ilgili sahiplerine aittir. Bu uzantının hiçbir yayın hizmetiyle bağlantısı yoktur.

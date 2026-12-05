@@ -1,6 +1,6 @@
 ✨ Funktioner
 
-Hoppar automatiskt över intron, sammanfattningar, eftertexter och annonser på Netflix, Prime Video, Disney+, Crunchyroll, HBO Max och Paramount+. Varje funktion kan slås på eller av, för alla tjänster på en gång eller för varje tjänst för sig.
+Hoppar automatiskt över intron, sammanfattningar, eftertexter och annonser på populära streamingtjänster. Varje funktion kan slås på eller av, för alla tjänster på en gång eller för varje tjänst för sig.
 
   • Hoppa över annonser
   • Hoppa över intron och sammanfattningar
@@ -51,4 +51,4 @@ Inget konto och ingen spårning. Dina inställningar stannar i din webbläsare. 
 Lämna gärna en recension, det hjälper andra att hitta tillägget. Om du vill stödja vidareutvecklingen kan du bjuda mig på en [kaffe](https://streaming.krebber.dev/donate).
 
 Ansvarsfriskrivning
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max och Paramount+ är varumärken som tillhör respektive ägare. Detta tillägg är inte anslutet till dessa företag.
+Alla produktnamn och varumärken tillhör respektive ägare. Detta tillägg är inte anslutet till någon streamingtjänst.

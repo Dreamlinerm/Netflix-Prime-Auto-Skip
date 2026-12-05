@@ -1,6 +1,6 @@
 ✨ Funkcje
 
-Automatycznie pomija czołówki, streszczenia, napisy końcowe i reklamy na Netflix, Prime Video, Disney+, Crunchyroll, HBO Max i Paramount+. Każdą funkcję można włączyć lub wyłączyć, dla wszystkich serwisów naraz albo dla każdego serwisu osobno.
+Automatycznie pomija czołówki, streszczenia, napisy końcowe i reklamy w popularnych serwisach streamingowych. Każdą funkcję można włączyć lub wyłączyć, dla wszystkich serwisów naraz albo dla każdego serwisu osobno.
 
   • Pomijanie reklam
   • Pomijanie czołówek i streszczeń
@@ -51,4 +51,4 @@ Bez konta i bez śledzenia. Twoje ustawienia zostają w przeglądarce. Aby wyśw
 Zostaw recenzję, to pomaga innym znaleźć rozszerzenie. Jeśli chcesz wesprzeć dalszy rozwój, możesz postawić mi [kawę](https://streaming.krebber.dev/donate).
 
 Zastrzeżenie
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max i Paramount+ są znakami towarowymi ich właścicieli. To rozszerzenie nie jest powiązane z tymi firmami.
+Wszystkie nazwy produktów i znaki towarowe należą do ich właścicieli. To rozszerzenie nie jest powiązane z żadnym serwisem streamingowym.

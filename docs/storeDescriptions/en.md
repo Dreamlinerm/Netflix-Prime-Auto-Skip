@@ -1,6 +1,6 @@
 ✨ Features
 
-Automatically skip intros, recaps, credits and ads on Netflix, Prime Video, Disney+, Crunchyroll, HBO Max and Paramount+. Every feature can be turned on or off, for all services at once or for each service separately.
+Automatically skip intros, recaps, credits and ads on popular streaming services. Every feature can be turned on or off, for all services at once or for each service separately.
 
 - Skip ads
 - Skip intros & recaps
@@ -51,4 +51,4 @@ No account and no tracking. Your settings stay in your browser. To show ratings,
 Please leave a review, it helps others find the extension. If you would like to support further development, you can buy me a [coffee](https://streaming.krebber.dev/donate).
 
 Disclaimer
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max and Paramount+ are trademarks of their respective owners. This extension is not affiliated with these companies.
+All product names and trademarks belong to their respective owners. This extension is not affiliated with any streaming service.

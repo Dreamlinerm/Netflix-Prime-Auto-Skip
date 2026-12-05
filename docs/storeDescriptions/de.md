@@ -1,6 +1,6 @@
 ✨ Funktionen
 
-Überspringt automatisch Intros, Zusammenfassungen, Abspann und Werbung auf Netflix, Prime Video, Disney+, Crunchyroll, HBO Max und Paramount+. Jede Funktion lässt sich ein- und ausschalten, für alle Dienste auf einmal oder für jeden Dienst einzeln.
+Überspringt automatisch Intros, Zusammenfassungen, Abspann und Werbung auf beliebten Streamingdiensten. Jede Funktion lässt sich ein- und ausschalten, für alle Dienste auf einmal oder für jeden Dienst einzeln.
 
 - Werbung überspringen
 - Intros & Zusammenfassungen überspringen
@@ -51,4 +51,4 @@ Kein Konto und kein Tracking. Deine Einstellungen bleiben in deinem Browser. Um 
 Hinterlasse bitte eine Bewertung, das hilft anderen, die Erweiterung zu finden. Wenn du die weitere Entwicklung unterstützen möchtest, kannst du mir einen [Kaffee](https://streaming.krebber.dev/donate) ausgeben.
 
 Haftungsausschluss
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max und Paramount+ sind Marken ihrer jeweiligen Inhaber. Diese Erweiterung ist nicht mit diesen Unternehmen verbunden.
+Alle Produktnamen und Marken gehören ihren jeweiligen Inhabern. Diese Erweiterung ist mit keinem Streamingdienst verbunden.

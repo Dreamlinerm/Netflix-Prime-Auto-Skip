@@ -1,6 +1,6 @@
 ✨ 功能
 
-在 Netflix、Prime Video、Disney+、Crunchyroll、HBO Max 和 Paramount+ 上自动跳过片头、前情回顾、片尾和广告。每项功能都可以开启或关闭，可以一次作用于所有平台，也可以为每个平台单独设置。
+在热门流媒体平台上自动跳过片头、前情回顾、片尾和广告。每项功能都可以开启或关闭，可以一次作用于所有平台，也可以为每个平台单独设置。
 
 - 跳过广告
 - 跳过片头和前情回顾
@@ -51,4 +51,4 @@
 请留下评价，这能帮助更多人找到这个扩展。如果你想支持后续开发，可以请我喝杯[咖啡](https://streaming.krebber.dev/donate)。
 
 免责声明
-Netflix、Prime Video、Disney+、Hotstar、STAR+、Crunchyroll、HBO Max 和 Paramount+ 是其各自所有者的商标。本扩展与这些公司没有任何关联。
+所有产品名称和商标均归其各自所有者所有。本扩展与任何流媒体平台均无关联。

@@ -1,6 +1,6 @@
 ✨ Características
 
-Salta automáticamente intros, resúmenes, créditos y anuncios en Netflix, Prime Video, Disney+, Crunchyroll, HBO Max y Paramount+. Cada función se puede activar o desactivar, para todos los servicios a la vez o para cada servicio por separado.
+Salta automáticamente intros, resúmenes, créditos y anuncios en los servicios de streaming más populares. Cada función se puede activar o desactivar, para todos los servicios a la vez o para cada servicio por separado.
 
 - Saltar anuncios
 - Saltar intros y resúmenes
@@ -51,4 +51,4 @@ Sin cuenta y sin rastreo. Tus ajustes se quedan en tu navegador. Para mostrar la
 Deja una valoración, ayuda a que otros encuentren la extensión. Si quieres apoyar el desarrollo, puedes invitarme a un [café](https://streaming.krebber.dev/donate).
 
 Aviso legal
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max y Paramount+ son marcas comerciales de sus respectivos propietarios. Esta extensión no está afiliada a estas empresas.
+Todos los nombres de productos y marcas comerciales pertenecen a sus respectivos propietarios. Esta extensión no está afiliada a ningún servicio de streaming.

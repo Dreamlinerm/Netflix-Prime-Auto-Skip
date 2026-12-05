@@ -1,6 +1,6 @@
 ✨ Recursos
 
-Pula automaticamente aberturas, recapitulações, créditos e anúncios na Netflix, Prime Video, Disney+, Crunchyroll, HBO Max e Paramount+. Cada recurso pode ser ativado ou desativado, para todos os serviços de uma vez ou para cada serviço separadamente.
+Pula automaticamente aberturas, recapitulações, créditos e anúncios nos serviços de streaming mais populares. Cada recurso pode ser ativado ou desativado, para todos os serviços de uma vez ou para cada serviço separadamente.
 
 - Pular anúncios
 - Pular aberturas e recapitulações
@@ -51,4 +51,4 @@ Sem conta e sem rastreamento. Suas configurações ficam no seu navegador. Para 
 Deixe uma avaliação, isso ajuda outras pessoas a encontrar a extensão. Se quiser apoiar o desenvolvimento, você pode me pagar um [café](https://streaming.krebber.dev/donate).
 
 Isenção de responsabilidade
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max e Paramount+ são marcas registradas de seus respectivos proprietários. Esta extensão não é afiliada a essas empresas.
+Todos os nomes de produtos e marcas registradas pertencem a seus respectivos proprietários. Esta extensão não é afiliada a nenhum serviço de streaming.

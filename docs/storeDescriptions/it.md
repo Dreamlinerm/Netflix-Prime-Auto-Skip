@@ -1,6 +1,6 @@
 ✨ Funzionalità
 
-Salta automaticamente sigle, riassunti, titoli di coda e pubblicità su Netflix, Prime Video, Disney+, Crunchyroll, HBO Max e Paramount+. Ogni funzione può essere attivata o disattivata, per tutti i servizi insieme o per ogni servizio separatamente.
+Salta automaticamente sigle, riassunti, titoli di coda e pubblicità sui servizi di streaming più popolari. Ogni funzione può essere attivata o disattivata, per tutti i servizi insieme o per ogni servizio separatamente.
 
 - Saltare la pubblicità
 - Saltare sigle e riassunti
@@ -51,4 +51,4 @@ Nessun account e nessun tracciamento. Le tue impostazioni restano nel tuo browse
 Lascia una recensione, aiuta altre persone a trovare l'estensione. Se vuoi sostenere lo sviluppo, puoi offrirmi un [caffè](https://streaming.krebber.dev/donate).
 
 Disclaimer
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max e Paramount+ sono marchi dei rispettivi proprietari. Questa estensione non è affiliata a queste aziende.
+Tutti i nomi di prodotti e i marchi appartengono ai rispettivi proprietari. Questa estensione non è affiliata ad alcun servizio di streaming.

@@ -1,6 +1,6 @@
 ✨ Fonctionnalités
 
-Passe automatiquement les génériques, les récapitulatifs, les crédits et les publicités sur Netflix, Prime Video, Disney+, Crunchyroll, HBO Max et Paramount+. Chaque fonctionnalité peut être activée ou désactivée, pour tous les services à la fois ou pour chaque service séparément.
+Passe automatiquement les génériques, les récapitulatifs, les crédits et les publicités sur les services de streaming populaires. Chaque fonctionnalité peut être activée ou désactivée, pour tous les services à la fois ou pour chaque service séparément.
 
 - Passer les publicités
 - Passer les génériques et les récapitulatifs
@@ -51,4 +51,4 @@ Aucun compte et aucun pistage. Vos paramètres restent dans votre navigateur. Po
 Laissez un avis, cela aide d'autres personnes à trouver l'extension. Si vous souhaitez soutenir le développement, vous pouvez m'offrir un [café](https://streaming.krebber.dev/donate).
 
 Avertissement
-Netflix, Prime Video, Disney+, Hotstar, STAR+, Crunchyroll, HBO Max et Paramount+ sont des marques de leurs propriétaires respectifs. Cette extension n'est pas affiliée à ces sociétés.
+Tous les noms de produits et marques appartiennent à leurs propriétaires respectifs. Cette extension n’est affiliée à aucun service de streaming.
