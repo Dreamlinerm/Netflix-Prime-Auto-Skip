@@ -52,15 +52,15 @@ The DRM for each streaming service will be installed automatically when a video 
 ### Supported Streaming Services
 
 <p align="center">
-  <img src="docs/Logos/netflix.svg" width="138" align="middle" alt="Netflix">&ensp;
-  <img src="docs/Logos/prime-video.svg" width="123" align="middle" alt="Prime Video">&ensp;
+  <img src="docs/Logos/netflix.svg" width="14.5%" align="middle" alt="Netflix">&ensp;
+  <img src="docs/Logos/prime-video.svg" width="13%" align="middle" alt="Prime Video">&ensp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/Logos/disney.svg">
-    <img src="docs/Logos/disney-dark.svg" width="100" align="middle" alt="Disney+">
+    <img src="docs/Logos/disney-dark.svg" width="10.5%" align="middle" alt="Disney+">
   </picture>&ensp;
-  <img src="docs/Logos/crunchyroll.svg" width="138" align="middle" alt="Crunchyroll">&ensp;
-  <img src="docs/Logos/max.svg" width="138" align="middle" alt="HBO Max">&ensp;
-  <img src="docs/Logos/Paramount_Plus.svg" width="100" align="middle" alt="Paramount+">
+  <img src="docs/Logos/crunchyroll.svg" width="14.5%" align="middle" alt="Crunchyroll">&ensp;
+  <img src="docs/Logos/max.svg" width="14.5%" align="middle" alt="HBO Max">&ensp;
+  <img src="docs/Logos/Paramount_Plus.svg" width="10.5%" align="middle" alt="Paramount+">
 </p>
 <p align="center">Disney+ includes Hotstar and STAR+.</p>
 <details>
