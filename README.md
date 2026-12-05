@@ -51,25 +51,24 @@ The DRM for each streaming service will be installed automatically when a video 
 
 ### Supported Streaming Services
 
-<table>
-    <tr>
-      <td align="center" valign="top" width="14.28%">
-        <img src="docs/Logos/netflix.svg" width="20%">
-        <img src="docs/Logos/prime-video.svg" width="20%" >
-        <img src="docs/Logos/crunchyroll.svg" width="20%">
-        <img src="docs/Logos/max.svg" width="20%">
-        <img src="docs/Logos/disney.svg" width="20%">
-        <img src="docs/Logos/Disney-Plus-HotstarBackground.webp" width="20%">
-        <img src="docs/Logos/starplus.svg" width="20%" style="background-color:white;">
-      </td>
-    </tr>
-</table>
+<p align="center">
+  <img src="docs/Logos/netflix.svg" width="138" align="middle" alt="Netflix">&ensp;
+  <img src="docs/Logos/prime-video.svg" width="123" align="middle" alt="Prime Video">&ensp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/Logos/disney.svg">
+    <img src="docs/Logos/disney-dark.svg" width="100" align="middle" alt="Disney+">
+  </picture>&ensp;
+  <img src="docs/Logos/crunchyroll.svg" width="138" align="middle" alt="Crunchyroll">&ensp;
+  <img src="docs/Logos/max.svg" width="138" align="middle" alt="HBO Max">&ensp;
+  <img src="docs/Logos/Paramount_Plus.svg" width="100" align="middle" alt="Paramount+">
+</p>
+<p align="center">Disney+ includes Hotstar and STAR+.</p>
 <details>
-  <summary>The above table in markdown</summary>
+  <summary>The above logos as text</summary>
 
-  | Netflix | Prime Video | Disney+ (Hotstar, STAR+) | Crunchyroll | HBO |
-  | ------- | ----------- | ------------------------ | ----------- | --- |
-  | ✅       | ✅           | ✅                        | ✅           | ✅   |
+  | Netflix | Prime Video | Disney+ (Hotstar, STAR+) | Crunchyroll | HBO Max | Paramount+ |
+  | ------- | ----------- | ------------------------ | ----------- | ------- | ---------- |
+  | ✅       | ✅           | ✅                        | ✅           | ✅       | ✅          |
 
 </details>
 
