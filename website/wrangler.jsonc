@@ -13,4 +13,7 @@
   "observability": {
     "enabled": true,
   },
+  // Pushes to other branches than main (e.g. develop) build a Preview with
+  // `npx wrangler preview` instead of deploying to production.
+  "previews": {},
 }
