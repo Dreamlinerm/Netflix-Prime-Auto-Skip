@@ -211,7 +211,7 @@ export default defineConfig({
 	test: {
 		globals: true,
 		environment: "jsdom",
-		exclude: [...configDefaults.exclude, "**/e2e/**"],
+		exclude: [...configDefaults.exclude, "**/e2e/**", "website/**"],
 		setupFiles: "vitest.setup.ts",
 		coverage: {
 			reporter: ["text", "json", "html"],

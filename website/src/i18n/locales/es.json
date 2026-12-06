@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "install": "Instalar",
+    "help": "Ayuda",
+    "faq": "FAQ",
+    "statistics": "Estadísticas",
+    "donate": "Donar"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "home": {
+    "tagline": "Salta anuncios, intros y créditos automáticamente.",
+    "install": "Instalar",
+    "installFor": "Instalar en {{browser}}",
+    "otherBrowsers": "Otros navegadores",
+    "features": {
+      "title": "Qué hace",
+      "ads": {
+        "title": "Salta anuncios",
+        "text": "Las pausas publicitarias se saltan automáticamente, así la serie sigue."
+      },
+      "introsCredits": {
+        "title": "Salta intros y créditos",
+        "text": "Salta intros y resúmenes, y pasa directamente al siguiente episodio cuando empiezan los créditos. O mira siempre los créditos si lo prefieres."
+      },
+      "ratings": {
+        "title": "Ve valoraciones",
+        "text": "Valoraciones de TMDB en cada película y serie, y de MyAnimeList en Crunchyroll."
+      },
+      "profile": {
+        "title": "Elige tu perfil",
+        "text": "Selecciona automáticamente el último perfil que usaste."
+      },
+      "speed": {
+        "title": "Velocidad de reproducción",
+        "text": "Cambia la velocidad con un control deslizante o atajos de teclado."
+      }
+    },
+    "services": {
+      "title": "Funciones extra",
+      "netflix": {
+        "stillWatching": "Bloquea el aviso «¿Sigues viendo?»",
+        "games": "Quita los juegos de Netflix"
+      },
+      "prime": {
+        "audio": "Usa siempre la pista de audio predeterminada, para que tu último idioma de audio no pase al siguiente título",
+        "paid": "Quita las películas y series de pago de la página de inicio",
+        "xray": "Oculta la vista rápida de X-Ray sobre el vídeo",
+        "blur": "Quita el efecto de desenfoque al pasar el cursor sobre los vídeos"
+      },
+      "crunchyroll": {
+        "calendar": "Calendario de estrenos: muestra solo tu lista, añade los próximos horarios de emisión de tus series y marca los episodios que ya viste",
+        "fullWindow": "Amplía el vídeo para que ocupe toda la ventana"
+      },
+      "android": "En Android funciona en Firefox."
+    },
+    "servicesTitle": "Servicios de streaming compatibles",
+    "stats": {
+      "users": "usuarios",
+      "rating": "valoración en Firefox",
+      "free": "Gratis",
+      "openSource": "y de código abierto"
+    },
+    "disneyNote": "Disney+ incluye Hotstar y STAR+.",
+    "metaDescription": "Extensión de navegador gratuita para Netflix, Prime Video, Disney+, Crunchyroll, HBO Max y Paramount+. Salta anuncios, intros y créditos automáticamente y muestra valoraciones de TMDB.",
+    "screenshot": {
+      "alt": "Página de inicio de Netflix con una valoración de TMDB en cada título",
+      "caption": "Valoraciones de TMDB en Netflix"
+    },
+    "closing": "¿Listo para dejar de esperar?"
+  },
+  "install": {
+    "title": "Elige tu navegador",
+    "subtitle": "Consigue Streaming Enhanced en la tienda de extensiones de tu navegador."
+  },
+  "help": {
+    "title": "Solución de problemas",
+    "subtitle": "Algunas cosas que puedes probar si la extensión no funciona como esperas.",
+    "latestVersion": "Asegúrate de tener instalada la versión más reciente de la extensión.",
+    "checkingVersion": "Comprobando la versión del proyecto...",
+    "newestVersion": "Última versión de desarrollo: {{version}}",
+    "versionUnavailable": "Versión del proyecto no disponible",
+    "reinstall": "Prueba a eliminar la extensión, instalarla de nuevo y reiniciar el navegador (todas las ventanas abiertas, no solo una pestaña).",
+    "report": "Si el problema continúa, infórmalo en GitHub o Discord:"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "subtitle": "Respuestas rápidas sobre la instalación y el uso de Streaming Enhanced.",
+    "whatQuestion": "¿Qué hace la extensión?",
+    "whatAnswer": "Puede omitir anuncios, intros, resúmenes y créditos, mostrar valoraciones de TMDB y ofrecer controles de reproducción y subtítulos.",
+    "dataQuestion": "¿Qué datos recopiláis?",
+    "dataAnswer": "La extensión no recopila ningún dato. Las API que se usan para obtener las valoraciones pueden recopilar datos.",
+    "permissionsQuestion": "¿Por qué la extensión pide nuevos permisos?",
+    "permissionsAnswer": "Como la extensión no tiene permiso para acceder a <any_url>, necesita pedir permiso para acceder a los sitios de streaming que visitas. Esto es necesario para que la extensión funcione.",
+    "stillQuestions": "¿Tienes más preguntas?",
+    "visitHelp": "Visita la página de ayuda"
+  },
+  "donate": {
+    "title": "Apoya el desarrollo",
+    "subtitle": "Ayuda a mejorar la extensión para todos los que la usan.",
+    "paypalOnce": "PayPal único",
+    "paypalRecurring": "PayPal periódico"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "subtitle": "Esa página no forma parte de este sitio.",
+    "backHome": "Volver al inicio"
+  },
+  "statistics": {
+    "title": "Estadísticas",
+    "loading": "Cargando estadísticas…",
+    "storesEyebrow": "Tiendas de extensiones",
+    "usersTitle": "Estadísticas de usuarios",
+    "dataSeries": "Serie de datos",
+    "readError": "No se pudo leer esta serie de estadísticas.",
+    "latestEstimate": "Última estimación",
+    "latestRecorded": "Último registro",
+    "peakEstimate": "Estimación máxima",
+    "peakRecorded": "Máximo registrado",
+    "edgeUnavailable": "Edge no disponible",
+    "edgeUnavailableMonth": "Datos de Edge no disponibles para este mes",
+    "selectedRange": "Rango seleccionado: {{from}} – {{to}}",
+    "dragHint": "Arrastra sobre el gráfico para seleccionar un rango de fechas.",
+    "resetRange": "Restablecer rango",
+    "chartLabel": "{{series}} del {{from}} al {{to}}. Máximo: {{peak}}. Arrastra para seleccionar un rango de fechas. Eventos: {{events}}.",
+    "openSourceEyebrow": "Código abierto",
+    "starsTitle": "Historial de estrellas en GitHub",
+    "starChartError": "No se pudo cargar el gráfico de estrellas. Puedes verlo igualmente en Star History.",
+    "starChartAlt": "Historial de estrellas en GitHub de Streaming enhanced; abre Star History",
+    "viewOnStarHistory": "Ver en Star History ↗",
+    "starPrivacy": "El gráfico de estrellas lo proporciona Star History. Tu navegador se conecta directamente a ese servicio.",
+    "series": {
+      "totalUsers": {
+        "label": "Usuarios totales",
+        "interval": "Usuarios estimados"
+      },
+      "totalDownloads": {
+        "label": "Descargas totales",
+        "interval": "Descargas estimadas por día"
+      },
+      "chromeUninstall": {
+        "label": "Desinstalaciones en Chrome",
+        "interval": "Desinstalaciones por día"
+      },
+      "chromeUsers": {
+        "label": "Usuarios de Chrome",
+        "interval": "Usuarios diarios"
+      },
+      "firefoxUsers": {
+        "label": "Usuarios de Firefox",
+        "interval": "Usuarios diarios"
+      },
+      "edgeUsers": {
+        "label": "Usuarios de Edge",
+        "interval": "Usuarios semanales"
+      },
+      "chromeDownloads": {
+        "label": "Descargas en Chrome",
+        "interval": "Descargas por día"
+      },
+      "firefoxDownloads": {
+        "label": "Descargas en Firefox",
+        "interval": "Descargas por día"
+      },
+      "edgeDownloads": {
+        "label": "Descargas en Edge",
+        "interval": "Descargas por mes"
+      }
+    },
+    "description": "Usuarios, descargas y estrellas de GitHub de la extensión de navegador Streaming enhanced."
+  }
+}

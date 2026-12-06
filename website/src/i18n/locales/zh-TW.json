@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "label": "主要導覽",
+    "home": "首頁",
+    "install": "安裝",
+    "help": "說明",
+    "faq": "常見問題",
+    "statistics": "統計",
+    "donate": "贊助"
+  },
+  "language": {
+    "label": "語言"
+  },
+  "home": {
+    "tagline": "自動略過廣告、片頭和片尾。",
+    "install": "安裝",
+    "installFor": "安裝到 {{browser}}",
+    "otherBrowsers": "其他瀏覽器",
+    "features": {
+      "title": "功能",
+      "ads": {
+        "title": "略過廣告",
+        "text": "自動略過廣告時段，節目不會中斷。"
+      },
+      "introsCredits": {
+        "title": "略過片頭和片尾",
+        "text": "略過片頭和前情提要，片尾一開始就直接進入下一集。如果你喜歡，也可以一律觀看片尾。"
+      },
+      "ratings": {
+        "title": "查看評分",
+        "text": "每部電影和影集都顯示 TMDB 評分，Crunchyroll 上顯示 MyAnimeList 評分。"
+      },
+      "profile": {
+        "title": "自動選擇個人檔案",
+        "text": "自動選擇你上次使用的個人檔案。"
+      },
+      "speed": {
+        "title": "播放速度",
+        "text": "用滑桿或鍵盤快速鍵調整播放速度。"
+      }
+    },
+    "services": {
+      "title": "額外功能",
+      "netflix": {
+        "stillWatching": "封鎖「你還在看嗎？」提示",
+        "games": "從 Netflix 移除遊戲"
+      },
+      "prime": {
+        "audio": "一律使用預設音軌，上一部作品的音訊語言不會延續到下一部",
+        "paid": "從首頁移除付費電影和影集",
+        "xray": "隱藏影片上方的 X-Ray 快速檢視",
+        "blur": "移除滑鼠停留在影片上時的模糊效果"
+      },
+      "crunchyroll": {
+        "calendar": "上架行事曆：只顯示你的追蹤清單，加入你的節目即將播出的時間，並標示你已看過的集數",
+        "fullWindow": "將影片放大至填滿整個視窗"
+      },
+      "android": "在 Android 上可於 Firefox 中使用。"
+    },
+    "servicesTitle": "支援的串流服務",
+    "stats": {
+      "users": "位使用者",
+      "rating": "Firefox 評分",
+      "free": "免費",
+      "openSource": "且開放原始碼"
+    },
+    "disneyNote": "Disney+ 包含 Hotstar 和 STAR+。",
+    "metaDescription": "適用於 Netflix、Prime Video、Disney+、Crunchyroll、HBO Max 和 Paramount+ 的免費瀏覽器擴充功能。自動略過廣告、片頭和片尾，並顯示 TMDB 評分。",
+    "screenshot": {
+      "alt": "Netflix 首頁，每部作品都顯示 TMDB 評分",
+      "caption": "Netflix 上的 TMDB 評分"
+    },
+    "closing": "準備好不再等待了嗎？"
+  },
+  "install": {
+    "title": "選擇你的瀏覽器",
+    "subtitle": "從瀏覽器的擴充功能商店取得 Streaming Enhanced。"
+  },
+  "help": {
+    "title": "疑難排解",
+    "subtitle": "如果擴充功能運作不如預期，可以試試以下方法。",
+    "latestVersion": "請確認已安裝最新版本的擴充功能。",
+    "checkingVersion": "正在檢查專案版本...",
+    "newestVersion": "最新開發版本：{{version}}",
+    "versionUnavailable": "無法取得專案版本",
+    "reinstall": "試著移除擴充功能後重新安裝，然後重新啟動瀏覽器（關閉所有開啟的視窗，而不只是一個分頁）。",
+    "report": "如果問題仍然存在，請在 GitHub 或 Discord 上回報："
+  },
+  "faq": {
+    "title": "常見問題",
+    "subtitle": "關於安裝和使用 Streaming Enhanced 的簡短解答。",
+    "whatQuestion": "這個擴充功能能做什麼？",
+    "whatAnswer": "它可以略過廣告、片頭、前情提要和片尾，顯示 TMDB 評分，並提供播放和字幕控制。",
+    "dataQuestion": "你們會收集哪些資料？",
+    "dataAnswer": "擴充功能本身不會收集任何資料。用來取得評分的 API 可能會收集資料。",
+    "permissionsQuestion": "為什麼擴充功能會要求新的權限？",
+    "permissionsAnswer": "由於擴充功能沒有存取 <any_url> 的權限，它需要要求存取你造訪的串流網站的權限。這是擴充功能正常運作所必需的。",
+    "stillQuestions": "還有疑問嗎？",
+    "visitHelp": "前往說明頁面"
+  },
+  "donate": {
+    "title": "支持開發",
+    "subtitle": "幫助我們為所有使用者改進這個擴充功能。",
+    "paypalOnce": "PayPal 單次贊助",
+    "paypalRecurring": "PayPal 定期贊助"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "subtitle": "本網站沒有這個頁面。",
+    "backHome": "返回首頁"
+  },
+  "statistics": {
+    "title": "統計",
+    "loading": "正在載入統計資料…",
+    "storesEyebrow": "擴充功能商店",
+    "usersTitle": "使用者統計",
+    "dataSeries": "資料系列",
+    "readError": "無法讀取這個統計系列。",
+    "latestEstimate": "最新估計",
+    "latestRecorded": "最新紀錄",
+    "peakEstimate": "峰值估計",
+    "peakRecorded": "紀錄峰值",
+    "edgeUnavailable": "無 Edge 資料",
+    "edgeUnavailableMonth": "本月沒有 Edge 資料",
+    "selectedRange": "所選範圍：{{from}} – {{to}}",
+    "dragHint": "在圖表上拖曳以選擇日期範圍。",
+    "resetRange": "重設範圍",
+    "chartLabel": "{{series}}，{{from}} 至 {{to}}。峰值：{{peak}}。拖曳以選擇日期範圍。事件：{{events}}。",
+    "openSourceEyebrow": "開放原始碼",
+    "starsTitle": "GitHub 星號歷史",
+    "starChartError": "無法載入星號圖表。你仍可以在 Star History 上查看。",
+    "starChartAlt": "Streaming enhanced 的 GitHub 星號歷史；開啟 Star History",
+    "viewOnStarHistory": "在 Star History 上查看 ↗",
+    "starPrivacy": "星號圖表由 Star History 提供。你的瀏覽器會直接連線到該服務。",
+    "series": {
+      "totalUsers": {
+        "label": "使用者總數",
+        "interval": "估計使用者數"
+      },
+      "totalDownloads": {
+        "label": "總下載次數",
+        "interval": "估計每日下載次數"
+      },
+      "chromeUninstall": {
+        "label": "Chrome 解除安裝次數",
+        "interval": "每日解除安裝次數"
+      },
+      "chromeUsers": {
+        "label": "Chrome 使用者",
+        "interval": "每日使用者"
+      },
+      "firefoxUsers": {
+        "label": "Firefox 使用者",
+        "interval": "每日使用者"
+      },
+      "edgeUsers": {
+        "label": "Edge 使用者",
+        "interval": "每週使用者"
+      },
+      "chromeDownloads": {
+        "label": "Chrome 下載次數",
+        "interval": "每日下載次數"
+      },
+      "firefoxDownloads": {
+        "label": "Firefox 下載次數",
+        "interval": "每日下載次數"
+      },
+      "edgeDownloads": {
+        "label": "Edge 下載次數",
+        "interval": "每月下載次數"
+      }
+    },
+    "description": "Streaming enhanced 瀏覽器擴充功能的使用者數、下載次數和 GitHub 星號。"
+  }
+}

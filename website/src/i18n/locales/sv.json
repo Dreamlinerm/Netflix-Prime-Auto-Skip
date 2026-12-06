@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "label": "Huvudnavigering",
+    "home": "Hem",
+    "install": "Installera",
+    "help": "Hjälp",
+    "faq": "Vanliga frågor",
+    "statistics": "Statistik",
+    "donate": "Donera"
+  },
+  "language": {
+    "label": "Språk"
+  },
+  "home": {
+    "tagline": "Hoppar över reklam, intron och eftertexter automatiskt.",
+    "install": "Installera",
+    "installFor": "Installera för {{browser}}",
+    "otherBrowsers": "Andra webbläsare",
+    "features": {
+      "title": "Vad den gör",
+      "ads": {
+        "title": "Hoppa över reklam",
+        "text": "Reklampauser hoppas över automatiskt, så att serien fortsätter."
+      },
+      "introsCredits": {
+        "title": "Hoppa över intron och eftertexter",
+        "text": "Hoppa över intron och sammanfattningar och gå direkt till nästa avsnitt när eftertexterna börjar. Eller titta alltid på eftertexterna om du föredrar det."
+      },
+      "ratings": {
+        "title": "Se betyg",
+        "text": "TMDB-betyg på varje film och serie, och MyAnimeList-betyg på Crunchyroll."
+      },
+      "profile": {
+        "title": "Väljer din profil",
+        "text": "Väljer automatiskt din senast använda profil."
+      },
+      "speed": {
+        "title": "Uppspelningshastighet",
+        "text": "Ändra hastigheten med ett reglage eller kortkommandon."
+      }
+    },
+    "services": {
+      "title": "Extra funktioner",
+      "netflix": {
+        "stillWatching": "Blockerar frågan ”Tittar du fortfarande?”",
+        "games": "Tar bort spel från Netflix"
+      },
+      "prime": {
+        "audio": "Använder alltid standardljudspåret, så att ljudspråket från din senaste titel inte följer med till nästa",
+        "paid": "Tar bort betalfilmer och betalserier från startsidan",
+        "xray": "Döljer X-Ray-snabbvyn över videon",
+        "blur": "Tar bort oskärpeeffekten när du för musen över videor"
+      },
+      "crunchyroll": {
+        "calendar": "Releasekalender: visar bara din bevakningslista, lägger till kommande sändningstider för dina serier och markerar avsnitt du redan har sett",
+        "fullWindow": "Förstorar videon så att den fyller hela fönstret"
+      },
+      "android": "På Android fungerar den i Firefox."
+    },
+    "servicesTitle": "Streamingtjänster som stöds",
+    "stats": {
+      "users": "användare",
+      "rating": "Betyg i Firefox",
+      "free": "Gratis",
+      "openSource": "och öppen källkod"
+    },
+    "disneyNote": "Disney+ inkluderar Hotstar och STAR+.",
+    "metaDescription": "Gratis webbläsartillägg för Netflix, Prime Video, Disney+, Crunchyroll, HBO Max och Paramount+. Hoppar över reklam, intron och eftertexter automatiskt och visar TMDB-betyg.",
+    "screenshot": {
+      "alt": "Netflix startsida med ett TMDB-betyg på varje titel",
+      "caption": "TMDB-betyg på Netflix"
+    },
+    "closing": "Redo att slippa vänta?"
+  },
+  "install": {
+    "title": "Välj din webbläsare",
+    "subtitle": "Hämta Streaming Enhanced från din webbläsares tilläggsbutik."
+  },
+  "help": {
+    "title": "Felsökning",
+    "subtitle": "Några saker att prova om tillägget inte fungerar som förväntat.",
+    "latestVersion": "Kontrollera att du har den senaste versionen av tillägget installerad.",
+    "checkingVersion": "Kontrollerar projektversionen...",
+    "newestVersion": "Senaste utvecklingsversion: {{version}}",
+    "versionUnavailable": "Projektversionen är inte tillgänglig",
+    "reinstall": "Prova att ta bort tillägget och installera det igen, och starta sedan om webbläsaren (alla öppna fönster, inte bara en flik).",
+    "report": "Om problemet kvarstår kan du rapportera det på GitHub eller Discord:"
+  },
+  "faq": {
+    "title": "Vanliga frågor",
+    "subtitle": "Snabba svar om att installera och använda Streaming Enhanced.",
+    "whatQuestion": "Vad gör tillägget?",
+    "whatAnswer": "Det kan hoppa över reklam, intron, sammanfattningar och eftertexter, visa TMDB-betyg och ge kontroller för uppspelning och undertexter.",
+    "dataQuestion": "Vilka data samlar ni in?",
+    "dataAnswer": "Tillägget samlar inte in några data. API:erna som används för att hämta betyg kan samla in data.",
+    "permissionsQuestion": "Varför ber tillägget om nya behörigheter?",
+    "permissionsAnswer": "Eftersom tillägget inte har behörighet att komma åt <any_url> måste det be om behörighet till de streamingsajter du besöker. Det krävs för att tillägget ska fungera.",
+    "stillQuestions": "Har du fortfarande frågor?",
+    "visitHelp": "Gå till hjälpsidan"
+  },
+  "donate": {
+    "title": "Stöd utvecklingen",
+    "subtitle": "Hjälp till att göra tillägget bättre för alla som använder det.",
+    "paypalOnce": "PayPal engångsbelopp",
+    "paypalRecurring": "PayPal återkommande"
+  },
+  "notFound": {
+    "title": "Sidan hittades inte",
+    "subtitle": "Den sidan finns inte på den här webbplatsen.",
+    "backHome": "Tillbaka till startsidan"
+  },
+  "statistics": {
+    "title": "Statistik",
+    "loading": "Laddar statistik…",
+    "storesEyebrow": "Tilläggsbutiker",
+    "usersTitle": "Användarstatistik",
+    "dataSeries": "Dataserie",
+    "readError": "Det gick inte att läsa den här statistikserien.",
+    "latestEstimate": "Senaste uppskattning",
+    "latestRecorded": "Senast registrerat",
+    "peakEstimate": "Högsta uppskattning",
+    "peakRecorded": "Högsta registrerade",
+    "edgeUnavailable": "Edge är inte tillgängligt",
+    "edgeUnavailableMonth": "Edge-data saknas för den här månaden",
+    "selectedRange": "Valt intervall: {{from}} – {{to}}",
+    "dragHint": "Dra över diagrammet för att välja ett datumintervall.",
+    "resetRange": "Återställ intervall",
+    "chartLabel": "{{series}} från {{from}} till {{to}}. Topp: {{peak}}. Dra för att välja ett datumintervall. Händelser: {{events}}.",
+    "openSourceEyebrow": "Öppen källkod",
+    "starsTitle": "Stjärnhistorik på GitHub",
+    "starChartError": "Stjärndiagrammet kunde inte laddas. Du kan fortfarande se det på Star History.",
+    "starChartAlt": "Stjärnhistorik på GitHub för Streaming enhanced; öppnar Star History",
+    "viewOnStarHistory": "Visa på Star History ↗",
+    "starPrivacy": "Stjärndiagrammet tillhandahålls av Star History. Din webbläsare ansluter direkt till den tjänsten.",
+    "series": {
+      "totalUsers": {
+        "label": "Totalt antal användare",
+        "interval": "Uppskattade användare"
+      },
+      "totalDownloads": {
+        "label": "Totalt antal nedladdningar",
+        "interval": "Uppskattade nedladdningar per dag"
+      },
+      "chromeUninstall": {
+        "label": "Avinstallationer i Chrome",
+        "interval": "Avinstallationer per dag"
+      },
+      "chromeUsers": {
+        "label": "Chrome-användare",
+        "interval": "Dagliga användare"
+      },
+      "firefoxUsers": {
+        "label": "Firefox-användare",
+        "interval": "Dagliga användare"
+      },
+      "edgeUsers": {
+        "label": "Edge-användare",
+        "interval": "Veckoanvändare"
+      },
+      "chromeDownloads": {
+        "label": "Nedladdningar i Chrome",
+        "interval": "Nedladdningar per dag"
+      },
+      "firefoxDownloads": {
+        "label": "Nedladdningar i Firefox",
+        "interval": "Nedladdningar per dag"
+      },
+      "edgeDownloads": {
+        "label": "Nedladdningar i Edge",
+        "interval": "Nedladdningar per månad"
+      }
+    },
+    "description": "Antal användare, nedladdningar och GitHub-stjärnor för webbläsartillägget Streaming enhanced."
+  }
+}

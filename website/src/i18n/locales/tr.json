@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "label": "Ana gezinme",
+    "home": "Ana sayfa",
+    "install": "Yükle",
+    "help": "Yardım",
+    "faq": "SSS",
+    "statistics": "İstatistikler",
+    "donate": "Bağış yap"
+  },
+  "language": {
+    "label": "Dil"
+  },
+  "home": {
+    "tagline": "Reklamları, girişleri ve jenerikleri otomatik olarak atlar.",
+    "install": "Yükle",
+    "installFor": "{{browser}} için yükle",
+    "otherBrowsers": "Diğer tarayıcılar",
+    "features": {
+      "title": "Neler yapar",
+      "ads": {
+        "title": "Reklamları atla",
+        "text": "Reklam aralar otomatik olarak atlanır, böylece dizi kesintisiz devam eder."
+      },
+      "introsCredits": {
+        "title": "Girişleri ve jenerikleri atla",
+        "text": "Girişleri ve özetleri atla, jenerik başladığında doğrudan sonraki bölüme geç. İstersen jenerikleri her zaman izle."
+      },
+      "ratings": {
+        "title": "Puanları gör",
+        "text": "Her film ve dizide TMDB puanları, Crunchyroll'da MyAnimeList puanları."
+      },
+      "profile": {
+        "title": "Profilini seçer",
+        "text": "En son kullandığın profili otomatik olarak seçer."
+      },
+      "speed": {
+        "title": "Oynatma hızı",
+        "text": "Hızı bir kaydırıcıyla veya klavye kısayollarıyla değiştir."
+      }
+    },
+    "services": {
+      "title": "Ek özellikler",
+      "netflix": {
+        "stillWatching": "“Hâlâ izliyor musunuz?” sorusunu engeller",
+        "games": "Oyunları Netflix'ten kaldırır"
+      },
+      "prime": {
+        "audio": "Her zaman varsayılan ses parçasını kullanır, böylece son izlediğin içeriğin ses dili bir sonrakine geçmez",
+        "paid": "Ücretli film ve dizileri ana sayfadan kaldırır",
+        "xray": "Videonun üzerindeki X-Ray hızlı görünümünü gizler",
+        "blur": "Videoların üzerine gelindiğinde oluşan bulanıklık efektini kaldırır"
+      },
+      "crunchyroll": {
+        "calendar": "Yayın takvimi: yalnızca izleme listeni gösterir, dizilerinin yaklaşan yayın saatlerini ekler ve izlediğin bölümleri işaretler",
+        "fullWindow": "Videoyu tüm pencereyi kaplayacak şekilde büyütür"
+      },
+      "android": "Android'de Firefox'ta çalışır."
+    },
+    "servicesTitle": "Desteklenen yayın hizmetleri",
+    "stats": {
+      "users": "kullanıcı",
+      "rating": "Firefox puanı",
+      "free": "Ücretsiz",
+      "openSource": "ve açık kaynak"
+    },
+    "disneyNote": "Disney+, Hotstar ve STAR+'ı da kapsar.",
+    "metaDescription": "Netflix, Prime Video, Disney+, Crunchyroll, HBO Max ve Paramount+ için ücretsiz tarayıcı eklentisi. Reklamları, girişleri ve jenerikleri otomatik olarak atlar ve TMDB puanlarını gösterir.",
+    "screenshot": {
+      "alt": "Her başlıkta TMDB puanı bulunan Netflix ana sayfası",
+      "caption": "Netflix'te TMDB puanları"
+    },
+    "closing": "Beklemeyi atlamaya hazır mısın?"
+  },
+  "install": {
+    "title": "Tarayıcını seç",
+    "subtitle": "Streaming Enhanced'ı tarayıcının eklenti mağazasından edin."
+  },
+  "help": {
+    "title": "Sorun giderme",
+    "subtitle": "Eklenti beklendiği gibi çalışmıyorsa deneyebileceğin birkaç şey.",
+    "latestVersion": "Eklentinin en son sürümünün yüklü olduğundan emin ol.",
+    "checkingVersion": "Proje sürümü kontrol ediliyor...",
+    "newestVersion": "En yeni geliştirme sürümü: {{version}}",
+    "versionUnavailable": "Proje sürümü alınamadı",
+    "reinstall": "Eklentiyi kaldırıp yeniden yüklemeyi dene, ardından tarayıcıyı yeniden başlat (yalnızca bir sekmeyi değil, tüm açık pencereleri).",
+    "report": "Sorun devam ederse lütfen GitHub veya Discord üzerinden bildir:"
+  },
+  "faq": {
+    "title": "Sıkça sorulan sorular",
+    "subtitle": "Streaming Enhanced'ı yükleme ve kullanma hakkında kısa yanıtlar.",
+    "whatQuestion": "Eklenti ne yapar?",
+    "whatAnswer": "Reklamları, girişleri, özetleri ve jenerikleri atlayabilir, TMDB puanlarını gösterebilir ve oynatma ile altyazı kontrolleri sunar.",
+    "dataQuestion": "Hangi verileri topluyorsunuz?",
+    "dataAnswer": "Eklenti hiçbir veri toplamaz. Puanları almak için kullanılan API'ler veri toplayabilir.",
+    "permissionsQuestion": "Eklenti neden yeni izinler istiyor?",
+    "permissionsAnswer": "Eklentinin <any_url> adresine erişim izni olmadığından, ziyaret ettiğin yayın sitelerine erişmek için izin istemesi gerekir. Bu, eklentinin çalışması için gereklidir.",
+    "stillQuestions": "Hâlâ sorun mu var?",
+    "visitHelp": "Yardım sayfasına git"
+  },
+  "donate": {
+    "title": "Geliştirmeyi destekle",
+    "subtitle": "Eklentiyi kullanan herkes için daha iyi hâle getirmeye yardım et.",
+    "paypalOnce": "PayPal tek seferlik",
+    "paypalRecurring": "PayPal düzenli"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "subtitle": "Bu sayfa bu sitenin bir parçası değil.",
+    "backHome": "Ana sayfaya dön"
+  },
+  "statistics": {
+    "title": "İstatistikler",
+    "loading": "İstatistikler yükleniyor…",
+    "storesEyebrow": "Eklenti mağazaları",
+    "usersTitle": "Kullanıcı istatistikleri",
+    "dataSeries": "Veri serisi",
+    "readError": "Bu istatistik serisi okunamadı.",
+    "latestEstimate": "Son tahmin",
+    "latestRecorded": "Son kaydedilen",
+    "peakEstimate": "En yüksek tahmin",
+    "peakRecorded": "Kaydedilen en yüksek",
+    "edgeUnavailable": "Edge kullanılamıyor",
+    "edgeUnavailableMonth": "Bu ay için Edge verisi yok",
+    "selectedRange": "Seçilen aralık: {{from}} – {{to}}",
+    "dragHint": "Bir tarih aralığı seçmek için grafik üzerinde sürükle.",
+    "resetRange": "Aralığı sıfırla",
+    "chartLabel": "{{series}}, {{from}} – {{to}}. En yüksek: {{peak}}. Bir tarih aralığı seçmek için sürükle. Olaylar: {{events}}.",
+    "openSourceEyebrow": "Açık kaynak",
+    "starsTitle": "GitHub yıldız geçmişi",
+    "starChartError": "Yıldız grafiği yüklenemedi. Yine de Star History'de görüntüleyebilirsin.",
+    "starChartAlt": "Streaming enhanced'ın GitHub yıldız geçmişi; Star History'yi açar",
+    "viewOnStarHistory": "Star History'de görüntüle ↗",
+    "starPrivacy": "Yıldız grafiği Star History tarafından sağlanır. Tarayıcın bu hizmete doğrudan bağlanır.",
+    "series": {
+      "totalUsers": {
+        "label": "Toplam kullanıcı",
+        "interval": "Tahmini kullanıcı"
+      },
+      "totalDownloads": {
+        "label": "Toplam indirme",
+        "interval": "Günlük tahmini indirme"
+      },
+      "chromeUninstall": {
+        "label": "Chrome kaldırmaları",
+        "interval": "Günlük kaldırma"
+      },
+      "chromeUsers": {
+        "label": "Chrome kullanıcıları",
+        "interval": "Günlük kullanıcı"
+      },
+      "firefoxUsers": {
+        "label": "Firefox kullanıcıları",
+        "interval": "Günlük kullanıcı"
+      },
+      "edgeUsers": {
+        "label": "Edge kullanıcıları",
+        "interval": "Haftalık kullanıcı"
+      },
+      "chromeDownloads": {
+        "label": "Chrome indirmeleri",
+        "interval": "Günlük indirme"
+      },
+      "firefoxDownloads": {
+        "label": "Firefox indirmeleri",
+        "interval": "Günlük indirme"
+      },
+      "edgeDownloads": {
+        "label": "Edge indirmeleri",
+        "interval": "Aylık indirme"
+      }
+    },
+    "description": "Streaming enhanced tarayıcı eklentisinin kullanıcı sayıları, indirmeleri ve GitHub yıldızları."
+  }
+}

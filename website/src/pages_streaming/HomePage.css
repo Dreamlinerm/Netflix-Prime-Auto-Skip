@@ -1,0 +1,68 @@
+@layer components {
+  .streaming-page-heading {
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+
+  .streaming-page-heading h1 {
+    margin: 0;
+    color: var(--color-text-heading);
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .streaming-page-heading p {
+    margin: 0.75rem 0 0;
+    color: var(--color-neutral-content);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .streaming-button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--color-primary);
+    padding: 0.65rem 1rem;
+    color: var(--color-base-content);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .streaming-button:hover {
+    background: var(--color-surface-hover-strong);
+    transform: translateY(-1px);
+  }
+
+  .streaming-social-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+  }
+
+  .streaming-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .streaming-button {
+      transition: none;
+    }
+  }
+}

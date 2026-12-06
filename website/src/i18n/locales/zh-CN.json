@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "label": "主导航",
+    "home": "首页",
+    "install": "安装",
+    "help": "帮助",
+    "faq": "常见问题",
+    "statistics": "统计",
+    "donate": "捐助"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "home": {
+    "tagline": "自动跳过广告、片头和片尾。",
+    "install": "安装",
+    "installFor": "安装到 {{browser}}",
+    "otherBrowsers": "其他浏览器",
+    "features": {
+      "title": "功能",
+      "ads": {
+        "title": "跳过广告",
+        "text": "自动跳过广告时段，节目不会中断。"
+      },
+      "introsCredits": {
+        "title": "跳过片头和片尾",
+        "text": "跳过片头和前情提要，片尾一开始就直接进入下一集。如果你愿意，也可以始终观看片尾。"
+      },
+      "ratings": {
+        "title": "查看评分",
+        "text": "每部电影和剧集都显示 TMDB 评分，Crunchyroll 上显示 MyAnimeList 评分。"
+      },
+      "profile": {
+        "title": "自动选择个人资料",
+        "text": "自动选择你上次使用的个人资料。"
+      },
+      "speed": {
+        "title": "播放速度",
+        "text": "用滑块或键盘快捷键调整播放速度。"
+      }
+    },
+    "services": {
+      "title": "额外功能",
+      "netflix": {
+        "stillWatching": "屏蔽“你还在看吗？”提示",
+        "games": "从 Netflix 中移除游戏"
+      },
+      "prime": {
+        "audio": "始终使用默认音轨，上一部作品的音频语言不会带到下一部",
+        "paid": "从首页移除付费电影和剧集",
+        "xray": "隐藏视频上方的 X-Ray 快速视图",
+        "blur": "移除鼠标悬停在视频上时的模糊效果"
+      },
+      "crunchyroll": {
+        "calendar": "上映日历：只显示你的追番列表，添加你所追剧集的即将播出时间，并标记你已看过的剧集",
+        "fullWindow": "将视频放大至铺满整个窗口"
+      },
+      "android": "在 Android 上可在 Firefox 中使用。"
+    },
+    "servicesTitle": "支持的流媒体服务",
+    "stats": {
+      "users": "位用户",
+      "rating": "Firefox 评分",
+      "free": "免费",
+      "openSource": "且开源"
+    },
+    "disneyNote": "Disney+ 包括 Hotstar 和 STAR+。",
+    "metaDescription": "适用于 Netflix、Prime Video、Disney+、Crunchyroll、HBO Max 和 Paramount+ 的免费浏览器扩展。自动跳过广告、片头和片尾，并显示 TMDB 评分。",
+    "screenshot": {
+      "alt": "Netflix 首页，每部作品都显示 TMDB 评分",
+      "caption": "Netflix 上的 TMDB 评分"
+    },
+    "closing": "准备好不再等待了吗？"
+  },
+  "install": {
+    "title": "选择你的浏览器",
+    "subtitle": "从浏览器的扩展商店获取 Streaming Enhanced。"
+  },
+  "help": {
+    "title": "故障排除",
+    "subtitle": "如果扩展运行不正常，可以尝试以下方法。",
+    "latestVersion": "请确认已安装最新版本的扩展。",
+    "checkingVersion": "正在检查项目版本...",
+    "newestVersion": "最新开发版本：{{version}}",
+    "versionUnavailable": "无法获取项目版本",
+    "reinstall": "尝试移除扩展后重新安装，然后重启浏览器（关闭所有打开的窗口，而不只是一个标签页）。",
+    "report": "如果问题仍然存在，请在 GitHub 或 Discord 上反馈："
+  },
+  "faq": {
+    "title": "常见问题",
+    "subtitle": "关于安装和使用 Streaming Enhanced 的简要解答。",
+    "whatQuestion": "这个扩展有什么功能？",
+    "whatAnswer": "它可以跳过广告、片头、前情提要和片尾，显示 TMDB 评分，并提供播放和字幕控制。",
+    "dataQuestion": "你们会收集哪些数据？",
+    "dataAnswer": "扩展本身不收集任何数据。用于获取评分的 API 可能会收集数据。",
+    "permissionsQuestion": "为什么扩展会请求新的权限？",
+    "permissionsAnswer": "由于扩展没有访问 <any_url> 的权限，它需要请求访问你所浏览的流媒体网站的权限。这是扩展正常运行所必需的。",
+    "stillQuestions": "还有疑问？",
+    "visitHelp": "访问帮助页面"
+  },
+  "donate": {
+    "title": "支持开发",
+    "subtitle": "帮助我们为所有用户改进这个扩展。",
+    "paypalOnce": "PayPal 单次捐助",
+    "paypalRecurring": "PayPal 定期捐助"
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "subtitle": "本网站没有这个页面。",
+    "backHome": "返回首页"
+  },
+  "statistics": {
+    "title": "统计",
+    "loading": "正在加载统计数据…",
+    "storesEyebrow": "扩展商店",
+    "usersTitle": "用户统计",
+    "dataSeries": "数据系列",
+    "readError": "无法读取该统计系列。",
+    "latestEstimate": "最新估计",
+    "latestRecorded": "最新记录",
+    "peakEstimate": "峰值估计",
+    "peakRecorded": "记录峰值",
+    "edgeUnavailable": "Edge 数据不可用",
+    "edgeUnavailableMonth": "本月没有 Edge 数据",
+    "selectedRange": "所选范围：{{from}} – {{to}}",
+    "dragHint": "在图表上拖动以选择日期范围。",
+    "resetRange": "重置范围",
+    "chartLabel": "{{series}}，{{from}} 至 {{to}}。峰值：{{peak}}。拖动以选择日期范围。事件：{{events}}。",
+    "openSourceEyebrow": "开源",
+    "starsTitle": "GitHub 星标历史",
+    "starChartError": "无法加载星标图表。你仍可以在 Star History 上查看。",
+    "starChartAlt": "Streaming enhanced 的 GitHub 星标历史；打开 Star History",
+    "viewOnStarHistory": "在 Star History 上查看 ↗",
+    "starPrivacy": "星标图表由 Star History 提供。你的浏览器会直接连接到该服务。",
+    "series": {
+      "totalUsers": {
+        "label": "总用户数",
+        "interval": "估计用户数"
+      },
+      "totalDownloads": {
+        "label": "总下载量",
+        "interval": "估计每日下载量"
+      },
+      "chromeUninstall": {
+        "label": "Chrome 卸载量",
+        "interval": "每日卸载量"
+      },
+      "chromeUsers": {
+        "label": "Chrome 用户",
+        "interval": "每日用户"
+      },
+      "firefoxUsers": {
+        "label": "Firefox 用户",
+        "interval": "每日用户"
+      },
+      "edgeUsers": {
+        "label": "Edge 用户",
+        "interval": "每周用户"
+      },
+      "chromeDownloads": {
+        "label": "Chrome 下载量",
+        "interval": "每日下载量"
+      },
+      "firefoxDownloads": {
+        "label": "Firefox 下载量",
+        "interval": "每日下载量"
+      },
+      "edgeDownloads": {
+        "label": "Edge 下载量",
+        "interval": "每月下载量"
+      }
+    },
+    "description": "Streaming enhanced 浏览器扩展的用户数、下载量和 GitHub 星标。"
+  }
+}

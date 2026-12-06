@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "label": "Główna nawigacja",
+    "home": "Start",
+    "install": "Instalacja",
+    "help": "Pomoc",
+    "faq": "FAQ",
+    "statistics": "Statystyki",
+    "donate": "Wesprzyj"
+  },
+  "language": {
+    "label": "Język"
+  },
+  "home": {
+    "tagline": "Automatycznie pomija reklamy, czołówki i napisy końcowe.",
+    "install": "Zainstaluj",
+    "installFor": "Zainstaluj w {{browser}}",
+    "otherBrowsers": "Inne przeglądarki",
+    "features": {
+      "title": "Co potrafi",
+      "ads": {
+        "title": "Pomijanie reklam",
+        "text": "Przerwy reklamowe są pomijane automatycznie, więc seans trwa dalej."
+      },
+      "introsCredits": {
+        "title": "Pomijanie czołówek i napisów końcowych",
+        "text": "Pomijaj czołówki i streszczenia, a gdy zaczną się napisy końcowe, przechodź od razu do następnego odcinka. Albo zawsze oglądaj napisy końcowe, jeśli wolisz."
+      },
+      "ratings": {
+        "title": "Oceny",
+        "text": "Oceny TMDB przy każdym filmie i serialu oraz oceny MyAnimeList na Crunchyroll."
+      },
+      "profile": {
+        "title": "Wybiera Twój profil",
+        "text": "Automatycznie wybiera ostatnio używany profil."
+      },
+      "speed": {
+        "title": "Prędkość odtwarzania",
+        "text": "Zmieniaj prędkość suwakiem lub skrótami klawiszowymi."
+      }
+    },
+    "services": {
+      "title": "Dodatkowe funkcje",
+      "netflix": {
+        "stillWatching": "Blokuje pytanie „Czy nadal oglądasz?”",
+        "games": "Usuwa gry z Netflixa"
+      },
+      "prime": {
+        "audio": "Zawsze używa domyślnej ścieżki dźwiękowej, więc język audio z ostatniego tytułu nie przechodzi na następny",
+        "paid": "Usuwa płatne filmy i seriale ze strony głównej",
+        "xray": "Ukrywa szybki podgląd X-Ray nad wideo",
+        "blur": "Usuwa efekt rozmycia po najechaniu na wideo"
+      },
+      "crunchyroll": {
+        "calendar": "Kalendarz premier: pokazuje tylko Twoją listę obserwowanych, dodaje godziny emisji Twoich seriali i oznacza obejrzane odcinki",
+        "fullWindow": "Powiększa wideo na całe okno"
+      },
+      "android": "Na Androidzie działa w Firefoksie."
+    },
+    "servicesTitle": "Obsługiwane serwisy streamingowe",
+    "stats": {
+      "users": "użytkowników",
+      "rating": "Ocena w Firefoksie",
+      "free": "Darmowe",
+      "openSource": "i open source"
+    },
+    "disneyNote": "Disney+ obejmuje Hotstar i STAR+.",
+    "metaDescription": "Darmowe rozszerzenie przeglądarki dla Netflix, Prime Video, Disney+, Crunchyroll, HBO Max i Paramount+. Automatycznie pomija reklamy, czołówki i napisy końcowe oraz pokazuje oceny TMDB.",
+    "screenshot": {
+      "alt": "Strona główna Netflixa z oceną TMDB przy każdym tytule",
+      "caption": "Oceny TMDB na Netflixie"
+    },
+    "closing": "Gotowy, by przestać czekać?"
+  },
+  "install": {
+    "title": "Wybierz przeglądarkę",
+    "subtitle": "Pobierz Streaming Enhanced ze sklepu z rozszerzeniami swojej przeglądarki."
+  },
+  "help": {
+    "title": "Rozwiązywanie problemów",
+    "subtitle": "Kilka rzeczy do sprawdzenia, jeśli rozszerzenie nie działa zgodnie z oczekiwaniami.",
+    "latestVersion": "Upewnij się, że masz zainstalowaną najnowszą wersję rozszerzenia.",
+    "checkingVersion": "Sprawdzanie wersji projektu...",
+    "newestVersion": "Najnowsza wersja deweloperska: {{version}}",
+    "versionUnavailable": "Wersja projektu niedostępna",
+    "reinstall": "Spróbuj usunąć rozszerzenie i zainstalować je ponownie, a potem uruchom ponownie przeglądarkę (wszystkie otwarte okna, nie tylko jedną kartę).",
+    "report": "Jeśli problem nie ustąpi, zgłoś go na GitHubie lub Discordzie:"
+  },
+  "faq": {
+    "title": "Często zadawane pytania",
+    "subtitle": "Krótkie odpowiedzi na temat instalacji i używania Streaming Enhanced.",
+    "whatQuestion": "Co robi rozszerzenie?",
+    "whatAnswer": "Może pomijać reklamy, czołówki, streszczenia i napisy końcowe, pokazywać oceny TMDB oraz oferuje sterowanie odtwarzaniem i napisami.",
+    "dataQuestion": "Jakie dane zbieracie?",
+    "dataAnswer": "Rozszerzenie nie zbiera żadnych danych. API używane do pobierania ocen mogą zbierać dane.",
+    "permissionsQuestion": "Dlaczego rozszerzenie prosi o nowe uprawnienia?",
+    "permissionsAnswer": "Rozszerzenie nie ma uprawnienia dostępu do <any_url>, więc musi poprosić o dostęp do odwiedzanych przez Ciebie serwisów streamingowych. Jest to konieczne, aby rozszerzenie działało.",
+    "stillQuestions": "Masz jeszcze pytania?",
+    "visitHelp": "Przejdź do strony pomocy"
+  },
+  "donate": {
+    "title": "Wesprzyj rozwój",
+    "subtitle": "Pomóż ulepszać rozszerzenie dla wszystkich, którzy z niego korzystają.",
+    "paypalOnce": "PayPal jednorazowo",
+    "paypalRecurring": "PayPal cyklicznie"
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "subtitle": "Ta strona nie jest częścią tej witryny.",
+    "backHome": "Wróć na stronę główną"
+  },
+  "statistics": {
+    "title": "Statystyki",
+    "loading": "Wczytywanie statystyk…",
+    "storesEyebrow": "Sklepy z rozszerzeniami",
+    "usersTitle": "Statystyki użytkowników",
+    "dataSeries": "Seria danych",
+    "readError": "Nie udało się odczytać tej serii statystyk.",
+    "latestEstimate": "Najnowsze oszacowanie",
+    "latestRecorded": "Ostatnio zarejestrowane",
+    "peakEstimate": "Szczytowe oszacowanie",
+    "peakRecorded": "Zarejestrowany szczyt",
+    "edgeUnavailable": "Edge niedostępny",
+    "edgeUnavailableMonth": "Brak danych Edge za ten miesiąc",
+    "selectedRange": "Wybrany zakres: {{from}} – {{to}}",
+    "dragHint": "Przeciągnij po wykresie, aby wybrać zakres dat.",
+    "resetRange": "Resetuj zakres",
+    "chartLabel": "{{series}} od {{from}} do {{to}}. Szczyt: {{peak}}. Przeciągnij, aby wybrać zakres dat. Wydarzenia: {{events}}.",
+    "openSourceEyebrow": "Open source",
+    "starsTitle": "Historia gwiazdek na GitHubie",
+    "starChartError": "Nie udało się wczytać wykresu gwiazdek. Nadal możesz go zobaczyć na Star History.",
+    "starChartAlt": "Historia gwiazdek Streaming enhanced na GitHubie; otwiera Star History",
+    "viewOnStarHistory": "Zobacz na Star History ↗",
+    "starPrivacy": "Wykres gwiazdek dostarcza Star History. Twoja przeglądarka łączy się bezpośrednio z tą usługą.",
+    "series": {
+      "totalUsers": {
+        "label": "Wszyscy użytkownicy",
+        "interval": "Szacowana liczba użytkowników"
+      },
+      "totalDownloads": {
+        "label": "Wszystkie pobrania",
+        "interval": "Szacowane pobrania dziennie"
+      },
+      "chromeUninstall": {
+        "label": "Odinstalowania w Chrome",
+        "interval": "Odinstalowania dziennie"
+      },
+      "chromeUsers": {
+        "label": "Użytkownicy Chrome",
+        "interval": "Użytkownicy dziennie"
+      },
+      "firefoxUsers": {
+        "label": "Użytkownicy Firefoksa",
+        "interval": "Użytkownicy dziennie"
+      },
+      "edgeUsers": {
+        "label": "Użytkownicy Edge",
+        "interval": "Użytkownicy tygodniowo"
+      },
+      "chromeDownloads": {
+        "label": "Pobrania w Chrome",
+        "interval": "Pobrania dziennie"
+      },
+      "firefoxDownloads": {
+        "label": "Pobrania w Firefoksie",
+        "interval": "Pobrania dziennie"
+      },
+      "edgeDownloads": {
+        "label": "Pobrania w Edge",
+        "interval": "Pobrania miesięcznie"
+      }
+    },
+    "description": "Liczba użytkowników, pobrań i gwiazdek na GitHubie rozszerzenia Streaming enhanced."
+  }
+}

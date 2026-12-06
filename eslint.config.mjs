@@ -31,6 +31,7 @@ export default [
 			"cypress",
 			"src/types/**/*",
 			"eslint.config.mjs",
+			"website",
 		],
 	},
 	{ files: ["**/*.{js,mjs,cjs,ts,vue}"] },

@@ -9,3 +9,5 @@ src/locales/
 *.md
 *.json
 *.js
+# The website has its own Prettier config
+website/

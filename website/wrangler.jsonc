@@ -1,0 +1,16 @@
+// Deployed by Workers Builds (root directory: website): `npm run build`,
+// then `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "streaming-krebber-dev",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Every page has its own HTML file (scripts/prerender.ts), so unknown
+    // paths get dist/404.html with status 404.
+    "not_found_handling": "404-page",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

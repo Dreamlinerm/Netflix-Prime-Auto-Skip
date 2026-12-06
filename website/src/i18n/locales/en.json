@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "install": "Install",
+    "help": "Help",
+    "faq": "FAQ",
+    "statistics": "Statistics",
+    "donate": "Donate"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "home": {
+    "tagline": "Skip ads, intros and credits automatically.",
+    "install": "Install",
+    "installFor": "Install for {{browser}}",
+    "otherBrowsers": "Other browsers",
+    "features": {
+      "title": "What it does",
+      "ads": {
+        "title": "Skip ads",
+        "text": "Ad breaks are skipped automatically, so the show keeps going."
+      },
+      "introsCredits": {
+        "title": "Skip intros & credits",
+        "text": "Skip intros and recaps, and go straight to the next episode when the credits start. Or always watch the credits if you prefer."
+      },
+      "ratings": {
+        "title": "See ratings",
+        "text": "TMDB ratings on every movie and series, and MyAnimeList ratings on Crunchyroll."
+      },
+      "profile": {
+        "title": "Picks your profile",
+        "text": "Automatically selects your last-used profile."
+      },
+      "speed": {
+        "title": "Playback speed",
+        "text": "Change the speed with a slider or keyboard shortcuts."
+      }
+    },
+    "services": {
+      "title": "Extra features",
+      "netflix": {
+        "stillWatching": "Blocks the “Are you still watching?” prompt",
+        "games": "Removes games from Netflix"
+      },
+      "prime": {
+        "audio": "Always uses the default audio track, so your last audio language does not carry over to the next title",
+        "paid": "Removes paid movies and series from the home page",
+        "xray": "Hides the X-Ray quick view over the video",
+        "blur": "Removes the blur effect when hovering over videos"
+      },
+      "crunchyroll": {
+        "calendar": "Release calendar: shows only your watchlist, adds the upcoming air times of your shows and marks episodes you already watched",
+        "fullWindow": "Expands the video to fill the whole window"
+      },
+      "android": "On Android, it works in Firefox."
+    },
+    "servicesTitle": "Supported streaming services",
+    "stats": {
+      "users": "users",
+      "rating": "Firefox rating",
+      "free": "Free",
+      "openSource": "and open source"
+    },
+    "disneyNote": "Disney+ includes Hotstar and STAR+.",
+    "metaDescription": "Free browser extension for Netflix, Prime Video, Disney+, Crunchyroll, HBO Max and Paramount+. Skips ads, intros and credits automatically and shows TMDB ratings.",
+    "screenshot": {
+      "alt": "Netflix home page with a TMDB rating on every title",
+      "caption": "TMDB ratings on Netflix"
+    },
+    "closing": "Ready to skip the waiting?"
+  },
+  "install": {
+    "title": "Choose your browser",
+    "subtitle": "Get Streaming Enhanced from your browser’s extension store."
+  },
+  "help": {
+    "title": "Troubleshooting",
+    "subtitle": "A few things to try if the extension isn’t behaving as expected.",
+    "latestVersion": "Make sure you have the latest version of the extension installed.",
+    "checkingVersion": "Checking project version...",
+    "newestVersion": "Newest dev version: {{version}}",
+    "versionUnavailable": "Project version unavailable",
+    "reinstall": "Try removing the extension and installing it again, then restart the browser (all open windows, not just one tab).",
+    "report": "If the issue persists, please report it on GitHub or Discord:"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "subtitle": "Quick answers about installing and using Streaming Enhanced.",
+    "whatQuestion": "What does the extension do?",
+    "whatAnswer": "It can skip ads, intros, recaps, and credits, show TMDB ratings, and provide playback and subtitle controls.",
+    "dataQuestion": "What data do you collect?",
+    "dataAnswer": "No data is collected by the extension. The APIs used to fetch ratings may collect data.",
+    "permissionsQuestion": "Why does the extension ask for new permissions?",
+    "permissionsAnswer": "Since the extension doesn't have the permission to access <any_url>, it needs to ask for permission to access the streaming sites you visit. This is required for the extension to work.",
+    "stillQuestions": "Still have questions?",
+    "visitHelp": "Visit the help page"
+  },
+  "donate": {
+    "title": "Support development",
+    "subtitle": "Help make the extension better for everyone who uses it.",
+    "paypalOnce": "PayPal One-time",
+    "paypalRecurring": "PayPal Recurring"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "subtitle": "That page isn’t part of this site.",
+    "backHome": "Back to home"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "loading": "Loading statistics…",
+    "storesEyebrow": "Extension stores",
+    "usersTitle": "User statistics",
+    "dataSeries": "Data series",
+    "readError": "Couldn’t read this statistics series.",
+    "latestEstimate": "Latest estimate",
+    "latestRecorded": "Latest recorded",
+    "peakEstimate": "Peak estimate",
+    "peakRecorded": "Peak recorded",
+    "edgeUnavailable": "Edge unavailable",
+    "edgeUnavailableMonth": "Edge data unavailable for this month",
+    "selectedRange": "Selected range: {{from}} – {{to}}",
+    "dragHint": "Drag across the chart to select a date range.",
+    "resetRange": "Reset range",
+    "chartLabel": "{{series}} from {{from}} to {{to}}. Peak: {{peak}}. Drag to select a date range. Events: {{events}}.",
+    "openSourceEyebrow": "Open source",
+    "starsTitle": "GitHub star history",
+    "starChartError": "The star chart couldn’t be loaded. You can still view it on Star History.",
+    "starChartAlt": "GitHub star history for Streaming enhanced; opens Star History",
+    "viewOnStarHistory": "View on Star History ↗",
+    "starPrivacy": "The star chart is provided by Star History. Your browser connects to that service directly.",
+    "series": {
+      "totalUsers": {
+        "label": "Total users",
+        "interval": "Estimated users"
+      },
+      "totalDownloads": {
+        "label": "Total downloads",
+        "interval": "Estimated downloads per day"
+      },
+      "chromeUninstall": {
+        "label": "Chrome uninstalls",
+        "interval": "Uninstalls per day"
+      },
+      "chromeUsers": {
+        "label": "Chrome users",
+        "interval": "Daily users"
+      },
+      "firefoxUsers": {
+        "label": "Firefox users",
+        "interval": "Daily users"
+      },
+      "edgeUsers": {
+        "label": "Edge users",
+        "interval": "Weekly users"
+      },
+      "chromeDownloads": {
+        "label": "Chrome downloads",
+        "interval": "Downloads per day"
+      },
+      "firefoxDownloads": {
+        "label": "Firefox downloads",
+        "interval": "Downloads per day"
+      },
+      "edgeDownloads": {
+        "label": "Edge downloads",
+        "interval": "Downloads per month"
+      }
+    },
+    "description": "User numbers, downloads and GitHub stars of the Streaming enhanced browser extension."
+  }
+}

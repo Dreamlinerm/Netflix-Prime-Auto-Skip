@@ -50,3 +50,7 @@ This project is a browser extension. Assume `npm run dev:firefox`, `npm run fire
 ## Checks
 
 - Run `npx prettier --check` and `npx eslint` on changed files.
+## Website (`website/`)
+
+- `website/` is the separate React website streaming.krebber.dev, with its own `package.json`, ESLint and Prettier config. Run its commands inside `website/`; the root tooling ignores it.
+- Cloudflare Workers Builds deploys it (Worker `streaming-krebber-dev`, root directory `website`).

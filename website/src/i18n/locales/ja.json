@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "label": "メインナビゲーション",
+    "home": "ホーム",
+    "install": "インストール",
+    "help": "ヘルプ",
+    "faq": "FAQ",
+    "statistics": "統計",
+    "donate": "寄付"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "home": {
+    "tagline": "広告・オープニング・エンドクレジットを自動でスキップ。",
+    "install": "インストール",
+    "installFor": "{{browser}} にインストール",
+    "otherBrowsers": "その他のブラウザ",
+    "features": {
+      "title": "できること",
+      "ads": {
+        "title": "広告をスキップ",
+        "text": "広告を自動でスキップするので、番組が止まりません。"
+      },
+      "introsCredits": {
+        "title": "オープニングとクレジットをスキップ",
+        "text": "オープニングやあらすじをスキップし、エンドクレジットが始まるとすぐ次のエピソードへ。クレジットを毎回見ることもできます。"
+      },
+      "ratings": {
+        "title": "評価を表示",
+        "text": "すべての映画とシリーズに TMDB の評価を、Crunchyroll では MyAnimeList の評価を表示します。"
+      },
+      "profile": {
+        "title": "プロフィールを選択",
+        "text": "前回使ったプロフィールを自動で選択します。"
+      },
+      "speed": {
+        "title": "再生速度",
+        "text": "スライダーやキーボードショートカットで速度を変更できます。"
+      }
+    },
+    "services": {
+      "title": "追加機能",
+      "netflix": {
+        "stillWatching": "「まだ視聴中ですか？」の確認をブロック",
+        "games": "Netflix からゲームを非表示"
+      },
+      "prime": {
+        "audio": "常にデフォルトの音声トラックを使用し、前回の音声言語が次の作品に引き継がれないようにします",
+        "paid": "ホームページから有料の映画とシリーズを非表示",
+        "xray": "動画の上の X-Ray クイックビューを非表示",
+        "blur": "動画にカーソルを合わせたときのぼかし効果を解除"
+      },
+      "crunchyroll": {
+        "calendar": "リリースカレンダー：ウォッチリストの作品だけを表示し、放送予定時刻を追加して、視聴済みのエピソードに印を付けます",
+        "fullWindow": "動画をウィンドウ全体に拡大"
+      },
+      "android": "Android では Firefox で使えます。"
+    },
+    "servicesTitle": "対応ストリーミングサービス",
+    "stats": {
+      "users": "ユーザー",
+      "rating": "Firefox での評価",
+      "free": "無料",
+      "openSource": "オープンソース"
+    },
+    "disneyNote": "Disney+ には Hotstar と STAR+ も含まれます。",
+    "metaDescription": "Netflix、Prime Video、Disney+、Crunchyroll、HBO Max、Paramount+ 向けの無料ブラウザ拡張機能。広告・オープニング・エンドクレジットを自動でスキップし、TMDB の評価を表示します。",
+    "screenshot": {
+      "alt": "すべての作品に TMDB の評価が表示された Netflix のホームページ",
+      "caption": "Netflix 上の TMDB 評価"
+    },
+    "closing": "待ち時間をスキップしませんか？"
+  },
+  "install": {
+    "title": "ブラウザを選択",
+    "subtitle": "お使いのブラウザの拡張機能ストアから Streaming Enhanced を入手できます。"
+  },
+  "help": {
+    "title": "トラブルシューティング",
+    "subtitle": "拡張機能が期待どおりに動作しない場合に試せることです。",
+    "latestVersion": "拡張機能の最新バージョンがインストールされていることを確認してください。",
+    "checkingVersion": "プロジェクトのバージョンを確認中…",
+    "newestVersion": "最新の開発バージョン: {{version}}",
+    "versionUnavailable": "プロジェクトのバージョンを取得できません",
+    "reinstall": "拡張機能を削除して再インストールし、ブラウザを再起動してください（タブだけでなく、開いているすべてのウィンドウを閉じてください）。",
+    "report": "問題が解決しない場合は、GitHub または Discord で報告してください:"
+  },
+  "faq": {
+    "title": "よくある質問",
+    "subtitle": "Streaming Enhanced のインストールと使い方に関する簡単な回答です。",
+    "whatQuestion": "この拡張機能では何ができますか？",
+    "whatAnswer": "広告、イントロ、前回のあらすじ、エンドクレジットのスキップ、TMDB の評価表示、再生や字幕の操作ができます。",
+    "dataQuestion": "どのようなデータを収集していますか？",
+    "dataAnswer": "拡張機能はデータを一切収集しません。評価の取得に使用する API がデータを収集する場合があります。",
+    "permissionsQuestion": "拡張機能が新しい権限を求めるのはなぜですか？",
+    "permissionsAnswer": "拡張機能には <any_url> へのアクセス権限がないため、アクセスするストリーミングサイトごとに許可を求める必要があります。これは拡張機能が動作するために必要です。",
+    "stillQuestions": "ほかにご質問がありますか？",
+    "visitHelp": "ヘルプページを見る"
+  },
+  "donate": {
+    "title": "開発を支援する",
+    "subtitle": "すべての利用者のために、拡張機能をより良くするご支援をお願いします。",
+    "paypalOnce": "PayPal（1回）",
+    "paypalRecurring": "PayPal（定期）"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "subtitle": "このページはこのサイトには存在しません。",
+    "backHome": "ホームに戻る"
+  },
+  "statistics": {
+    "title": "統計",
+    "loading": "統計を読み込み中…",
+    "storesEyebrow": "拡張機能ストア",
+    "usersTitle": "ユーザー統計",
+    "dataSeries": "データ系列",
+    "readError": "この統計データを読み込めませんでした。",
+    "latestEstimate": "最新の推定値",
+    "latestRecorded": "最新の記録値",
+    "peakEstimate": "最大推定値",
+    "peakRecorded": "最大記録値",
+    "edgeUnavailable": "Edge のデータなし",
+    "edgeUnavailableMonth": "この月の Edge のデータはありません",
+    "selectedRange": "選択した期間: {{from}} – {{to}}",
+    "dragHint": "グラフ上をドラッグして期間を選択できます。",
+    "resetRange": "期間をリセット",
+    "chartLabel": "{{from}} から {{to}} までの{{series}}。最大値: {{peak}}。ドラッグで期間を選択できます。イベント: {{events}}。",
+    "openSourceEyebrow": "オープンソース",
+    "starsTitle": "GitHub スターの推移",
+    "starChartError": "スターのグラフを読み込めませんでした。Star History で確認できます。",
+    "starChartAlt": "Streaming enhanced の GitHub スターの推移（Star History を開きます）",
+    "viewOnStarHistory": "Star History で見る ↗",
+    "starPrivacy": "スターのグラフは Star History が提供しています。ブラウザはこのサービスに直接接続します。",
+    "series": {
+      "totalUsers": {
+        "label": "総ユーザー数",
+        "interval": "推定ユーザー数"
+      },
+      "totalDownloads": {
+        "label": "総ダウンロード数",
+        "interval": "1日あたりの推定ダウンロード数"
+      },
+      "chromeUninstall": {
+        "label": "Chrome のアンインストール数",
+        "interval": "1日あたりのアンインストール数"
+      },
+      "chromeUsers": {
+        "label": "Chrome のユーザー数",
+        "interval": "日間ユーザー数"
+      },
+      "firefoxUsers": {
+        "label": "Firefox のユーザー数",
+        "interval": "日間ユーザー数"
+      },
+      "edgeUsers": {
+        "label": "Edge のユーザー数",
+        "interval": "週間ユーザー数"
+      },
+      "chromeDownloads": {
+        "label": "Chrome のダウンロード数",
+        "interval": "1日あたりのダウンロード数"
+      },
+      "firefoxDownloads": {
+        "label": "Firefox のダウンロード数",
+        "interval": "1日あたりのダウンロード数"
+      },
+      "edgeDownloads": {
+        "label": "Edge のダウンロード数",
+        "interval": "1か月あたりのダウンロード数"
+      }
+    },
+    "description": "ブラウザ拡張機能 Streaming enhanced のユーザー数、ダウンロード数、GitHub スター数。"
+  }
+}
