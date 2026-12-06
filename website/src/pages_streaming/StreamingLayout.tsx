@@ -124,7 +124,7 @@ function StreamingFrame({ currentPath }: { currentPath: string }) {
     <div className="bg-base-100 text-base-content">
       <div className="mx-auto flex min-h-screen w-[calc(100%_-_2rem)] max-w-[1200px] flex-col py-6 max-[700px]:w-[calc(100%_-_1.25rem)] max-[700px]:py-3">
         <nav
-          className="mx-auto grid min-h-[62px] w-full max-w-[1080px] grid-cols-6 overflow-hidden rounded-2xl bg-base-300 px-4 max-[960px]:grid-cols-3 max-[700px]:px-2"
+          className="mx-auto grid min-h-[62px] w-full max-w-[1080px] grid-cols-6 overflow-hidden rounded-2xl bg-base-300 max-[960px]:grid-cols-3"
           aria-label={t("nav.label")}
         >
           {streamingPages.map(({ key, path }) => (
