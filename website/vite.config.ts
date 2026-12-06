@@ -1,7 +1,13 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
+
+// The extension shares this repository: its version is read at build time.
+const { version: extensionVersion } = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+) as { version: string }
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -10,6 +16,9 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [tailwindcss(), react()],
+  define: {
+    __EXTENSION_VERSION__: JSON.stringify(extensionVersion),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

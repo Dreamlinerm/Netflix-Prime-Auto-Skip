@@ -80,9 +80,7 @@
     "title": "Risoluzione dei problemi",
     "subtitle": "Alcune cose da provare se l'estensione non funziona come previsto.",
     "latestVersion": "Assicurati di avere installata l'ultima versione dell'estensione.",
-    "checkingVersion": "Controllo della versione del progetto...",
     "newestVersion": "Ultima versione di sviluppo: {{version}}",
-    "versionUnavailable": "Versione del progetto non disponibile",
     "reinstall": "Prova a rimuovere l'estensione e a installarla di nuovo, poi riavvia il browser (tutte le finestre aperte, non solo una scheda).",
     "report": "Se il problema persiste, segnalalo su GitHub o Discord:"
   },

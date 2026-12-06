@@ -80,9 +80,7 @@
     "title": "Resolução de problemas",
     "subtitle": "Algumas coisas a experimentar se a extensão não se comportar como esperado.",
     "latestVersion": "Confirma que tens a versão mais recente da extensão instalada.",
-    "checkingVersion": "A verificar a versão do projeto...",
     "newestVersion": "Versão de desenvolvimento mais recente: {{version}}",
-    "versionUnavailable": "Versão do projeto indisponível",
     "reinstall": "Experimenta remover a extensão e instalá-la novamente e, depois, reinicia o navegador (todas as janelas abertas, não apenas um separador).",
     "report": "Se o problema persistir, comunica-o no GitHub ou no Discord:"
   },

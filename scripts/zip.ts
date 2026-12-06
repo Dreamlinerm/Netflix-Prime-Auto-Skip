@@ -29,7 +29,6 @@ const exceptions = [
 	"dist",
 	"docs",
 	"e2e",
-	"graph",
 	"node_modules",
 	"releases",
 	"website",

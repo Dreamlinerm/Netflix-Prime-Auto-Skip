@@ -80,9 +80,7 @@
     "title": "故障排除",
     "subtitle": "如果扩展运行不正常，可以尝试以下方法。",
     "latestVersion": "请确认已安装最新版本的扩展。",
-    "checkingVersion": "正在检查项目版本...",
     "newestVersion": "最新开发版本：{{version}}",
-    "versionUnavailable": "无法获取项目版本",
     "reinstall": "尝试移除扩展后重新安装，然后重启浏览器（关闭所有打开的窗口，而不只是一个标签页）。",
     "report": "如果问题仍然存在，请在 GitHub 或 Discord 上反馈："
   },

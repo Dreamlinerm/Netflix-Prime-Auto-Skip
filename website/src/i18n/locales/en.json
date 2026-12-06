@@ -80,9 +80,7 @@
     "title": "Troubleshooting",
     "subtitle": "A few things to try if the extension isn’t behaving as expected.",
     "latestVersion": "Make sure you have the latest version of the extension installed.",
-    "checkingVersion": "Checking project version...",
     "newestVersion": "Newest dev version: {{version}}",
-    "versionUnavailable": "Project version unavailable",
     "reinstall": "Try removing the extension and installing it again, then restart the browser (all open windows, not just one tab).",
     "report": "If the issue persists, please report it on GitHub or Discord:"
   },

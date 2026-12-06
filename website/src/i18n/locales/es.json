@@ -80,9 +80,7 @@
     "title": "Solución de problemas",
     "subtitle": "Algunas cosas que puedes probar si la extensión no funciona como esperas.",
     "latestVersion": "Asegúrate de tener instalada la versión más reciente de la extensión.",
-    "checkingVersion": "Comprobando la versión del proyecto...",
     "newestVersion": "Última versión de desarrollo: {{version}}",
-    "versionUnavailable": "Versión del proyecto no disponible",
     "reinstall": "Prueba a eliminar la extensión, instalarla de nuevo y reiniciar el navegador (todas las ventanas abiertas, no solo una pestaña).",
     "report": "Si el problema continúa, infórmalo en GitHub o Discord:"
   },

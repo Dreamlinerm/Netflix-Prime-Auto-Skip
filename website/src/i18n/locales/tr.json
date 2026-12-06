@@ -80,9 +80,7 @@
     "title": "Sorun giderme",
     "subtitle": "Eklenti beklendiği gibi çalışmıyorsa deneyebileceğin birkaç şey.",
     "latestVersion": "Eklentinin en son sürümünün yüklü olduğundan emin ol.",
-    "checkingVersion": "Proje sürümü kontrol ediliyor...",
     "newestVersion": "En yeni geliştirme sürümü: {{version}}",
-    "versionUnavailable": "Proje sürümü alınamadı",
     "reinstall": "Eklentiyi kaldırıp yeniden yüklemeyi dene, ardından tarayıcıyı yeniden başlat (yalnızca bir sekmeyi değil, tüm açık pencereleri).",
     "report": "Sorun devam ederse lütfen GitHub veya Discord üzerinden bildir:"
   },

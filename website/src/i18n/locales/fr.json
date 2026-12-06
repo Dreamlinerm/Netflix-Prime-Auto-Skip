@@ -80,9 +80,7 @@
     "title": "Dépannage",
     "subtitle": "Quelques pistes si l’extension ne fonctionne pas comme prévu.",
     "latestVersion": "Vérifiez que la dernière version de l’extension est installée.",
-    "checkingVersion": "Vérification de la version du projet…",
     "newestVersion": "Dernière version de développement : {{version}}",
-    "versionUnavailable": "Version du projet indisponible",
     "reinstall": "Essayez de supprimer l’extension, de la réinstaller, puis de redémarrer le navigateur (toutes les fenêtres ouvertes, pas seulement un onglet).",
     "report": "Si le problème persiste, signalez-le sur GitHub ou Discord :"
   },

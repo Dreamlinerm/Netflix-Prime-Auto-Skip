@@ -80,9 +80,7 @@
     "title": "Rozwiązywanie problemów",
     "subtitle": "Kilka rzeczy do sprawdzenia, jeśli rozszerzenie nie działa zgodnie z oczekiwaniami.",
     "latestVersion": "Upewnij się, że masz zainstalowaną najnowszą wersję rozszerzenia.",
-    "checkingVersion": "Sprawdzanie wersji projektu...",
     "newestVersion": "Najnowsza wersja deweloperska: {{version}}",
-    "versionUnavailable": "Wersja projektu niedostępna",
     "reinstall": "Spróbuj usunąć rozszerzenie i zainstalować je ponownie, a potem uruchom ponownie przeglądarkę (wszystkie otwarte okna, nie tylko jedną kartę).",
     "report": "Jeśli problem nie ustąpi, zgłoś go na GitHubie lub Discordzie:"
   },

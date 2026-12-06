@@ -80,9 +80,7 @@
     "title": "Fehlerbehebung",
     "subtitle": "Ein paar Dinge, die du ausprobieren kannst, wenn die Erweiterung nicht wie erwartet funktioniert.",
     "latestVersion": "Stelle sicher, dass die neueste Version der Erweiterung installiert ist.",
-    "checkingVersion": "Projektversion wird geprüft …",
     "newestVersion": "Neueste Entwicklerversion: {{version}}",
-    "versionUnavailable": "Projektversion nicht verfügbar",
     "reinstall": "Entferne die Erweiterung, installiere sie erneut und starte dann den Browser neu (alle offenen Fenster, nicht nur einen Tab).",
     "report": "Wenn das Problem weiterhin besteht, melde es bitte auf GitHub oder Discord:"
   },

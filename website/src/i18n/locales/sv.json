@@ -80,9 +80,7 @@
     "title": "Felsökning",
     "subtitle": "Några saker att prova om tillägget inte fungerar som förväntat.",
     "latestVersion": "Kontrollera att du har den senaste versionen av tillägget installerad.",
-    "checkingVersion": "Kontrollerar projektversionen...",
     "newestVersion": "Senaste utvecklingsversion: {{version}}",
-    "versionUnavailable": "Projektversionen är inte tillgänglig",
     "reinstall": "Prova att ta bort tillägget och installera det igen, och starta sedan om webbläsaren (alla öppna fönster, inte bara en flik).",
     "report": "Om problemet kvarstår kan du rapportera det på GitHub eller Discord:"
   },
