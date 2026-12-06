@@ -32,6 +32,7 @@ const exceptions = [
 	"graph",
 	"node_modules",
 	"releases",
+	"website",
 ]
 const baseDir = path.join(__dirname, "../")
 fs.readdirSync(baseDir).forEach((file) => {
