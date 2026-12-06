@@ -45,9 +45,10 @@ function webExtensionLocales(): Plugin {
 				if (!file.endsWith(".json")) continue
 
 				const locale = file.slice(0, -".json".length)
-				const translations = JSON.parse(
-					fs.readFileSync(resolve(localesDirectory, file), "utf8"),
-				) as Record<string, string>
+				const translations = JSON.parse(fs.readFileSync(resolve(localesDirectory, file), "utf8")) as Record<
+					string,
+					string
+				>
 				const messages = Object.fromEntries(
 					(["extensionName", "extensionDescription"] as const).map((key) => {
 						const message = translations[key]
@@ -91,6 +92,7 @@ export default defineConfig({
 		// https://github.com/posva/unplugin-vue-router
 		VueRouter({
 			dts: "src/types/typed-router.d.ts",
+			caseSensitive: true,
 			routesFolder: getImmediateDirectories("src/ui").map((dir) => {
 				return {
 					src: `src/ui/${dir}/pages`,

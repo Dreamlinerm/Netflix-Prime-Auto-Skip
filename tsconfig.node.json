@@ -13,7 +13,7 @@
 			"@assets/*": ["./src/assets/*"]
 		},
 		"resolveJsonModule": true,
-		"types": ["unplugin-icons/types/vue", "chrome-types", "@intlify/unplugin-vue-i18n/messages"],
+		"types": ["unplugin-icons/types/vue", "chrome-types/no-browser", "@intlify/unplugin-vue-i18n/messages"],
 		"allowSyntheticDefaultImports": true,
 		"esModuleInterop": true
 	},
