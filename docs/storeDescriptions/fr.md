@@ -1,12 +1,14 @@
-✨ Fonctionnalités
+Passez les publicités, les génériques et les crédits, et voyez les notes en un coup d'œil.
 
-Passe automatiquement les génériques, les récapitulatifs, les crédits et les publicités sur les services de streaming populaires. Chaque fonctionnalité peut être activée ou désactivée, pour tous les services à la fois ou pour chaque service séparément.
+Activez ou désactivez chaque fonctionnalité, pour tous les services ou un seul.
+
+✨ Fonctionnalités
 
 - Passer les publicités
 - Passer les génériques et les récapitulatifs
 - Passer les crédits de fin, ou toujours les regarder
 - Afficher les notes TMDB sur tous les films et séries (notes MyAnimeList sur Crunchyroll)
-- Masquer les titres qui ne vous intéressent pas (Netflix, Prime Video, Disney+)
+- Masquer les titres qui ne vous intéressent pas
 - Régler la vitesse de lecture (raccourcis clavier : s, d)
 - Lancer la lecture automatiquement en passant en plein écran
 - Passer en plein écran d'un double-clic
@@ -34,12 +36,16 @@ Fonctionnalités par plateforme :
     - Calendrier des sorties : affiche uniquement votre liste, ajoute les prochaines heures de diffusion de vos séries et marque les épisodes déjà vus
     - Agrandit la vidéo à toute la fenêtre
 
-Fonctionne sur Android dans Firefox (mode ordinateur) pour :
+Services de streaming pris en charge :
 
+- Netflix
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
+- Paramount+
+
+Sur Android, l'extension fonctionne dans Firefox (mode ordinateur) sur tous ces services sauf Netflix.
 
 Quelque chose ne fonctionne pas ?
 Les sites de streaming modifient régulièrement leurs pages, ce qui peut casser une fonctionnalité. Signalez-le sur le [suivi des problèmes GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) et je le corrigerai dès que possible.

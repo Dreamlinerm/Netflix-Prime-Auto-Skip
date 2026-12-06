@@ -1,12 +1,14 @@
-✨ Funzionalità
+Salta pubblicità, sigle e titoli di coda, e vedi le valutazioni a colpo d'occhio.
 
-Salta automaticamente sigle, riassunti, titoli di coda e pubblicità sui servizi di streaming più popolari. Ogni funzione può essere attivata o disattivata, per tutti i servizi insieme o per ogni servizio separatamente.
+Attiva o disattiva ogni funzione, per tutti i servizi o solo per uno.
+
+✨ Funzionalità
 
 - Saltare la pubblicità
 - Saltare sigle e riassunti
 - Saltare i titoli di coda, o guardarli sempre
 - Mostrare le valutazioni TMDB su ogni film e serie (valutazioni MyAnimeList su Crunchyroll)
-- Nascondere i titoli che non ti interessano (Netflix, Prime Video, Disney+)
+- Nascondere i titoli che non ti interessano
 - Regolare la velocità di riproduzione (scorciatoie da tastiera: s, d)
 - Avviare la riproduzione automaticamente quando passi a schermo intero
 - Passare a schermo intero con un doppio clic
@@ -34,12 +36,16 @@ Funzionalità specifiche per piattaforma:
     - Calendario delle uscite: mostra solo la tua watchlist, aggiunge i prossimi orari delle tue serie e segna gli episodi già visti
     - Ingrandisce il video a tutta la finestra
 
-Funziona su Android in Firefox (modalità desktop) per:
+Servizi di streaming supportati:
 
+- Netflix
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
+- Paramount+
+
+Su Android, l'estensione funziona in Firefox (modalità desktop) con tutti questi servizi tranne Netflix.
 
 Qualcosa non funziona?
 I siti di streaming cambiano le loro pagine di tanto in tanto, e questo può rompere una funzione. Segnalalo nell'[issue tracker di GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) e lo sistemerò il prima possibile.

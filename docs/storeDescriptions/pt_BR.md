@@ -1,12 +1,14 @@
-✨ Recursos
+Pule anúncios, aberturas e créditos, e veja as avaliações de relance.
 
-Pula automaticamente aberturas, recapitulações, créditos e anúncios nos serviços de streaming mais populares. Cada recurso pode ser ativado ou desativado, para todos os serviços de uma vez ou para cada serviço separadamente.
+Ative ou desative cada recurso, para todos os serviços ou só para um.
+
+✨ Recursos
 
 - Pular anúncios
 - Pular aberturas e recapitulações
 - Pular os créditos, ou sempre assisti-los
 - Mostrar as avaliações do TMDB em todos os filmes e séries (avaliações do MyAnimeList na Crunchyroll)
-- Ocultar títulos que não te interessam (Netflix, Prime Video, Disney+)
+- Ocultar títulos que não te interessam
 - Ajustar a velocidade de reprodução (atalhos de teclado: s, d)
 - Reproduzir automaticamente ao entrar em tela cheia
 - Entrar em tela cheia com um clique duplo
@@ -34,12 +36,16 @@ Recursos específicos de cada plataforma:
     - Calendário de lançamentos: mostra só a sua lista, adiciona os próximos horários das suas séries e marca os episódios já assistidos
     - Amplia o vídeo para a janela inteira
 
-Funciona no Android com o Firefox (modo desktop) para:
+Serviços de streaming compatíveis:
 
+- Netflix
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
+- Paramount+
+
+No Android, a extensão funciona no Firefox (modo desktop) em todos esses serviços, exceto na Netflix.
 
 Algo não está funcionando?
 Os sites de streaming mudam suas páginas de vez em quando, o que pode quebrar um recurso. Informe no [rastreador de problemas do GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) e vou corrigir o mais rápido possível.

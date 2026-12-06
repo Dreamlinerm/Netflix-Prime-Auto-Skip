@@ -1,12 +1,14 @@
-✨ Funktioner
+Hoppa över annonser, intron och eftertexter, och se betyg direkt.
 
-Hoppar automatiskt över intron, sammanfattningar, eftertexter och annonser på populära streamingtjänster. Varje funktion kan slås på eller av, för alla tjänster på en gång eller för varje tjänst för sig.
+Slå på eller av varje funktion, för alla tjänster eller bara en.
+
+✨ Funktioner
 
 - Hoppa över annonser
 - Hoppa över intron och sammanfattningar
 - Hoppa över eftertexter, eller alltid titta på dem
 - Visa TMDB-betyg för alla filmer och serier (MyAnimeList-betyg på Crunchyroll)
-- Dölj titlar som inte intresserar dig (Netflix, Prime Video, Disney+)
+- Dölj titlar som inte intresserar dig
 - Justera uppspelningshastigheten (kortkommandon: s, d)
 - Spela upp automatiskt när du går till helskärm
 - Gå till helskärm med ett dubbelklick
@@ -34,12 +36,16 @@ Plattformsspecifika funktioner:
     - Utgivningskalendern: visar bara din bevakningslista, lägger till kommande sändningstider för dina serier och markerar avsnitt du redan sett
     - Förstorar videon till hela fönstret
 
-Fungerar på Android i Firefox (skrivbordsläge) för:
+Streamingtjänster som stöds:
 
+- Netflix
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
+- Paramount+
+
+På Android fungerar tillägget i Firefox (skrivbordsläge) på alla dessa tjänster utom Netflix.
 
 Fungerar något inte?
 Streamingtjänster ändrar sina sidor då och då, vilket kan få en funktion att sluta fungera. Rapportera det i [GitHubs ärendehantering](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) så åtgärdar jag det så snart jag kan.

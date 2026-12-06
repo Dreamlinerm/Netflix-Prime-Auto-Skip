@@ -96,15 +96,17 @@ Browser extension metadata and packaged `_locales/<language>/messages.json` cata
 
 <!-- description -->
 
-✨ Features
+Skip ads, intros and credits, and see ratings at a glance.
 
-Automatically skip intros, recaps, credits and ads on popular streaming services. Every feature can be turned on or off, for all services at once or for each service separately.
+Turn each feature on or off, for all services or just one.
+
+✨ Features
 
 - Skip ads
 - Skip intros & recaps
 - Skip credits, or always watch them
 - Show TMDB ratings on every movie and series (MyAnimeList ratings on Crunchyroll)
-- Hide titles you are not interested in (Netflix, Prime Video, Disney+)
+- Hide titles you are not interested in
 - Adjust the playback speed (keyboard shortcuts: s, d)
 - Play automatically when you go fullscreen
 - Go fullscreen with a double click
@@ -132,12 +134,16 @@ Platform-specific features:
     - Release calendar: shows only your watchlist, adds the upcoming air times of your shows and marks episodes you already watched
     - Expands the video to fill the whole window
 
-Works on Android in Firefox (desktop mode) for:
+Supported streaming services:
 
+- Netflix
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
+- Paramount+
+
+On Android, the extension works in Firefox (desktop mode) on all of these services except Netflix.
 
 Something not working?
 Streaming sites change their pages from time to time, which can break a feature. Please report it on the [GitHub issue tracker](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) and I will fix it as soon as I can.

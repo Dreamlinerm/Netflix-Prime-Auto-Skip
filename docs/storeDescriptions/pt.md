@@ -1,12 +1,14 @@
-✨ Funcionalidades
+Salte anúncios, introduções e créditos, e veja as classificações num relance.
 
-Salta automaticamente introduções, resumos, créditos e anúncios nos serviços de streaming mais populares. Cada funcionalidade pode ser ligada ou desligada, para todos os serviços de uma vez ou para cada serviço em separado.
+Ligue ou desligue cada funcionalidade, para todos os serviços ou apenas para um.
+
+✨ Funcionalidades
 
 - Saltar anúncios
 - Saltar introduções e resumos
 - Saltar os créditos, ou vê-los sempre
 - Mostrar as classificações do TMDB em todos os filmes e séries (classificações do MyAnimeList na Crunchyroll)
-- Ocultar títulos que não lhe interessam (Netflix, Prime Video, Disney+)
+- Ocultar títulos que não lhe interessam
 - Ajustar a velocidade de reprodução (atalhos de teclado: s, d)
 - Reproduzir automaticamente ao passar para ecrã inteiro
 - Passar para ecrã inteiro com um duplo clique
@@ -34,12 +36,16 @@ Funcionalidades específicas de cada plataforma:
     - Calendário de lançamentos: mostra apenas a sua lista, adiciona os próximos horários das suas séries e marca os episódios já vistos
     - Amplia o vídeo para toda a janela
 
-Funciona no Android com o Firefox (modo computador) para:
+Serviços de streaming suportados:
 
+- Netflix
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
+- Paramount+
+
+No Android, a extensão funciona no Firefox (modo computador) em todos estes serviços, exceto na Netflix.
 
 Alguma coisa não funciona?
 Os sites de streaming alteram as suas páginas de vez em quando, o que pode avariar uma funcionalidade. Comunique-o no [gestor de problemas do GitHub](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) e corrigirei o mais depressa possível.

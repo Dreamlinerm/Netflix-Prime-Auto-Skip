@@ -1,12 +1,14 @@
-✨ 功能
+跳過廣告、片頭和片尾字幕，評分一目了然。
 
-在熱門串流平台上自動跳過片頭、前情提要、片尾字幕和廣告。每項功能都可以開啟或關閉，可一次套用到所有平台，也可為每個平台個別設定。
+每項功能都可以開啟或關閉，可套用到所有平台，也可只針對一個平台。
+
+✨ 功能
 
   • 跳過廣告
   • 跳過片頭與前情提要
   • 跳過片尾字幕，或一律觀看片尾字幕
   • 在每部電影和影集上顯示 TMDB 評分（Crunchyroll 上顯示 MyAnimeList 評分）
-  • 隱藏你不感興趣的作品（Netflix、Prime Video、Disney+）
+  • 隱藏你不感興趣的作品
   • 調整播放速度（鍵盤快速鍵：s、d）
   • 進入全螢幕時自動播放
   • 按兩下進入全螢幕
@@ -34,12 +36,16 @@
       • 發行日曆：只顯示你的待看清單、加入節目即將播出的時間，並標示你已看過的集數
       • 將影片放大至填滿整個視窗
 
-在 Android 上的 Firefox（桌面版模式）中適用於：
+支援的串流平台：
 
+  • Netflix
   • Prime Video
   • Disney+（Hotstar、STAR+）
   • Crunchyroll
   • HBO Max
+  • Paramount+
+
+在 Android 上，擴充功能可在 Firefox（桌面版模式）中用於 Netflix 以外的所有平台。
 
 功能無法正常運作？
 串流網站會不時變更頁面，可能導致某些功能失效。請在 [GitHub 問題追蹤](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues)回報，我會盡快修正。

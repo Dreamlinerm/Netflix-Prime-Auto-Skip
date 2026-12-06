@@ -1,12 +1,14 @@
-✨ Özellikler
+Reklamları, girişleri ve jenerikleri atlayın, puanları bir bakışta görün.
 
-Popüler yayın hizmetlerinde girişleri, özetleri, jenerikleri ve reklamları otomatik olarak atlar. Her özellik tüm hizmetler için tek seferde veya her hizmet için ayrı ayrı açılıp kapatılabilir.
+Her özelliği tüm hizmetler için veya yalnızca biri için açıp kapatın.
+
+✨ Özellikler
 
   • Reklamları atlama
   • Girişleri ve özetleri atlama
   • Jenerikleri atlama veya her zaman izleme
   • Tüm film ve dizilerde TMDB puanlarını gösterme (Crunchyroll'da MyAnimeList puanları)
-  • İlgilenmediğiniz yapımları gizleme (Netflix, Prime Video, Disney+)
+  • İlgilenmediğiniz yapımları gizleme
   • Oynatma hızını ayarlama (klavye kısayolları: s, d)
   • Tam ekrana geçince otomatik oynatma
   • Çift tıklayarak tam ekrana geçme
@@ -34,12 +36,16 @@ Platforma özel özellikler:
       • Yayın takvimi: yalnızca izleme listenizi gösterir, dizilerinizin yaklaşan yayın saatlerini ekler ve izlediğiniz bölümleri işaretler
       • Videoyu tüm pencereye genişletir
 
-Android'de Firefox'ta (masaüstü modu) şunlar için çalışır:
+Desteklenen yayın hizmetleri:
 
+  • Netflix
   • Prime Video
   • Disney+ (Hotstar, STAR+)
   • Crunchyroll
   • HBO Max
+  • Paramount+
+
+Android'de eklenti, Netflix dışındaki tüm bu hizmetlerde Firefox'ta (masaüstü modu) çalışır.
 
 Bir şey çalışmıyor mu?
 Yayın siteleri sayfalarını zaman zaman değiştirir ve bu bir özelliği bozabilir. Lütfen [GitHub sorun takipçisinde](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) bildirin, en kısa sürede düzelteceğim.

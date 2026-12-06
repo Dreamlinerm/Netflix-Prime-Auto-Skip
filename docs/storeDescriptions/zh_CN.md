@@ -1,12 +1,14 @@
-✨ 功能
+跳过广告、片头和片尾，评分一目了然。
 
-在热门流媒体平台上自动跳过片头、前情回顾、片尾和广告。每项功能都可以开启或关闭，可以一次作用于所有平台，也可以为每个平台单独设置。
+每项功能都可以开启或关闭，可作用于所有平台，也可只针对一个平台。
+
+✨ 功能
 
 - 跳过广告
 - 跳过片头和前情回顾
 - 跳过片尾，或始终观看片尾
 - 在所有电影和剧集上显示 TMDB 评分（Crunchyroll 上显示 MyAnimeList 评分）
-- 隐藏不感兴趣的作品（Netflix、Prime Video、Disney+）
+- 隐藏不感兴趣的作品
 - 调节播放速度（键盘快捷键：s、d）
 - 进入全屏时自动播放
 - 双击进入全屏
@@ -34,12 +36,16 @@
     - 发布日历：只显示你的待看列表，补充你在追作品的后续播出时间，并标记已看过的剧集
     - 将视频放大到整个窗口
 
-在 Android 上的 Firefox（桌面模式）中支持：
+支持的流媒体平台：
 
+- Netflix
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
+- Paramount+
+
+在 Android 上，扩展可在 Firefox（桌面模式）中用于除 Netflix 以外的所有平台。
 
 遇到问题？
 流媒体网站会不时更改页面，这可能导致某些功能失效。请在 [GitHub 问题跟踪器](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues)中反馈，我会尽快修复。

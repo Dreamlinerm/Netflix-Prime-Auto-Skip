@@ -1,12 +1,14 @@
-✨ Funkcje
+Pomijaj reklamy, czołówki i napisy końcowe oraz sprawdzaj oceny na pierwszy rzut oka.
 
-Automatycznie pomija czołówki, streszczenia, napisy końcowe i reklamy w popularnych serwisach streamingowych. Każdą funkcję można włączyć lub wyłączyć, dla wszystkich serwisów naraz albo dla każdego serwisu osobno.
+Włączaj i wyłączaj każdą funkcję dla wszystkich serwisów albo tylko dla jednego.
+
+✨ Funkcje
 
 - Pomijanie reklam
 - Pomijanie czołówek i streszczeń
 - Pomijanie napisów końcowych lub zawsze ich oglądanie
 - Oceny TMDB przy każdym filmie i serialu (oceny MyAnimeList na Crunchyroll)
-- Ukrywanie tytułów, które cię nie interesują (Netflix, Prime Video, Disney+)
+- Ukrywanie tytułów, które cię nie interesują
 - Regulacja prędkości odtwarzania (skróty klawiszowe: s, d)
 - Automatyczne odtwarzanie po przejściu na pełny ekran
 - Przejście na pełny ekran dwukrotnym kliknięciem
@@ -34,12 +36,16 @@ Funkcje dla poszczególnych platform:
     - Kalendarz premier: pokazuje tylko twoją listę obserwowanych, dodaje nadchodzące godziny emisji twoich serii i oznacza obejrzane odcinki
     - Powiększa wideo na całe okno
 
-Działa na Androidzie w Firefoksie (tryb komputerowy) dla:
+Obsługiwane serwisy streamingowe:
 
+- Netflix
 - Prime Video
 - Disney+ (Hotstar, STAR+)
 - Crunchyroll
 - HBO Max
+- Paramount+
+
+Na Androidzie rozszerzenie działa w Firefoksie (tryb komputerowy) we wszystkich tych serwisach oprócz Netflixa.
 
 Coś nie działa?
 Serwisy streamingowe od czasu do czasu zmieniają swoje strony, co może zepsuć którąś funkcję. Zgłoś to w [systemie zgłoszeń na GitHubie](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues), a naprawię to najszybciej, jak to możliwe.

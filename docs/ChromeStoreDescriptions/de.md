@@ -1,12 +1,14 @@
-✨ Funktionen
+Überspringe Werbung, Intros und Abspann und sieh Bewertungen auf einen Blick.
 
-Überspringt automatisch Intros, Zusammenfassungen, Abspann und Werbung auf beliebten Streamingdiensten. Jede Funktion lässt sich ein- und ausschalten, für alle Dienste auf einmal oder für jeden Dienst einzeln.
+Schalte jede Funktion ein oder aus, für alle Dienste oder nur einen.
+
+✨ Funktionen
 
   • Werbung überspringen
   • Intros & Zusammenfassungen überspringen
   • Abspann überspringen oder immer ansehen
   • TMDB-Bewertungen bei allen Filmen und Serien anzeigen (MyAnimeList-Bewertungen auf Crunchyroll)
-  • Titel ausblenden, die dich nicht interessieren (Netflix, Prime Video, Disney+)
+  • Titel ausblenden, die dich nicht interessieren
   • Wiedergabegeschwindigkeit anpassen (Tastenkürzel: s, d)
   • Automatisch abspielen, wenn du in den Vollbildmodus wechselst
   • Mit Doppelklick in den Vollbildmodus wechseln
@@ -34,12 +36,16 @@ Plattformspezifische Funktionen:
       • Veröffentlichungskalender: zeigt nur deine Watchlist, ergänzt kommende Sendezeiten deiner Serien und markiert bereits gesehene Folgen
       • Vergrößert das Video auf das ganze Fenster
 
-Funktioniert auf Android in Firefox (Desktop-Modus) für:
+Unterstützte Streamingdienste:
 
+  • Netflix
   • Prime Video
   • Disney+ (Hotstar, STAR+)
   • Crunchyroll
   • HBO Max
+  • Paramount+
+
+Auf Android funktioniert die Erweiterung in Firefox (Desktop-Modus) bei allen diesen Diensten außer Netflix.
 
 Funktioniert etwas nicht?
 Streaming-Seiten ändern ihre Seiten von Zeit zu Zeit, wodurch eine Funktion kaputtgehen kann. Melde es bitte im [GitHub Issue Tracker](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues), dann behebe ich es so schnell wie möglich.
