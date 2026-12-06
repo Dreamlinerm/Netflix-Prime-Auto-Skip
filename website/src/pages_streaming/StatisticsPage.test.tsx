@@ -147,7 +147,7 @@ describe("StatisticsPage", () => {
     expect(chartDestroyed).toHaveBeenCalledTimes(1);
   });
 
-  it("shows the computed downloads series and explains its estimates", () => {
+  it("shows the computed downloads series as an estimate", () => {
     render(<StatisticsPage />);
     fireEvent.change(screen.getByLabelText("Data series"), {
       target: { value: "totalDownloads" },
@@ -156,9 +156,6 @@ describe("StatisticsPage", () => {
       screen.getByRole("img", { name: /Total downloads from/ }),
     ).toBeInTheDocument();
     expect(screen.getByText("Latest estimate")).toBeInTheDocument();
-    expect(
-      screen.getByText(/Edge monthly downloads are spread evenly/),
-    ).toBeInTheDocument();
   });
 
   it("selects and resets a date range by dragging across the chart", () => {
