@@ -33,7 +33,7 @@ fs.readFile(path.join(storeDescriptionsPath, "en.md"), "utf8", function (err, da
 	const storeDescriptions = data
 		.replace("☔", "## ☔")
 		.replace("💕", "## 💕")
-		.replace("\r\n✨ Features\r\n", "")
+		.replace("✨", "## ✨")
 		.replace("Disclaimer", "## Disclaimer")
 	fs.readFile("README.md", "utf8", function (err, data) {
 		if (err) return console.log(err)

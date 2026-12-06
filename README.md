@@ -3,7 +3,7 @@
 
 # Streaming enhanced ![Project Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FDreamlinerm%2FNetflix-Prime-Auto-Skip%2Fmain%2Fpackage.json&query=version&label=Version)
 
-## Automatically skip Ads, Intros, Recaps, Credits, etc
+## Skip ads, intros and credits, and see ratings at a glance
 
 <a href="https://addons.mozilla.org/firefox/addon/netflix-prime-auto-skip/">
 <img src="docs/Logos/firefox.svg" width="20px">
@@ -84,9 +84,9 @@ The DRM for each streaming service will be installed automatically when a video 
 
 ## Android Compatibility
 
-| Netflix | Prime Video                 | Disney+ (Hotstar, STAR+)    | Crunchyroll | HBO |
-| ------- | --------------------------- | --------------------------- | ----------- | --- |
-| ❌      | ✅(tweaked Desktop Website) | ✅(default Desktop Website) | ✅          | ✅  |
+| Netflix | Prime Video                 | Disney+ (Hotstar, STAR+)    | Crunchyroll | HBO Max | Paramount+ |
+| ------- | --------------------------- | --------------------------- | ----------- | ------- | ---------- |
+| ❌      | ✅(tweaked Desktop Website) | ✅(default Desktop Website) | ✅          | ✅      | ✅         |
 
 ## Contributing to Translation
 
@@ -100,7 +100,7 @@ Skip ads, intros and credits, and see ratings at a glance.
 
 Turn each feature on or off, for all services or just one.
 
-✨ Features
+## ✨ Features
 
 - Skip ads
 - Skip intros & recaps
@@ -163,23 +163,24 @@ All product names and trademarks belong to their respective owners. This extensi
 ## Languages
 
 Features in other supported languages:
-| [Deutsch](docs/storeDescriptions/de.md) |
-| [Français](docs/storeDescriptions/fr.md) |
-| [Español](docs/storeDescriptions/es.md) |
-| [Português](docs/storeDescriptions/pt.md) |
-| [Português (Brasil)](docs/storeDescriptions/pt_br.md) |
-| [Italiano](docs/storeDescriptions/it.md) |
-| [日本語](docs/storeDescriptions/ja.md) |
-| [Polski](docs/storeDescriptions/pl.md) |
-| [Svenska](docs/storeDescriptions/sv.md) |
-| [汉语](docs/storeDescriptions/zh_CN.md) |
-| [繁體中文](docs/storeDescriptions/zh_TW.md) |
-| [한국어](docs/storeDescriptions/ko.md) |
-| [Türkçe](docs/storeDescriptions/tr.md) |
+
+- [Deutsch](docs/storeDescriptions/de.md)
+- [Français](docs/storeDescriptions/fr.md)
+- [Español](docs/storeDescriptions/es.md)
+- [Português](docs/storeDescriptions/pt.md)
+- [Português (Brasil)](docs/storeDescriptions/pt_BR.md)
+- [Italiano](docs/storeDescriptions/it.md)
+- [日本語](docs/storeDescriptions/ja.md)
+- [Polski](docs/storeDescriptions/pl.md)
+- [Svenska](docs/storeDescriptions/sv.md)
+- [简体中文](docs/storeDescriptions/zh_CN.md)
+- [繁體中文](docs/storeDescriptions/zh_TW.md)
+- [한국어](docs/storeDescriptions/ko.md)
+- [Türkçe](docs/storeDescriptions/tr.md)
 
 ### Skip Credits, Watch Credits
 
-Skip Credits and Watch Credits are mutally exclusive, but you can turn both of the off. One allways skips the credits and one allways watches them, if both are turned off its the default behaviour showing the skip credit button.
+Skip Credits and Watch Credits are mutually exclusive, but you can turn both of them off. One always skips the credits and the other always watches them. If both are turned off, the streaming service's own skip credits button is shown as usual.
 
 <img src="docs/Logos/svg/settings.svg" alt="Settings Preview">
 
@@ -199,7 +200,7 @@ Skip Credits and Watch Credits are mutally exclusive, but you can turn both of t
 | <img src="docs/Logos/yellowBox.svg" height="20px"> | <= 7 stars              |
 | <img src="docs/Logos/greenBox.svg" height="20px">  | >7 stars                |
 
-# Implemented Shared Feature Overview
+## Implemented Feature Overview
 
 | abbrev.  | definition                                            |
 | -------- | ----------------------------------------------------- |
@@ -209,7 +210,7 @@ Skip Credits and Watch Credits are mutally exclusive, but you can turn both of t
 | ?        | don't know if necessary                               |
 | (Ublock) | blocked by Ublock Origin, but can be used as fallback |
 
-| Feature                    | Netflix | Prime Video | Disney+ | Crunchyroll          | HBO max    | Paramount+ |
+| Feature                    | Netflix | Prime Video | Disney+                  | Crunchyroll          | HBO Max    | Paramount+ |
 | -------------------------- | ------- | ----------- | ------------------------ | -------------------- | ---------- | ---------- |
 | Intro                      | ✅      | ✅          | ✅                       | ✅                   | ✅         | ✅         |
 | Recaps                     | ✅      | ✅          | ✅                       | ?                    | ✅         | ?          |
@@ -219,7 +220,7 @@ Skip Credits and Watch Credits are mutally exclusive, but you can turn both of t
 | Play on Fullscreen         | ✅      | ✅          | ✅                       | ✅                   | ✅         | ✅         |
 | fullscreen on double click | ➖      | ✅          | ➖                       | ✅                   | ✅         | ✅         |
 | Scroll for volume          | ✅      | ✅          | ✅                       | ✅                   | ❌         | ❌         |
-| TMDB Rating                | ✅      | ✅          | ✅                       | ✅(MAL) | ✅         | ✅         |
+| TMDB Rating                | ✅      | ✅          | ✅                       | ✅(MAL)              | ✅         | ✅         |
 | Hide Show button           | ✅      | ✅          | ✅                       | ❌                   | ❌         | ❌         |
 
 <details>
@@ -268,14 +269,13 @@ Further documentation is [here](develop.md)
 
 ## Open the Extension without web-ext/live reload
 
-## Chrome
+### Chrome
 
-To run the extension in chrome you can just load the `dist/chrome` folder as an unpacked extension. But every time you modify the code you have to reload the extension on the extension page manually.
-I primarily just develop in firefox and then copy the code into chrome and replace `browser` with `chrome` in the code.
+To run the extension in Chrome, build it with `npm run build:chrome` (or `npm run dev:chrome` for live rebuilds) and load the `dist/chrome` folder as an unpacked extension. Every time the code changes, you have to reload the extension on the extensions page manually.
 
-## Firefox
+### Firefox
 
-Just like chrome you can temporarily load the extension by going to `about:addons`, clicking on the gear icon and then `Install Add-ons From File`. Then you can load the `dist/firefox` folder as a temporary extension.
+Just like in Chrome, you can temporarily load the extension by going to `about:addons`, clicking on the gear icon and then `Install Add-ons From File`. Then you can load the `dist/firefox` folder as a temporary extension.
 
 ## Changelog
 
