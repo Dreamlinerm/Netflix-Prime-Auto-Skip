@@ -5,10 +5,20 @@
 // - Cursor mode: the arrows move a virtual mouse cursor (tv-cursor.ts), for pages where
 //   focus mode cannot reach something.
 // While a video fills the screen, Left/Right go to the site's player (which seeks), OK
-// clicks the video (play/pause), and Up/Down bring up the player controls to navigate.
+// clicks the video (play/pause), and Up/Down bring up the player controls, starting at the
+// play/pause button. The controls stay up while the user moves through them.
 import * as cursorMode from "./tv-cursor"
 import * as focusMode from "./tv-focus"
-import { nativePointer, nativeTv, overlayParent } from "./tv-pointer"
+import {
+	deepContains,
+	deepQueryAll,
+	elementAt,
+	nativePointer,
+	nativeTv,
+	overlayParent,
+	parentOf,
+	syntheticClick,
+} from "./tv-pointer"
 
 type Mode = "focus" | "cursor"
 
@@ -17,6 +27,12 @@ const LONG_PRESS_MS = 800
 /** Time for controls to fade in after the mouse moved. */
 const CONTROLS_DELAY_MS = 300
 const WAKE_DELAY_MS = 400
+/** Players hide their controls a few seconds after the mouse stopped. */
+const KEEP_CONTROLS_MS = 1000
+/** While Left or Right is held on the timeline, the time between two skips. */
+const SEEK_REPEAT_MS = 250
+/** Labels of play/pause buttons, where the controls start. */
+const PLAY_PAUSE = /^(play|pause|resume|wiedergabe|abspielen|pausieren|fortsetzen)\b/i
 
 let mode: Mode = "focus"
 let lastNavigation = 0
@@ -26,6 +42,9 @@ let enterDown = false
 let toast: HTMLDivElement | null = null
 let toastTimer: ReturnType<typeof setTimeout> | undefined
 let idleTimer: ReturnType<typeof setTimeout> | undefined
+let keepControlsTimer: ReturnType<typeof setInterval> | undefined
+let wiggle = 1
+let lastSeek = 0
 
 // The video of an open player: in fullscreen, or covering nearly the whole window.
 // Trailers on the start pages are wide too, but not as high.
@@ -43,7 +62,7 @@ function playerVideo(): HTMLVideoElement | null {
 function playerRoot(video: HTMLVideoElement): Element {
 	if (document.fullscreenElement?.contains(video)) return document.fullscreenElement
 	let root: Element = video
-	for (let el = video.parentElement; el && el !== document.body; el = el.parentElement) {
+	for (let el = parentOf(video); el && el !== document.body; el = parentOf(el)) {
 		const { width, height } = el.getBoundingClientRect()
 		if (width > window.innerWidth * 1.05 || height > window.innerHeight * 1.05) break
 		root = el
@@ -60,8 +79,104 @@ function markNavigation() {
 	lastNavigation = Date.now()
 	clearTimeout(idleTimer)
 	// In the player, the highlight disappears with the controls.
-	if (playerVideo() && mode === "focus")
+	if (playerVideo() && mode === "focus") {
 		idleTimer = setTimeout(() => playerVideo() && focusMode.clearFocus(), NAVIGATION_IDLE_MS)
+		keepControls()
+	}
+}
+
+/**
+ * Keeps the player controls up while the user navigates them: players hide them a few
+ * seconds after the last mouse movement, which would leave the highlight on hidden buttons.
+ */
+function keepControls() {
+	if (keepControlsTimer) return
+	keepControlsTimer = setInterval(() => {
+		const point = focusMode.hoverPoint()
+		if (!playerVideo() || !focusMode.focused() || Date.now() - lastNavigation >= NAVIGATION_IDLE_MS || !point) {
+			clearInterval(keepControlsTimer)
+			keepControlsTimer = undefined
+			return
+		}
+		// A move by one pixel, alternating, counts as mouse movement.
+		wiggle = -wiggle
+		nativePointer("move", point.x + wiggle, point.y)
+	}, KEEP_CONTROLS_MS)
+}
+
+/** Labels of the buttons that skip a few seconds ("Skip ahead 10 seconds"). */
+const SKIP_FORWARD = /(forward|ahead|vorwärts|vorspul)/i
+const SKIP_BACK = /(back|rewind|zurück)/i
+
+/**
+ * Left or Right on the timeline: presses the player's button that skips forward or back,
+ * as sliders such as Crunchyroll's ignore the arrow keys. Without one, seeks the video.
+ */
+function seekFromTimeline(forward: boolean) {
+	const video = playerVideo()
+	if (!video) return
+	const within = withinPlayer()
+	const pattern = forward ? SKIP_FORWARD : SKIP_BACK
+	const button = deepQueryAll("button, [role='button']").find((element) => {
+		const label = element.getAttribute("aria-label") ?? element.getAttribute("title") ?? ""
+		const rect = element.getBoundingClientRect()
+		return /\d/.test(label) && pattern.test(label) && rect.width > 0 && (!within || within(element))
+	})
+	if (!button) {
+		video.currentTime = Math.max(0, video.currentTime + (forward ? 10 : -10))
+		return
+	}
+	const rect = button.getBoundingClientRect()
+	const x = rect.left + rect.width / 2
+	const y = rect.top + rect.height / 2
+	const hit = elementAt(x, y)
+	if (!(hit && (deepContains(button, hit) || deepContains(hit, button)) && nativePointer("click", x, y)))
+		syntheticClick(button, x, y)
+	// The click moved the mouse there: back to the timeline, which keeps its highlight.
+	setTimeout(focusMode.hoverFocused, 100)
+}
+
+/** The timeline of a player: a slider across most of the width (not the small volume slider). */
+function isTimeline(element: Element | null): boolean {
+	return focusMode.isSlider(element) && element!.getBoundingClientRect().width >= window.innerWidth * 0.4
+}
+
+/** Labels of buttons that put the player in fullscreen. */
+const ENTER_FULLSCREEN = /^(enter )?(full ?screen|vollbild)/i
+/** Videos already put in fullscreen once, so leaving fullscreen is not undone. */
+const fullscreened = new WeakSet<HTMLVideoElement>()
+
+/**
+ * Players inside a page that scrolls (Crunchyroll) go to fullscreen when their video starts,
+ * like TV apps. The remote then only reaches the player, and the page cannot scroll away.
+ * Uses the player's own button, so its controls know about fullscreen.
+ */
+function enterFullscreen(event: Event) {
+	const video = event.target
+	if (!(video instanceof HTMLVideoElement) || fullscreened.has(video) || document.fullscreenElement) return
+	if (playerVideo() !== video) return
+	const scroller = document.scrollingElement ?? document.documentElement
+	if (scroller.scrollHeight <= window.innerHeight * 1.05) return
+	fullscreened.add(video)
+	const button = deepQueryAll("button, [role='button']").find((element) => {
+		const label = element.getAttribute("aria-label") ?? element.getAttribute("title") ?? ""
+		return ENTER_FULLSCREEN.test(label.trim()) && deepContains(playerRoot(video), element)
+	})
+	if (!button) return
+	const rect = button.getBoundingClientRect()
+	const x = rect.left + rect.width / 2
+	const y = rect.top + rect.height / 2
+	// The controls fade in on mouse movement, then a real click (a user gesture) is allowed to go fullscreen.
+	nativePointer("move", x, y)
+	setTimeout(() => {
+		if (!document.fullscreenElement && !nativePointer("click", x, y)) syntheticClick(button, x, y)
+	}, CONTROLS_DELAY_MS)
+}
+
+function isPlayPause(element: Element): boolean {
+	const label =
+		element.getAttribute("aria-label") ?? element.getAttribute("title") ?? element.getAttribute("data-testid") ?? ""
+	return PLAY_PAUSE.test(label.trim())
 }
 
 function cursorHideDelay(): number | undefined {
@@ -118,7 +233,7 @@ function withinPlayer(): ((element: Element) => boolean) | undefined {
 	const video = playerVideo()
 	if (!video) return undefined
 	const root = playerRoot(video)
-	return (element) => root.contains(element)
+	return (element) => deepContains(root, element)
 }
 
 // Clicks the video like a mouse would, so the site's player stays in sync. Calling
@@ -147,9 +262,9 @@ function showPlayerControls() {
 		return
 	}
 	nativePointer("move", x, y)
-	// The controls fade in on mouse movement.
+	// The controls fade in on mouse movement. Like TV apps, start at play/pause.
 	setTimeout(() => {
-		if (!focusMode.focusNearest(x, y, withinPlayer())) {
+		if (!focusMode.focusPreferred(isPlayPause, x, y, withinPlayer())) {
 			// Nothing to focus: fall back to the cursor for this player.
 			cursorMode.setCursorPosition(x, y)
 			cursorMode.showCursor(NAVIGATION_IDLE_MS)
@@ -215,6 +330,13 @@ function onKeyDown(event: KeyboardEvent) {
 		if (player) {
 			if (vertical) showPlayerControls()
 			else handled = false
+		} else if (!vertical && mode === "focus" && playerVideo() && isTimeline(focusMode.focused())) {
+			// The timeline of the controls.
+			markNavigation()
+			if (!event.repeat || Date.now() - lastSeek > SEEK_REPEAT_MS) {
+				lastSeek = Date.now()
+				seekFromTimeline(direction === "right")
+			}
 		} else if (editing && (!vertical || mode === "cursor")) {
 			handled = false
 		} else {
@@ -285,6 +407,7 @@ function start() {
 		focusMode.reparentRing()
 	})
 	focusMode.setHideCheck(inPlayer)
+	document.addEventListener("playing", enterFullscreen, true)
 	;(globalThis as { __seTv?: unknown }).__seTv = { back }
 	// The app remembers the mode.
 	const native = nativeTv()

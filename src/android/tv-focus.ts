@@ -1,13 +1,21 @@
 // Focus mode of the remote navigation, like native Android TV apps: the arrow keys move a
 // highlight to the nearest clickable element in that direction, the page scrolls to keep it
 // in view, and OK clicks it. The highlight follows the element while the page moves.
-import { elementAt, nativePointer, overlayParent, syntheticClick } from "./tv-pointer"
+import {
+	deepContains,
+	deepQueryAll,
+	elementAt,
+	nativePointer,
+	overlayParent,
+	parentOf,
+	syntheticClick,
+} from "./tv-pointer"
 
 export type Direction = "left" | "right" | "up" | "down"
 type Rect = { left: number; top: number; right: number; bottom: number; width: number; height: number }
 
 const CANDIDATES =
-	"a[href], button, input:not([type='hidden']), select, textarea, summary, [role='button'], [role='link'], [role='tab'], [role='menuitem'], [role='option'], [role='checkbox'], [role='switch'], [tabindex]:not([tabindex='-1'])"
+	"a[href], button, input:not([type='hidden']), select, textarea, summary, [role='button'], [role='link'], [role='tab'], [role='menuitem'], [role='option'], [role='checkbox'], [role='switch'], [role='slider'], [tabindex]:not([tabindex='-1'])"
 const MIN_SIZE = 6
 /** Fixed bars (headers) lower than this share of the window may cover elements that scrolling reveals. */
 const MAX_BAR_SHARE = 0.4
@@ -122,7 +130,7 @@ function isDisabled(element: Element): boolean {
  * which scrollIntoView does, moves it out from under the bar.
  */
 function underBar(hit: Element): boolean {
-	for (let el: Element | null = hit; el && el !== document.body; el = el.parentElement) {
+	for (let el: Element | null = hit; el && el !== document.body; el = parentOf(el)) {
 		const position = getComputedStyle(el).position
 		if (position !== "fixed" && position !== "sticky") continue
 		const bar = el.getBoundingClientRect()
@@ -139,7 +147,7 @@ function clippedAway(element: Element, rect: Rect): boolean {
 	// Once a container scrolls on an axis, scrolling it moves the element into its ancestors too.
 	let scrolledX = false
 	let scrolledY = false
-	for (let el = element.parentElement; el && el !== document.body; el = el.parentElement) {
+	for (let el = parentOf(element); el && el !== document.body; el = parentOf(el)) {
 		const style = getComputedStyle(el)
 		if (style.overflowX === "visible" && style.overflowY === "visible") continue
 		const box = el.getBoundingClientRect()
@@ -172,7 +180,7 @@ function isCarouselArrow(element: Element, rect: Rect): boolean {
 	const y = rect.top + rect.height / 2
 	if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return false
 	for (const below of document.elementsFromPoint(x, y)) {
-		if (below === element || below.contains(element) || element.contains(below)) continue
+		if (below === element || deepContains(below, element) || deepContains(element, below)) continue
 		if (below.scrollWidth <= below.clientWidth) continue
 		if (/(auto|scroll)/.test(getComputedStyle(below).overflowX)) return true
 	}
@@ -203,9 +211,9 @@ function isReachable(element: Element, rect: Rect): boolean {
 	for (const [px, py] of points) {
 		const hit = elementAt(px, py)
 		if (!hit) continue
-		if (hit === element || element.contains(hit)) return true
+		if (hit === element || deepContains(element, hit)) return true
 		// Some cards put a transparent button or link over each other: either one is fine.
-		if (hit.contains(element) && hit.matches(CANDIDATES)) return true
+		if (deepContains(hit, element) && hit.matches(CANDIDATES)) return true
 		if (!coveredByBar && underBar(hit)) coveredByBar = true
 	}
 	return coveredByBar
@@ -224,13 +232,13 @@ function isShown(element: Element): boolean {
 function coversPage(layer: Element, all: { element: Element; rect: Rect }[]): boolean {
 	const box = layer.getBoundingClientRect()
 	for (const { element, rect } of all) {
-		if (layer.contains(element)) continue
+		if (deepContains(layer, element)) continue
 		const x = rect.left + rect.width / 2
 		const y = rect.top + rect.height / 2
 		if (x < Math.max(box.left, 0) || x >= Math.min(box.right, window.innerWidth)) continue
 		if (y < Math.max(box.top, 0) || y >= Math.min(box.bottom, window.innerHeight)) continue
 		const hit = elementAt(x, y)
-		if (hit && layer.contains(hit)) return true
+		if (hit && deepContains(layer, hit)) return true
 	}
 	return false
 }
@@ -253,7 +261,7 @@ function modalRoot(all: { element: Element; rect: Rect }[]): Element | null {
 		[0.75, 0.5],
 	]) {
 		let layer: Element | null = null
-		for (let el = elementAt(window.innerWidth * fx, window.innerHeight * fy); el; el = el.parentElement) {
+		for (let el = elementAt(window.innerWidth * fx, window.innerHeight * fy); el; el = parentOf(el)) {
 			if (el === document.body || el === document.documentElement) break
 			if (getComputedStyle(el).position === "fixed") layer = el
 		}
@@ -269,14 +277,14 @@ function modalRoot(all: { element: Element; rect: Rect }[]): Element | null {
 
 function candidates(): { element: Element; rect: Rect }[] {
 	const all: { element: Element; rect: Rect }[] = []
-	for (const element of document.querySelectorAll(CANDIDATES)) {
+	for (const element of deepQueryAll(CANDIDATES)) {
 		if (element.id === "streaming-enhanced-focus") continue
 		const rect = element.getBoundingClientRect()
 		if (rect.width < MIN_SIZE || rect.height < MIN_SIZE) continue
 		all.push({ element, rect: toRect(rect) })
 	}
 	const modal = modalRoot(all)
-	const result = modal ? all.filter(({ element }) => modal.contains(element)) : all
+	const result = modal ? all.filter(({ element }) => deepContains(modal, element)) : all
 	return result.filter((candidate) => !isBackdrop(candidate, result))
 }
 
@@ -292,7 +300,7 @@ function isBackdrop({ element, rect }: { element: Element; rect: Rect }, all: { 
 	return all.some(
 		(other) =>
 			other.element !== element &&
-			!other.element.contains(element) &&
+			!deepContains(other.element, element) &&
 			other.rect.left >= rect.left &&
 			other.rect.right <= rect.right &&
 			other.rect.top >= rect.top &&
@@ -375,9 +383,20 @@ export function focusElement(element: Element, direction?: Direction) {
 	hoverFocused()
 }
 
+/**
+ * Where the mouse goes for the highlighted element: onto it, or just above a slider,
+ * since players show a preview of the time under the mouse on their timeline.
+ */
+export function hoverPoint(): { x: number; y: number } | null {
+	const point = focusPoint()
+	const element = focused()
+	if (!point || !element || !isSlider(element)) return point
+	return { x: point.x, y: Math.max(0, element.getBoundingClientRect().top - 40) }
+}
+
 /** Moves the mouse onto the element, for sites that show details or controls on hover. */
 export function hoverFocused() {
-	const point = focusPoint()
+	const point = hoverPoint()
 	if (point && point.x >= 0 && point.y >= 0 && point.x < window.innerWidth && point.y < window.innerHeight)
 		nativePointer("move", point.x, point.y)
 }
@@ -446,7 +465,7 @@ export function moveFocus(direction: Direction, within?: (element: Element) => b
 	}
 	const scored: { element: Element; rect: Rect; score: number }[] = []
 	for (const candidate of all) {
-		if (candidate.element === element || element.contains(candidate.element)) continue
+		if (candidate.element === element || deepContains(element, candidate.element)) continue
 		if (within && !within(candidate.element)) continue
 		const value = score(from, candidate.rect, direction)
 		if (value !== null) scored.push({ ...candidate, score: value })
@@ -473,10 +492,36 @@ export function clickFocused(): boolean {
 	const inWindow = x >= 0 && y >= 0 && x < window.innerWidth && y < window.innerHeight
 	const hit = inWindow ? elementAt(x, y) : null
 	// A real click where it lands on the element (or on what covers it on purpose, see isReachable).
-	if (hit && (hit === element || element.contains(hit) || hit.contains(element)) && nativePointer("click", x, y))
-		return true
+	if (hit && (deepContains(element, hit) || deepContains(hit, element)) && nativePointer("click", x, y)) return true
 	syntheticClick(element, x, y)
 	return true
+}
+
+/** Sliders, such as the timeline of a player, where Left and Right change the value. */
+export function isSlider(element: Element | null): boolean {
+	return (
+		!!element &&
+		((element instanceof HTMLInputElement && element.type === "range") || element.getAttribute("role") === "slider")
+	)
+}
+
+/**
+ * Highlights the element that [prefer] picks among the reachable ones that [within]
+ * allows, or else the one nearest to (x, y) that is not a slider.
+ */
+export function focusPreferred(
+	prefer: (element: Element) => boolean,
+	x: number,
+	y: number,
+	within?: (element: Element) => boolean,
+): boolean {
+	const all = candidates().filter(({ element }) => !within || within(element))
+	const preferred = all.find(({ element, rect }) => prefer(element) && isReachable(element, rect))
+	if (preferred) {
+		focusElement(preferred.element)
+		return true
+	}
+	return focusNearest(x, y, (element) => !isSlider(element) && (!within || within(element)))
 }
 
 export function isEditableElement(element: Element | null): boolean {

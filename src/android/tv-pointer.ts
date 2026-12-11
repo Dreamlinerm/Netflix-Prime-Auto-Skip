@@ -42,9 +42,42 @@ export function syntheticClick(element: Element, x: number, y: number) {
 	else dispatchMouse(target, "click", x, y)
 }
 
-/** The element at (x, y), ignoring our own overlays, which have `pointer-events: none`. */
+/**
+ * The element at (x, y), ignoring our own overlays, which have `pointer-events: none`.
+ * Looks into shadow roots, where players such as Disney+'s keep their controls.
+ */
 export function elementAt(x: number, y: number): Element | null {
-	return document.elementFromPoint(x, y)
+	let hit = document.elementFromPoint(x, y)
+	while (hit?.shadowRoot) {
+		const inner = hit.shadowRoot.elementFromPoint(x, y)
+		if (!inner || inner === hit) break
+		hit = inner
+	}
+	return hit
+}
+
+/** The parent, continuing from a shadow root to its host. */
+export function parentOf(element: Element): Element | null {
+	if (element.parentElement) return element.parentElement
+	const root = element.getRootNode()
+	return root instanceof ShadowRoot ? root.host : null
+}
+
+/** Like `contains`, but also into shadow roots. */
+export function deepContains(container: Element, element: Element): boolean {
+	for (let el: Element | null = element; el; el = parentOf(el)) if (el === container) return true
+	return false
+}
+
+/** Like `querySelectorAll` on the document, but also in open shadow roots. */
+export function deepQueryAll(selector: string): Element[] {
+	const result: Element[] = []
+	const visit = (root: Document | ShadowRoot) => {
+		result.push(...root.querySelectorAll(selector))
+		for (const element of root.querySelectorAll("*")) if (element.shadowRoot) visit(element.shadowRoot)
+	}
+	visit(document)
+	return result
 }
 
 /** Our overlays move into the fullscreen element, since nothing outside it is rendered. */
