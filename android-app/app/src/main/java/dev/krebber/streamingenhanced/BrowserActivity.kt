@@ -190,6 +190,35 @@ class BrowserActivity : ComponentActivity() {
         target.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ESCAPE))
     }
 
+    /** Set while Back is held after a long press, so its release does not also go back. */
+    private var backLongPressed = false
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+            // Holding Back returns to the service selection.
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount > 0) {
+                if (!backLongPressed && event.isLongPress) {
+                    backLongPressed = true
+                    openServiceSelection()
+                }
+                return true
+            }
+            if (event.action == KeyEvent.ACTION_UP && backLongPressed) {
+                backLongPressed = false
+                return true
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    private fun openServiceSelection() {
+        startActivity(
+            Intent(this, LauncherActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        )
+        finish()
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (keyCode == KeyEvent.KEYCODE_MENU || keyCode == KeyEvent.KEYCODE_SETTINGS) {
             startActivity(LauncherActivity.settingsIntent(this, service.id))
