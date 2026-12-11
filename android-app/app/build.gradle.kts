@@ -1,46 +1,52 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    // Add the Google services Gradle plugin
-    id("com.google.gms.google-services")
-    id("org.jetbrains.kotlin.plugin.compose") version "2.1.0"
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// The repository root holds the extension, whose content scripts the app injects.
+val extensionRoot: File = rootDir.parentFile
+
+// TMDB and MyAnimeList credentials come from the extension's .env, as in the extension build.
+val env = Properties().apply {
+    val file = extensionRoot.resolve(".env")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+fun envValue(key: String): String = (System.getenv(key) ?: env.getProperty(key) ?: "").trim().trim('"')
+
 android {
-    namespace = "com.example.streamingenhanced"
-    compileSdk = 34
+    namespace = "dev.krebber.streamingenhanced"
+    compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.streamingenhanced"
+        applicationId = "dev.krebber.streamingenhanced"
         minSdk = 26
-        targetSdk = 33
-        versionCode = 1
-        versionName = "1.0.0"
+        targetSdk = 35
+        versionCode = 2
+        versionName = "2.0.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        vectorDrawables {
-            useSupportLibrary = true
-        }
+        buildConfigField("String", "TMDB_TOKEN", "\"${envValue("TMDB_TOKEN")}\"")
+        buildConfigField("String", "MAL_CLIENT_ID", "\"${envValue("MAL_CLIENT_ID")}\"")
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "17"
     }
     buildFeatures {
         compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.15"
+        buildConfig = true
     }
     packaging {
         resources {
@@ -49,28 +55,32 @@ android {
     }
 }
 
+// Builds src/content-script into app/src/main/assets/extension (npm run build:android).
+// Pass -PskipExtensionScripts to use the scripts that are already there.
+val buildExtensionScripts by tasks.registering(Exec::class) {
+    group = "build"
+    description = "Bundles the extension's content scripts for the app."
+    workingDir = extensionRoot
+    val npm = if (System.getProperty("os.name").lowercase().contains("windows")) "npm.cmd" else "npm"
+    commandLine(npm, "run", "build:android")
+    inputs.dir(extensionRoot.resolve("src/content-script"))
+    inputs.dir(extensionRoot.resolve("src/android"))
+    inputs.dir(extensionRoot.resolve("src/locales"))
+    inputs.file(extensionRoot.resolve("src/stores/storeTypes.ts"))
+    inputs.file(extensionRoot.resolve("scripts/buildAndroid.ts"))
+    outputs.dir(layout.projectDirectory.dir("src/main/assets/extension"))
+    onlyIf { !project.hasProperty("skipExtensionScripts") }
+}
+tasks.named("preBuild") { dependsOn(buildExtensionScripts) }
+
 dependencies {
-
-    implementation("androidx.core:core-ktx:1.9.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
-    implementation("androidx.activity:activity-compose:1.8.2")
-    implementation(platform("androidx.compose:compose-bom:2023.03.00"))
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("androidx.webkit:webkit:1.12.1")
+    implementation(platform("androidx.compose:compose-bom:2025.01.01"))
     implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3")
-    testImplementation("junit:junit:4.13.2")
-    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-    androidTestImplementation(platform("androidx.compose:compose-bom:2023.03.00"))
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    implementation("androidx.tv:tv-material:1.0.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
-    // Import the Firebase BoM
-    implementation(platform("com.google.firebase:firebase-bom:33.13.0"))
-    // When using the BoM, don't specify versions in Firebase dependencies
-    implementation("com.google.firebase:firebase-analytics")
-
-    //download
-    implementation("com.squareup.okhttp3:okhttp:4.11.0") // Add this line
 }

@@ -1,14 +1,30 @@
-Command to build scripts
+# Streaming Enhanced for Android TV
+
+An Android TV app that opens the streaming sites in a WebView and runs the extension's own content scripts (`src/content-script`) on them, so ad skipping and the other features work like in the browser.
+
+## How it works
+
+- `npm run build:android` (`scripts/buildAndroid.ts`) bundles each content script into `app/src/main/assets/extension/<service>.js`. `webextension-polyfill` and `webext-bridge` are replaced by shims in `src/android/` that talk to the app. It also writes `settings.json` with the default settings and their labels from `src/locales`.
+- Gradle runs this script before every build. Pass `-PskipExtensionScripts` to keep the scripts that are already there.
+- `BrowserActivity` injects the scripts at document start with `WebViewCompat.addDocumentStartJavaScript`, restricted to each service's origins. The scripts wait for `DOMContentLoaded` and only run in the top frame, like content scripts.
+- `ExtensionBridge` answers the scripts over `addWebMessageListener` (`seNative`): `browser.storage.sync/local` (stored in SharedPreferences) and the background script's `fetch`, which only allows the TMDB and MyAnimeList APIs. Their credentials come from the repository's `.env`, as in the extension build.
+- `src/android/tv-navigation.ts` handles the remote: the arrow keys move a cursor and OK clicks. While a video fills the screen, left and right go to the site's player (which seeks 10 seconds), OK clicks the video (play/pause), and up or down bring the cursor back with the player controls. Back hides the cursor, then closes the player with Escape, then goes back in history. Menu opens the settings for the current service.
+- `MousePointer` turns cursor moves and clicks into real Android mouse events. Sites ignore synthetic DOM events in places (Prime Video's player controls), and calling `play()` or `pause()` directly gets undone by Prime Video's player.
+- `LauncherActivity` (Compose for TV) shows the services and the settings. Changing a setting reloads the open site, because the scripts read most settings when they start.
+
+## Build and run
+
+The `.env` in the repository root needs `TMDB_TOKEN` and `MAL_CLIENT_ID` for the ratings. Gradle needs JDK 17 or newer.
 
 ```bash
-npm run tstv
+cd android-app
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
-TV:
-| Feature          | Prime Video | Disney+ (Hotstar, STAR+) |
-| ---------------- | ----------- | ------------------------ |
-| Intro            | ✅           | ✅                        |
-| Recaps           | ✅           | ✅                        |
-| Credits          | ✅           | ✅                        |
-| Ads              | ✅           | ✅                        |
-| Add Speed Slider | ✅           | ✅                        |
-| TMDB Rating      | ✅           | ✅                        |
+
+Debug builds enable WebView debugging: open `chrome://inspect` in Chrome, or forward the `webview_devtools_remote_<pid>` socket with `adb forward`.
+
+## Limits
+
+- The sites get the desktop Chrome user agent. Video quality depends on the device's Widevine level in the WebView, which is often lower than in the official apps.
+- Prime Video accounts from amazon.com, .de, .co.uk and .co.jp only work on their own site. Choose it under Settings → App.
