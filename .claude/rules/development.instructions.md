@@ -54,6 +54,7 @@ This project is a browser extension. Assume `npm run dev:firefox`, `npm run fire
 
 - The app runs the content scripts from `src/content-script` in a WebView. `npm run build:android` bundles them into `android-app/app/src/main/assets/extension` (generated, not committed), with the shims in `src/android/` in place of `webextension-polyfill` and `webext-bridge`. Content scripts must not use other extension APIs without adding them to the shims.
 - Gradle runs that script before each build. Build with `./gradlew assembleDebug` in `android-app/` (JDK 17+), and test on the `Television_1080p` emulator with `adb`. See `android-app/README.md`.
+- The emulator holds the streaming accounts the user signed in to. Never start it with `-no-snapshot-save` (or `-wipe-data`): its state, including those sign-ins, must be saved when it closes. Start it with `emulator -avd Television_1080p -no-boot-anim`.
 
 ## Website (`website/`)
 

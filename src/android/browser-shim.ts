@@ -1,5 +1,6 @@
 // Stands in for `webextension-polyfill` in the Android build (scripts/buildAndroid.ts).
 // Only the APIs the content scripts use are implemented.
+import { withAndroidDefaults } from "./android-defaults"
 import { callNative } from "./native-bridge"
 
 type AreaName = "sync" | "local"
@@ -26,7 +27,10 @@ function toKeyList(keys?: string | string[] | Record<string, unknown> | null): s
 function createArea(areaName: AreaName) {
 	return {
 		async get(keys?: string | string[] | Record<string, unknown> | null): Promise<Record<string, any>> {
-			const result = await callNative<Record<string, unknown>>("storage.get", { area: areaName, keys: toKeyList(keys) })
+			const keyList = toKeyList(keys)
+			const result = await callNative<Record<string, unknown>>("storage.get", { area: areaName, keys: keyList })
+			if (areaName === "sync" && (keyList === null || keyList.includes("settings")))
+				result.settings = withAndroidDefaults(result.settings)
 			if (keys && typeof keys === "object" && !Array.isArray(keys)) return { ...keys, ...result }
 			return result
 		},

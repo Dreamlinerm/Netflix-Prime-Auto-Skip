@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url"
 import { build } from "vite"
 import AutoImport from "unplugin-auto-import/vite"
 import { defaultSettings } from "../src/stores/storeTypes"
+import { androidDefaultSettings } from "../src/android/android-defaults"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const src = path.join(root, "src")
@@ -41,6 +42,7 @@ async function buildEntry(name: string, entry: string) {
 		},
 		define: {
 			"process.env.NODE_ENV": JSON.stringify("production"),
+			__ANDROID__: "true",
 			__VUE_OPTIONS_API__: "false",
 			__VUE_PROD_DEVTOOLS__: "false",
 			__VUE_PROD_HYDRATION_MISMATCH_DETAILS__: "false",
@@ -85,11 +87,12 @@ else run()
 }
 
 function writeSettingsSchema() {
+	const defaults = androidDefaultSettings(defaultSettings)
 	const localesDir = path.join(src, "locales")
 	const labels: Record<string, Record<string, { title: string; description: string }>> = {}
 	const keys = new Set<string>()
 	const groups = settingsGroups.map((group) => {
-		const values = defaultSettings[group] as Record<string, unknown>
+		const values = defaults[group] as Record<string, unknown>
 		const booleans = Object.entries(values).filter(([, value]) => typeof value === "boolean")
 		for (const [key] of booleans) keys.add(key)
 		return { id: group, settings: booleans.map(([key, value]) => ({ key, default: value })) }
@@ -109,10 +112,7 @@ function writeSettingsSchema() {
 			}
 		}
 	}
-	fs.writeFileSync(
-		path.join(outDir, "settings.json"),
-		JSON.stringify({ defaults: defaultSettings, groups, labels }, null, "\t"),
-	)
+	fs.writeFileSync(path.join(outDir, "settings.json"), JSON.stringify({ defaults, groups, labels }, null, "\t"))
 }
 
 fs.rmSync(outDir, { recursive: true, force: true })

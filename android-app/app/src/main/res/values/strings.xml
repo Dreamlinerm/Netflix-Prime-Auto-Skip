@@ -3,7 +3,7 @@
     <string name="choose_service">Open a streaming service</string>
     <string name="settings">Settings</string>
     <string name="statistics">Skipped so far: %1$d min of ads, %2$d segments</string>
-    <string name="remote_help">On a site: the arrow keys move the cursor and OK clicks. In the player, left and right seek, OK pauses, up or down show the controls, and Back closes the player. Hold Back to return here. Menu opens the settings.</string>
+    <string name="remote_help">Hold Back to return to this screen.\nHold OK to switch between the arrow key navigation and the mouse cursor.</string>
     <string name="general_settings">General</string>
     <string name="site">Site</string>
     <string name="site_description">Accounts often only work on the site of their country. Press OK to change.</string>

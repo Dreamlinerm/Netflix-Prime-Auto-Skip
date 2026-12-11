@@ -19,6 +19,8 @@ export const defineViteConfig = {
 	__GITHUB_URL__: jsn(packageJson.repository.url),
 	__TMDB_TOKEN__: jsn(process.env.TMDB_TOKEN || ""),
 	__MAL_CLIENT_ID__: jsn(process.env.MAL_CLIENT_ID || ""),
+	// True only in the content scripts of the Android TV app (scripts/buildAndroid.ts).
+	__ANDROID__: "false",
 	// Set the HTML title for all pages from package.json so you can use %HTML_TITLE% in your HTML files.
 	HTML_TITLE: jsn(packageJson.displayName),
 }

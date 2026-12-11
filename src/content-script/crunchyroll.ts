@@ -164,9 +164,11 @@ async function getMALInfo(title: string, card: HTMLElement) {
 function setMALRatingOnCard(card: HTMLElement, data: MALCacheEntry) {
 	if (card.querySelector("#mal-rating")) return
 	// no MAL match: still show a "?" badge instead of nothing, same as the TMDB rating badge does
-	const a = data?.id ? document.createElement("a") : document.createElement("div")
+	// On the TV, a link would be one more stop for the remote's focus navigation on every card.
+	const linked = data?.id && !__ANDROID__
+	const a = linked ? document.createElement("a") : document.createElement("div")
 	a.id = "mal-rating"
-	if (data?.id) {
+	if (linked) {
 		;(a as HTMLAnchorElement).href = getMALUrl(data.id)
 		;(a as HTMLAnchorElement).target = "_blank"
 	}

@@ -187,9 +187,10 @@ const showRating = computed({
 })
 
 const hideTitles = computed({
-	get: () => settings.value?.Netflix.hideTitles && settings.value?.Disney.hideTitles,
+	get: () =>
+		settings.value?.Amazon.hideTitles && settings.value?.Netflix.hideTitles && settings.value?.Disney.hideTitles,
 	set: (value) => {
-		settings.value.Netflix.hideTitles = settings.value.Disney.hideTitles = value
+		settings.value.Amazon.hideTitles = settings.value.Netflix.hideTitles = settings.value.Disney.hideTitles = value
 	},
 })
 </script>

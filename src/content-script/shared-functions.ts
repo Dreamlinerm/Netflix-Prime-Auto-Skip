@@ -739,7 +739,8 @@ function getTMDBUrl(id: string | number, media_type: string) {
 
 async function setRatingOnCard(card: HTMLElement, data: MovieInfo, title: string) {
 	let div: HTMLElement
-	if (data?.id) {
+	// On the TV, a link would be one more stop for the remote's focus navigation on every card.
+	if (data?.id && !__ANDROID__) {
 		if (isHotstar) {
 			div = document.createElement("div")
 			div.style.cursor = "pointer"

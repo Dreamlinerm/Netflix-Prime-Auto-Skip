@@ -2,7 +2,7 @@
     <string name="choose_service">Streamingdienst öffnen</string>
     <string name="settings">Einstellungen</string>
     <string name="statistics">Bisher übersprungen: %1$d Min. Werbung, %2$d Abschnitte</string>
-    <string name="remote_help">Auf einer Seite bewegen die Pfeiltasten den Cursor und OK klickt. Im Player spulen links und rechts, OK pausiert, hoch oder runter zeigen die Steuerung und Zurück schließt den Player. Zurück gedrückt halten führt hierher zurück. Menü öffnet die Einstellungen.</string>
+    <string name="remote_help">Zurück gedrückt halten führt zu diesem Bildschirm zurück.\nOK gedrückt halten wechselt zwischen der Pfeiltasten-Navigation und dem Mauszeiger.</string>
     <string name="general_settings">Allgemein</string>
     <string name="site">Seite</string>
     <string name="site_description">Konten funktionieren oft nur auf der Seite ihres Landes. OK zum Ändern.</string>

@@ -1,5 +1,6 @@
 package dev.krebber.streamingenhanced
 
+import android.content.SharedPreferences
 import android.net.Uri
 import android.os.SystemClock
 import android.view.InputDevice
@@ -15,8 +16,11 @@ import org.json.JSONObject
  * Turns the remote cursor of src/android/tv-navigation.ts into real mouse input, so sites
  * react as to a mouse: hover menus, player controls, and clicks that check `isTrusted`.
  * Messages are `{ action: "move" | "click", x, y }` with x and y as fractions of the window.
+ * It also remembers the navigation mode (focus or cursor) across pages: `{ action: "getMode" }`
+ * replies `{ mode }`, and `{ action: "setMode", mode }` stores it.
  */
-class MousePointer(private val target: () -> View) : WebViewCompat.WebMessageListener {
+class MousePointer(private val prefs: SharedPreferences, private val target: () -> View) :
+    WebViewCompat.WebMessageListener {
     override fun onPostMessage(
         view: WebView,
         message: WebMessageCompat,
@@ -26,6 +30,17 @@ class MousePointer(private val target: () -> View) : WebViewCompat.WebMessageLis
     ) {
         if (!isMainFrame) return
         val json = runCatching { JSONObject(message.data ?: return) }.getOrNull() ?: return
+        when (json.optString("action")) {
+            "getMode" -> {
+                replyProxy.postMessage(JSONObject().put("mode", prefs.getString(MODE_KEY, "focus")).toString())
+                return
+            }
+            "setMode" -> {
+                val mode = json.optString("mode")
+                if (mode == "focus" || mode == "cursor") prefs.edit().putString(MODE_KEY, mode).apply()
+                return
+            }
+        }
         val x = json.optDouble("x", Double.NaN)
         val y = json.optDouble("y", Double.NaN)
         if (x !in 0.0..1.0 || y !in 0.0..1.0) return
@@ -83,5 +98,6 @@ class MousePointer(private val target: () -> View) : WebViewCompat.WebMessageLis
 
     companion object {
         const val JS_OBJECT_NAME = "seTv"
+        private const val MODE_KEY = "navigation_mode"
     }
 }
