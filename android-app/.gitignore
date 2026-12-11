@@ -19,7 +19,8 @@ output.json
 *.iml
 .idea/
 
-# Keystore files
+# Keystore files and their passwords (release signing)
+keystore.properties
 *.jks
 *.keystore
 

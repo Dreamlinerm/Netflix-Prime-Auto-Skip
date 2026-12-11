@@ -1,0 +1,71 @@
+# Builds the signed Android TV app and publishes it as a GitHub release, which the
+# installed apps offer as an update (android-app/app/src/main/java/.../AppUpdater.kt).
+# Start it by pushing a tag android-v<version> that matches appVersion in
+# android-app/app/build.gradle.kts. See android-app/README.md, "Releasing".
+name: Android release
+
+on:
+  push:
+    tags: ["android-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version
+        run: |
+          version="${GITHUB_REF_NAME#android-v}"
+          app_version=$(sed -n 's/^val appVersion = "\(.*\)"$/\1/p' android-app/app/build.gradle.kts)
+          if [ "$version" != "$app_version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match appVersion $app_version in android-app/app/build.gradle.kts"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Write the API keys and the signing key
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          printf 'TMDB_TOKEN=%s\nMAL_CLIENT_ID=%s\n' "$TMDB_TOKEN" "$MAL_CLIENT_ID" > .env
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+
+      - name: Build the signed APK
+        working-directory: android-app
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/StreamingEnhanced-$VERSION.apk"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Not marked as latest: the latest release stays the browser extension's.
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/StreamingEnhanced-$VERSION.apk" \
+            --title "Android TV app $VERSION" \
+            --notes "Streaming Enhanced for Android TV $VERSION. Installed apps offer this update on their home screen. To install it for the first time, sideload StreamingEnhanced-$VERSION.apk." \
+            --latest=false

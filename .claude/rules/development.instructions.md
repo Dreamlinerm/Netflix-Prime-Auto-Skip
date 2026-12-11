@@ -50,6 +50,11 @@ This project is a browser extension. Assume `npm run dev:firefox`, `npm run fire
 ## Checks
 
 - Run `npx prettier --check` and `npx eslint` on changed files.
+## Android TV app (`android-app/`)
+
+- The app runs the content scripts from `src/content-script` in a WebView. `npm run build:android` bundles them into `android-app/app/src/main/assets/extension` (generated, not committed), with the shims in `src/android/` in place of `webextension-polyfill` and `webext-bridge`. Content scripts must not use other extension APIs without adding them to the shims.
+- Gradle runs that script before each build. Build with `./gradlew assembleDebug` in `android-app/` (JDK 17+), and test on the `Television_1080p` emulator with `adb`. See `android-app/README.md`.
+
 ## Website (`website/`)
 
 - `website/` is the separate React website streaming.krebber.dev, with its own `package.json`, ESLint and Prettier config. Run its commands inside `website/`; the root tooling ignores it.
