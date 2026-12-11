@@ -61,11 +61,16 @@ class ExtensionStorage(context: Context) {
     /** The extension settings object as stored; values missing here use the defaults. */
     fun settings(): JSONObject = get("sync", listOf("settings")).optJSONObject("settings") ?: JSONObject()
 
-    fun setSetting(group: String, key: String, value: Boolean) {
+    fun setSetting(group: String, key: String, value: Boolean) = setSetting(listOf(group), key, value)
+
+    /** Sets [key] in each of [groups] at once, for the switches of the General page. */
+    fun setSetting(groups: List<String>, key: String, value: Boolean) {
         val settings = settings()
-        val groupObject = settings.optJSONObject(group) ?: JSONObject()
-        groupObject.put(key, value)
-        settings.put(group, groupObject)
+        for (group in groups) {
+            val groupObject = settings.optJSONObject(group) ?: JSONObject()
+            groupObject.put(key, value)
+            settings.put(group, groupObject)
+        }
         set("sync", JSONObject().put("settings", settings))
         markChangedByApp()
     }

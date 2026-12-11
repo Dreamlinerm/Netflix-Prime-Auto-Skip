@@ -76,7 +76,7 @@ class LauncherActivity : ComponentActivity() {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     var showSettings by remember { mutableStateOf(settingsFor != null) }
                     var settingsGroup by remember {
-                        mutableStateOf(StreamingService.byId(settingsFor)?.settingsGroup ?: schema.groups.firstOrNull()?.id)
+                        mutableStateOf(StreamingService.byId(settingsFor)?.settingsGroup ?: SettingsSchema.VIDEO_GROUP)
                     }
                     // The service whose site is being picked, and whether to open it afterwards.
                     var pickSiteFor by remember { mutableStateOf<StreamingService?>(null) }
@@ -217,7 +217,7 @@ private fun statisticsText(storage: ExtensionStorage, resumes: Int): String {
 
 @Composable
 private fun groupName(id: String): String = when (id) {
-    "Video" -> stringResource(R.string.general_settings)
+    SettingsSchema.VIDEO_GROUP -> stringResource(R.string.general_settings)
     else -> StreamingService.all.firstOrNull { it.settingsGroup == id }?.name ?: id
 }
 
@@ -229,7 +229,8 @@ private fun SettingsScreen(
     onSelect: (String) -> Unit,
     onPickSite: (StreamingService) -> Unit,
 ) {
-    val groupIds = schema.groups.map { it.id }
+    // General first: the switches for all services, like the extension's Shared Settings.
+    val groupIds = listOf(SettingsSchema.VIDEO_GROUP) + schema.serviceGroups.map { it.id }
     // Bumped on every change so the switches read the stored values again.
     var version by remember { mutableIntStateOf(0) }
     val initialFocus = remember { FocusRequester() }
@@ -274,27 +275,45 @@ private fun SettingsScreen(
                     )
                 }
             }
-            val group = selected?.let { schema.group(it) } ?: return@LazyColumn
-            val values = storage.settings().also { version }.optJSONObject(group.id)
-            items(group.settings, key = { "${group.id}.${it.key}" }) { setting ->
-                val checked = values?.opt(setting.key) as? Boolean ?: setting.default
-                ListItem(
-                    selected = false,
-                    onClick = {
-                        storage.setSetting(group.id, setting.key, !checked)
+            val settings = storage.settings().also { version }
+            fun isOn(group: String, key: String, default: Boolean): Boolean =
+                settings.optJSONObject(group)?.opt(key) as? Boolean ?: default
+            if (selected == SettingsSchema.VIDEO_GROUP) {
+                items(schema.shared(), key = { "shared.${it.key}" }) { setting ->
+                    // On when it is on for every service, like the extension's Shared Settings.
+                    val checked = setting.targets.all { isOn(it.group, setting.key, it.default) }
+                    SettingRow(setting.title, setting.description, checked) {
+                        storage.setSetting(setting.targets.map { it.group }, setting.key, !checked)
                         version++
-                    },
-                    headlineContent = { Text(setting.title) },
-                    supportingContent = {
-                        if (setting.description.isNotBlank()) {
-                            Text(setting.description, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        }
-                    },
-                    trailingContent = { Switch(checked = checked, onCheckedChange = null) },
-                )
+                    }
+                }
+                return@LazyColumn
+            }
+            val group = selected?.let { schema.group(it) } ?: return@LazyColumn
+            items(group.settings, key = { "${group.id}.${it.key}" }) { setting ->
+                val checked = isOn(group.id, setting.key, setting.default)
+                SettingRow(setting.title, setting.description, checked) {
+                    storage.setSetting(group.id, setting.key, !checked)
+                    version++
+                }
             }
         }
     }
+}
+
+@Composable
+private fun SettingRow(title: String, description: String, checked: Boolean, onToggle: () -> Unit) {
+    ListItem(
+        selected = false,
+        onClick = onToggle,
+        headlineContent = { Text(title) },
+        supportingContent = {
+            if (description.isNotBlank()) {
+                Text(description, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        },
+        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
+    )
 }
 
 private fun siteName(site: String): String = Uri.parse(site).host?.removePrefix("www.") ?: site
