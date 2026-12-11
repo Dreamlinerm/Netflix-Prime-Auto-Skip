@@ -91,7 +91,7 @@ class BrowserActivity : ComponentActivity() {
                 webView,
                 MousePointer.JS_OBJECT_NAME,
                 setOf("*"),
-                MousePointer { fullscreenView ?: webView },
+                MousePointer(getSharedPreferences("app", MODE_PRIVATE)) { fullscreenView ?: webView },
             )
         } else {
             Log.e(TAG, "WebView does not support WEB_MESSAGE_LISTENER: the content scripts cannot run")

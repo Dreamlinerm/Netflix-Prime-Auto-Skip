@@ -1,0 +1,484 @@
+// Focus mode of the remote navigation, like native Android TV apps: the arrow keys move a
+// highlight to the nearest clickable element in that direction, the page scrolls to keep it
+// in view, and OK clicks it. The highlight follows the element while the page moves.
+import { elementAt, nativePointer, overlayParent, syntheticClick } from "./tv-pointer"
+
+export type Direction = "left" | "right" | "up" | "down"
+type Rect = { left: number; top: number; right: number; bottom: number; width: number; height: number }
+
+const CANDIDATES =
+	"a[href], button, input:not([type='hidden']), select, textarea, summary, [role='button'], [role='link'], [role='tab'], [role='menuitem'], [role='option'], [role='checkbox'], [role='switch'], [tabindex]:not([tabindex='-1'])"
+const MIN_SIZE = 6
+/** Fixed bars (headers) lower than this share of the window may cover elements that scrolling reveals. */
+const MAX_BAR_SHARE = 0.4
+const OPPOSITE: Record<Direction, Direction> = { left: "right", right: "left", up: "down", down: "up" }
+
+let current: Element | null = null
+let lastRect: Rect | null = null
+/** The page of the highlighted element. A new page starts over at its top left. */
+let focusUrl = ""
+let ring: HTMLDivElement | null = null
+let ringFrame = 0
+/** The previous element and the direction that left it, so the opposite direction returns to it. */
+let previous: { element: Element; direction: Direction } | null = null
+
+export function focused(): Element | null {
+	return current?.isConnected ? current : null
+}
+
+/** The center of the highlighted element, or of where it was. */
+export function focusPoint(): { x: number; y: number } | null {
+	const rect = focused() ? current!.getBoundingClientRect() : lastRect
+	if (!rect) return null
+	return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+}
+
+function ensureRing(): HTMLDivElement {
+	if (!ring) {
+		ring = document.createElement("div")
+		ring.id = "streaming-enhanced-focus"
+		ring.style.cssText =
+			"position:fixed;box-sizing:border-box;border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 2px rgba(0,174,239,.9),0 0 18px 4px rgba(0,174,239,.55);z-index:2147483647;pointer-events:none;display:none;transition:left .12s ease-out,top .12s ease-out,width .12s ease-out,height .12s ease-out;"
+	}
+	const parent = overlayParent()
+	if (ring.parentElement !== parent) parent.appendChild(ring)
+	return ring
+}
+
+const RING_PADDING = 4
+
+/** Set by the caller: whether the highlight should disappear (in the player). */
+let hideWhen: () => boolean = () => false
+
+export function setHideCheck(check: () => boolean) {
+	hideWhen = check
+}
+
+function updateRing() {
+	ringFrame = 0
+	if (!ring || ring.style.display === "none") return
+	const element = focused()
+	const rect = element?.getBoundingClientRect()
+	// The element disappeared (a closed dialog) or the player took over the screen.
+	if (!element || !rect || rect.width === 0 || rect.height === 0 || !isShown(element) || hideWhen()) {
+		clearFocus()
+		return
+	}
+	lastRect = rect
+	ring.style.left = `${rect.left - RING_PADDING}px`
+	ring.style.top = `${rect.top - RING_PADDING}px`
+	ring.style.width = `${rect.width + RING_PADDING * 2}px`
+	ring.style.height = `${rect.height + RING_PADDING * 2}px`
+	// Follow scrolling and animations of the page.
+	ringFrame = requestAnimationFrame(updateRing)
+}
+
+function showRing() {
+	const element = ensureRing()
+	element.style.display = "block"
+	if (!ringFrame) updateRing()
+}
+
+export function hideRing() {
+	if (ring) ring.style.display = "none"
+	cancelAnimationFrame(ringFrame)
+	ringFrame = 0
+}
+
+/** Keeps the highlight inside the fullscreen element, which is the only thing rendered. */
+export function reparentRing() {
+	if (ring) ensureRing()
+}
+
+export function clearFocus() {
+	hideRing()
+	current = null
+	previous = null
+}
+
+function toRect(rect: DOMRect): Rect {
+	return {
+		left: rect.left,
+		top: rect.top,
+		right: rect.right,
+		bottom: rect.bottom,
+		width: rect.width,
+		height: rect.height,
+	}
+}
+
+function isEditable(element: Element): boolean {
+	if (element instanceof HTMLInputElement)
+		return !/^(button|submit|reset|checkbox|radio|range|color|file|image)$/.test(element.type)
+	return element instanceof HTMLTextAreaElement || (element instanceof HTMLElement && element.isContentEditable)
+}
+
+function isDisabled(element: Element): boolean {
+	return (element as HTMLButtonElement).disabled === true || element.getAttribute("aria-disabled") === "true"
+}
+
+/**
+ * Whether a fixed or sticky bar (a header) covers the element, and scrolling the page,
+ * which scrollIntoView does, moves it out from under the bar.
+ */
+function underBar(hit: Element): boolean {
+	for (let el: Element | null = hit; el && el !== document.body; el = el.parentElement) {
+		const position = getComputedStyle(el).position
+		if (position !== "fixed" && position !== "sticky") continue
+		const bar = el.getBoundingClientRect()
+		if (bar.height >= window.innerHeight * MAX_BAR_SHARE) return false
+		const scroller = document.scrollingElement ?? document.documentElement
+		const atTop = bar.top + bar.height / 2 < window.innerHeight / 2
+		return atTop ? scroller.scrollTop > 0 : scroller.scrollTop + window.innerHeight < scroller.scrollHeight
+	}
+	return false
+}
+
+/** Whether ancestors that do not scroll (`overflow: hidden` without scrolling) cut the element off completely. */
+function clippedAway(element: Element, rect: Rect): boolean {
+	// Once a container scrolls on an axis, scrolling it moves the element into its ancestors too.
+	let scrolledX = false
+	let scrolledY = false
+	for (let el = element.parentElement; el && el !== document.body; el = el.parentElement) {
+		const style = getComputedStyle(el)
+		if (style.overflowX === "visible" && style.overflowY === "visible") continue
+		const box = el.getBoundingClientRect()
+		// `overflow: hidden` cuts off what does not fit; only auto and scroll let users scroll.
+		const scrollsX = el.scrollWidth > el.clientWidth && /(auto|scroll)/.test(style.overflowX)
+		const scrollsY = el.scrollHeight > el.clientHeight && /(auto|scroll)/.test(style.overflowY)
+		if (!scrolledX && !scrollsX && style.overflowX !== "visible" && (rect.right <= box.left || rect.left >= box.right))
+			return true
+		if (!scrolledY && !scrollsY && style.overflowY !== "visible" && (rect.bottom <= box.top || rect.top >= box.bottom))
+			return true
+		scrolledX ||= scrollsX
+		scrolledY ||= scrollsY
+		if (style.position === "fixed") break
+	}
+	return false
+}
+
+/**
+ * Arrow buttons of carousels, which focus navigation does not need: focusing the cards
+ * scrolls them. They lie at the edge of the window or on top of a container that scrolls
+ * horizontally.
+ */
+function isCarouselArrow(element: Element, rect: Rect): boolean {
+	if (rect.width > window.innerWidth * 0.1) return false
+	// Arrows of carousels as wide as the window (banners at the top of start pages).
+	const edge = window.innerWidth * 0.02
+	if (rect.top < window.innerHeight && rect.bottom > 0 && (rect.left <= edge || rect.right >= window.innerWidth - edge))
+		return rect.height <= window.innerHeight * 0.3
+	const x = rect.left + rect.width / 2
+	const y = rect.top + rect.height / 2
+	if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return false
+	for (const below of document.elementsFromPoint(x, y)) {
+		if (below === element || below.contains(element) || element.contains(below)) continue
+		if (below.scrollWidth <= below.clientWidth) continue
+		if (/(auto|scroll)/.test(getComputedStyle(below).overflowX)) return true
+	}
+	return false
+}
+
+/** Whether the user can see and reach the element: it is rendered, not cut off and not covered (by a dialog). */
+function isReachable(element: Element, rect: Rect): boolean {
+	if (isDisabled(element)) return false
+	if (element.closest("[aria-hidden='true'], [inert]")) return false
+	if (
+		"checkVisibility" in element &&
+		!element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true } as CheckVisibilityOptions)
+	)
+		return false
+	if (clippedAway(element, rect)) return false
+	if (isCarouselArrow(element, rect)) return false
+	// Elements in the window must not be covered. Others are checked once scrolled into view.
+	const points = [
+		[rect.left + rect.width / 2, rect.top + rect.height / 2],
+		[rect.left + rect.width * 0.2, rect.top + rect.height * 0.2],
+		[rect.right - rect.width * 0.2, rect.top + rect.height * 0.2],
+		[rect.left + rect.width * 0.2, rect.bottom - rect.height * 0.2],
+		[rect.right - rect.width * 0.2, rect.bottom - rect.height * 0.2],
+	].filter(([px, py]) => px >= 0 && py >= 0 && px < window.innerWidth && py < window.innerHeight)
+	if (points.length === 0) return true
+	let coveredByBar = false
+	for (const [px, py] of points) {
+		const hit = elementAt(px, py)
+		if (!hit) continue
+		if (hit === element || element.contains(hit)) return true
+		// Some cards put a transparent button or link over each other: either one is fine.
+		if (hit.contains(element) && hit.matches(CANDIDATES)) return true
+		if (!coveredByBar && underBar(hit)) coveredByBar = true
+	}
+	return coveredByBar
+}
+
+/** Share of the window from which a fixed layer counts as a dialog that keeps the focus inside. */
+const MIN_MODAL_SHARE = 0.3
+
+function isShown(element: Element): boolean {
+	const rect = element.getBoundingClientRect()
+	if (rect.width === 0 || rect.height === 0) return false
+	return !("checkVisibility" in element) || element.checkVisibility({ checkVisibilityCSS: true })
+}
+
+/** Whether [layer] lies over clickable elements of the page, which then cannot be clicked. */
+function coversPage(layer: Element, all: { element: Element; rect: Rect }[]): boolean {
+	const box = layer.getBoundingClientRect()
+	for (const { element, rect } of all) {
+		if (layer.contains(element)) continue
+		const x = rect.left + rect.width / 2
+		const y = rect.top + rect.height / 2
+		if (x < Math.max(box.left, 0) || x >= Math.min(box.right, window.innerWidth)) continue
+		if (y < Math.max(box.top, 0) || y >= Math.min(box.bottom, window.innerHeight)) continue
+		const hit = elementAt(x, y)
+		if (hit && layer.contains(hit)) return true
+	}
+	return false
+}
+
+/**
+ * An open dialog, cookie banner or similar layer over the page. Focus stays inside it,
+ * like for keyboard users, since what it covers cannot be clicked. Fixed backgrounds (like
+ * trailers behind the page) do not count, as they do not cover anything.
+ */
+function modalRoot(all: { element: Element; rect: Rect }[]): Element | null {
+	for (const dialog of document.querySelectorAll("dialog[open], [aria-modal='true']")) {
+		if (isShown(dialog) && dialog.querySelector(CANDIDATES)) return dialog
+	}
+	const windowArea = window.innerWidth * window.innerHeight
+	const checked = new Set<Element>()
+	for (const [fx, fy] of [
+		[0.5, 0.5],
+		[0.5, 0.75],
+		[0.25, 0.5],
+		[0.75, 0.5],
+	]) {
+		let layer: Element | null = null
+		for (let el = elementAt(window.innerWidth * fx, window.innerHeight * fy); el; el = el.parentElement) {
+			if (el === document.body || el === document.documentElement) break
+			if (getComputedStyle(el).position === "fixed") layer = el
+		}
+		if (!layer || checked.has(layer)) continue
+		checked.add(layer)
+		const rect = layer.getBoundingClientRect()
+		const area = Math.min(rect.width, window.innerWidth) * Math.min(rect.height, window.innerHeight)
+		if (area < windowArea * MIN_MODAL_SHARE || !layer.querySelector(CANDIDATES)) continue
+		if (coversPage(layer, all)) return layer
+	}
+	return null
+}
+
+function candidates(): { element: Element; rect: Rect }[] {
+	const all: { element: Element; rect: Rect }[] = []
+	for (const element of document.querySelectorAll(CANDIDATES)) {
+		if (element.id === "streaming-enhanced-focus") continue
+		const rect = element.getBoundingClientRect()
+		if (rect.width < MIN_SIZE || rect.height < MIN_SIZE) continue
+		all.push({ element, rect: toRect(rect) })
+	}
+	const modal = modalRoot(all)
+	const result = modal ? all.filter(({ element }) => modal.contains(element)) : all
+	return result.filter((candidate) => !isBackdrop(candidate, result))
+}
+
+/** Share of the window from which a link with buttons on it counts as a backdrop. */
+const MIN_BACKDROP_SHARE = 0.25
+
+/**
+ * Big links behind other buttons, like the banners at the top of start pages. Focusing
+ * them would hide the buttons on top, since those lie inside them.
+ */
+function isBackdrop({ element, rect }: { element: Element; rect: Rect }, all: { element: Element; rect: Rect }[]) {
+	if (rect.width * rect.height < window.innerWidth * window.innerHeight * MIN_BACKDROP_SHARE) return false
+	return all.some(
+		(other) =>
+			other.element !== element &&
+			!other.element.contains(element) &&
+			other.rect.left >= rect.left &&
+			other.rect.right <= rect.right &&
+			other.rect.top >= rect.top &&
+			other.rect.bottom <= rect.bottom,
+	)
+}
+
+/** Overlap of the ranges [a1, a2] and [b1, b2]. */
+function overlap(a1: number, a2: number, b1: number, b2: number): number {
+	return Math.min(a2, b2) - Math.max(a1, b1)
+}
+
+/**
+ * Distance to a candidate in [direction], or null when it is not in that direction. Like
+ * Android's FocusFinder, candidates in the "beam" (overlapping on the other axis) come first.
+ */
+function score(from: Rect, to: Rect, direction: Direction): number | null {
+	const horizontal = direction === "left" || direction === "right"
+	// Elements inside the current one (small buttons on a card) or mostly behind it do not count.
+	const tolerance = Math.min(horizontal ? from.width : from.height, horizontal ? to.width : to.height) * 0.3
+	let major: number
+	switch (direction) {
+		case "right":
+			if (to.left < from.right - tolerance || to.left + to.width / 2 <= from.left + from.width / 2) return null
+			major = Math.max(0, to.left - from.right)
+			break
+		case "left":
+			if (to.right > from.left + tolerance || to.left + to.width / 2 >= from.left + from.width / 2) return null
+			major = Math.max(0, from.left - to.right)
+			break
+		case "down":
+			if (to.top < from.bottom - tolerance || to.top + to.height / 2 <= from.top + from.height / 2) return null
+			major = Math.max(0, to.top - from.bottom)
+			break
+		case "up":
+			if (to.bottom > from.top + tolerance || to.top + to.height / 2 >= from.top + from.height / 2) return null
+			major = Math.max(0, from.top - to.bottom)
+			break
+	}
+	const beam = horizontal
+		? overlap(from.top, from.bottom, to.top, to.bottom)
+		: overlap(from.left, from.right, to.left, to.right)
+	const gap = Math.max(0, -beam)
+	// Among elements in the beam, prefer those aligned with the start (rows of cards).
+	const offset = horizontal ? Math.abs(to.top - from.top) : Math.abs(to.left - from.left)
+	const outOfBeam = beam > 0 ? 0 : window.innerHeight / 3
+	return major + gap * 3 + offset * 0.2 + outOfBeam
+}
+
+function isVisibleInWindow(rect: Rect, margin: number): boolean {
+	return (
+		rect.top >= margin &&
+		rect.bottom <= window.innerHeight - margin &&
+		rect.left >= 0 &&
+		rect.right <= window.innerWidth
+	)
+}
+
+export function focusElement(element: Element, direction?: Direction) {
+	if (direction && current && current !== element && current.isConnected) previous = { element: current, direction }
+	else if (!direction) previous = null
+	current = element
+	focusUrl = location.href
+	const rect = element.getBoundingClientRect()
+	const margin = window.innerHeight * 0.08
+	if (!isVisibleInWindow(rect, margin)) {
+		// Fixed headers cover the top edge.
+		const verticallyVisible = rect.top >= margin && rect.bottom <= window.innerHeight - margin
+		const horizontallyVisible = rect.left >= 0 && rect.right <= window.innerWidth
+		// Centered, so the neighbors are visible and the arrows of carousels do not cover it.
+		element.scrollIntoView({
+			behavior: "smooth",
+			block: verticallyVisible ? "nearest" : "center",
+			inline: horizontallyVisible ? "nearest" : "center",
+		})
+	}
+	// Site styles for keyboard focus. Text fields would open the keyboard: OK does that.
+	if (element instanceof HTMLElement && !isEditable(element)) element.focus({ preventScroll: true })
+	showRing()
+	hoverFocused()
+}
+
+/** Moves the mouse onto the element, for sites that show details or controls on hover. */
+export function hoverFocused() {
+	const point = focusPoint()
+	if (point && point.x >= 0 && point.y >= 0 && point.x < window.innerWidth && point.y < window.innerHeight)
+		nativePointer("move", point.x, point.y)
+}
+
+/** The reachable element nearest to (x, y), to start from. */
+export function focusNearest(x: number, y: number, within?: (element: Element) => boolean): boolean {
+	const all = candidates()
+		.filter(({ element }) => !within || within(element))
+		.map((candidate) => {
+			const { rect } = candidate
+			const dx = Math.max(rect.left - x, 0, x - rect.right)
+			const dy = Math.max(rect.top - y, 0, y - rect.bottom)
+			return { ...candidate, distance: Math.hypot(dx, dy * 1.5) }
+		})
+		.sort((a, b) => a.distance - b.distance)
+	for (const { element, rect } of all) {
+		if (!isReachable(element, rect)) continue
+		focusElement(element)
+		return true
+	}
+	return false
+}
+
+/** Moves the highlight. Returns false when nothing is in that direction. */
+export function moveFocus(direction: Direction, within?: (element: Element) => boolean): boolean {
+	const element = focused()
+	if (!element) {
+		if (location.href === focusUrl) {
+			// The site replaced the element: continue from where it was.
+			const point = focusPoint()
+			if (point) return focusNearest(point.x, point.y, within)
+		}
+		// A new page: a text field the site focused (sign-in forms), or the top left of the
+		// content. Other elements sites focus are often unimportant (Prime Video's mute button).
+		const active = document.activeElement
+		if (active && isEditable(active) && active.matches(CANDIDATES) && (!within || within(active))) {
+			const rect = toRect(active.getBoundingClientRect())
+			if (rect.width >= MIN_SIZE && rect.height >= MIN_SIZE && isReachable(active, rect)) {
+				focusElement(active)
+				return true
+			}
+		}
+		return focusNearest(window.innerWidth * 0.1, window.innerHeight * 0.4, within)
+	}
+	const from = toRect(element.getBoundingClientRect())
+	const all = candidates()
+	// A dialog opened over the element: continue in the dialog.
+	if (!all.some((candidate) => candidate.element === element)) {
+		return focusNearest(from.left + from.width / 2, from.top + from.height / 2, within)
+	}
+	// Back to where the opposite direction came from, like rows that remember their position.
+	if (
+		previous &&
+		previous.direction === OPPOSITE[direction] &&
+		previous.element.isConnected &&
+		all.some((candidate) => candidate.element === previous!.element)
+	) {
+		const rect = toRect(previous.element.getBoundingClientRect())
+		if (score(from, rect, direction) !== null && isReachable(previous.element, rect)) {
+			const target = previous.element
+			previous = null
+			focusElement(target, direction)
+			previous = null
+			return true
+		}
+	}
+	const scored: { element: Element; rect: Rect; score: number }[] = []
+	for (const candidate of all) {
+		if (candidate.element === element || element.contains(candidate.element)) continue
+		if (within && !within(candidate.element)) continue
+		const value = score(from, candidate.rect, direction)
+		if (value !== null) scored.push({ ...candidate, score: value })
+	}
+	scored.sort((a, b) => a.score - b.score)
+	for (const candidate of scored) {
+		if (!isReachable(candidate.element, candidate.rect)) continue
+		focusElement(candidate.element, direction)
+		return true
+	}
+	return false
+}
+
+/** Clicks the highlighted element like a mouse. */
+export function clickFocused(): boolean {
+	const element = focused()
+	if (!element) return false
+	// Covered by a dialog that opened since: the caller moves the focus into it instead.
+	const candidate = candidates().find((each) => each.element === element)
+	if (!candidate || !isReachable(element, candidate.rect)) return false
+	const rect = element.getBoundingClientRect()
+	const x = rect.left + rect.width / 2
+	const y = rect.top + rect.height / 2
+	const inWindow = x >= 0 && y >= 0 && x < window.innerWidth && y < window.innerHeight
+	const hit = inWindow ? elementAt(x, y) : null
+	// A real click where it lands on the element (or on what covers it on purpose, see isReachable).
+	if (hit && (hit === element || element.contains(hit) || hit.contains(element)) && nativePointer("click", x, y))
+		return true
+	syntheticClick(element, x, y)
+	return true
+}
+
+export function isEditableElement(element: Element | null): boolean {
+	return !!element && isEditable(element)
+}
