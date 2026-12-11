@@ -4,11 +4,20 @@
 
 type Overrides = Record<string, Record<string, boolean>>
 
-// The small button on each title card that hides the title is hard to use with a remote.
+// Features made for a mouse, a keyboard or a browser window, which are of no use with a
+// remote and only add things that can break:
+// - hideTitles: the small button on each title card that hides the title.
+// - speedSlider: a speed slider in the player and keyboard shortcuts for the speed.
+// - playOnFullScreen, doubleClick: the app shows the player fullscreen anyway.
+// - scrollVolume: changes the volume with the mouse wheel.
 export const androidDefaultOverrides: Overrides = {
-	Amazon: { hideTitles: false },
-	Netflix: { hideTitles: false },
-	Disney: { hideTitles: false },
+	Amazon: { hideTitles: false, speedSlider: false },
+	Netflix: { hideTitles: false, speedSlider: false },
+	Disney: { hideTitles: false, speedSlider: false },
+	Crunchyroll: { speedSlider: false },
+	HBO: { speedSlider: false },
+	Paramount: { speedSlider: false },
+	Video: { playOnFullScreen: false, doubleClick: false, scrollVolume: false },
 }
 
 /** The stored settings with the Android defaults for the values the user did not save. */
