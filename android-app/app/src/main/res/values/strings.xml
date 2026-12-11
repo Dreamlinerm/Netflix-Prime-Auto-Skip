@@ -5,9 +5,10 @@
     <string name="statistics">Skipped so far: %1$d min of ads, %2$d segments</string>
     <string name="remote_help">On a site: the arrow keys move the cursor and OK clicks. In the player, left and right seek, OK pauses, up or down show the controls, and Back closes the player. Hold Back to return here. Menu opens the settings.</string>
     <string name="general_settings">General</string>
-    <string name="app_settings">App</string>
-    <string name="prime_video_site">Prime Video site</string>
-    <string name="prime_video_site_description">Accounts from amazon.com, .de, .co.uk and .co.jp only work on their own site. Press OK to change.</string>
+    <string name="site">Site</string>
+    <string name="site_description">Accounts often only work on the site of their country. Press OK to change.</string>
+    <string name="pick_site_title">Which %1$s site is your account on?</string>
+    <string name="pick_site_description">Accounts often only work on the site of their country. You can change this later in the settings.</string>
     <string name="load_error">The page could not be loaded</string>
     <string name="ssl_error">The connection to %1$s is not secure. Check that the date and time of the device are correct.</string>
 </resources>

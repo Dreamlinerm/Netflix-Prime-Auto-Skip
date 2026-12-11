@@ -37,6 +37,7 @@ class BrowserActivity : ComponentActivity() {
     private var fullscreenView: View? = null
     private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
     private var loadedRevision = 0
+    private var loadedStartUrl = ""
     private val injectAfterLoad = !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,6 +49,7 @@ class BrowserActivity : ComponentActivity() {
         storage = ExtensionStorage(this)
         bridge = ExtensionBridge(storage)
         loadedRevision = storage.revision
+        loadedStartUrl = storage.startUrl(service)
 
         root = FrameLayout(this)
         webView = WebView(this)
@@ -60,7 +62,7 @@ class BrowserActivity : ComponentActivity() {
         })
 
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
-            webView.loadUrl(if (service.id == "prime") storage.primeVideoSite else service.startUrl)
+            webView.loadUrl(storage.startUrl(service))
         }
     }
 
@@ -242,7 +244,14 @@ class BrowserActivity : ComponentActivity() {
         // Most settings only take effect when the scripts start.
         if (storage.revision != loadedRevision) {
             loadedRevision = storage.revision
-            webView.reload()
+            // A different site for this service (changed in the settings) starts over there.
+            val startUrl = storage.startUrl(service)
+            if (startUrl != loadedStartUrl) {
+                loadedStartUrl = startUrl
+                webView.loadUrl(startUrl)
+            } else {
+                webView.reload()
+            }
         }
     }
 

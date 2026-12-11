@@ -53,7 +53,7 @@ import androidx.tv.material3.Text
 import androidx.tv.material3.darkColorScheme
 import kotlin.math.roundToInt
 
-/** Home screen with the streaming services, and the settings screen. */
+/** Home screen with the streaming services, the settings screen and the site picker. */
 class LauncherActivity : ComponentActivity() {
     /** Bumped on resume, so the statistics are read again after watching. */
     private var resumes by mutableIntStateOf(0)
@@ -73,18 +73,54 @@ class LauncherActivity : ComponentActivity() {
             MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF00AEEF))) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     var showSettings by remember { mutableStateOf(settingsFor != null) }
-                    if (showSettings) {
-                        val initialGroup = StreamingService.byId(settingsFor)?.settingsGroup
-                        SettingsScreen(storage, schema, initialGroup)
-                        BackHandler {
-                            // Opened from a site with the Menu button: go back to it.
-                            if (settingsFor != null) finish() else showSettings = false
+                    var settingsGroup by remember {
+                        mutableStateOf(StreamingService.byId(settingsFor)?.settingsGroup ?: schema.groups.firstOrNull()?.id)
+                    }
+                    // The service whose site is being picked, and whether to open it afterwards.
+                    var pickSiteFor by remember { mutableStateOf<StreamingService?>(null) }
+                    var openAfterPick by remember { mutableStateOf(false) }
+                    val open = { service: StreamingService ->
+                        startActivity(BrowserActivity.intent(this@LauncherActivity, service))
+                    }
+
+                    val picking = pickSiteFor
+                    when {
+                        picking != null -> {
+                            SitePicker(picking, storage.site(picking)) { site ->
+                                storage.setSite(picking, site)
+                                pickSiteFor = null
+                                if (openAfterPick) open(picking)
+                            }
+                            BackHandler { pickSiteFor = null }
                         }
-                    } else {
-                        HomeScreen(
+                        showSettings -> {
+                            SettingsScreen(
+                                storage = storage,
+                                schema = schema,
+                                selected = settingsGroup,
+                                onSelect = { settingsGroup = it },
+                                onPickSite = {
+                                    openAfterPick = false
+                                    pickSiteFor = it
+                                },
+                            )
+                            BackHandler {
+                                // Opened from a site with the Menu button: go back to it.
+                                if (settingsFor != null) finish() else showSettings = false
+                            }
+                        }
+                        else -> HomeScreen(
                             storage = storage,
                             resumes = resumes,
-                            onOpen = { startActivity(BrowserActivity.intent(this@LauncherActivity, it)) },
+                            onOpen = { service ->
+                                // The first time, ask which site the account is on.
+                                if (service.hasSiteChoice && storage.site(service) == null) {
+                                    openAfterPick = true
+                                    pickSiteFor = service
+                                } else {
+                                    open(service)
+                                }
+                            },
                             onSettings = { showSettings = true },
                         )
                     }
@@ -174,19 +210,21 @@ private fun statisticsText(storage: ExtensionStorage, resumes: Int): String {
     return stringResource(R.string.statistics, (adSeconds / 60).roundToInt(), segments)
 }
 
-private const val APP_GROUP = "app"
-
 @Composable
 private fun groupName(id: String): String = when (id) {
-    APP_GROUP -> stringResource(R.string.app_settings)
     "Video" -> stringResource(R.string.general_settings)
     else -> StreamingService.all.firstOrNull { it.settingsGroup == id }?.name ?: id
 }
 
 @Composable
-private fun SettingsScreen(storage: ExtensionStorage, schema: SettingsSchema, initialGroup: String?) {
-    val groupIds = schema.groups.map { it.id } + APP_GROUP
-    var selected by remember { mutableStateOf(initialGroup?.takeIf { it in groupIds } ?: groupIds.first()) }
+private fun SettingsScreen(
+    storage: ExtensionStorage,
+    schema: SettingsSchema,
+    selected: String?,
+    onSelect: (String) -> Unit,
+    onPickSite: (StreamingService) -> Unit,
+) {
+    val groupIds = schema.groups.map { it.id }
     // Bumped on every change so the switches read the stored values again.
     var version by remember { mutableIntStateOf(0) }
     val initialFocus = remember { FocusRequester() }
@@ -203,10 +241,10 @@ private fun SettingsScreen(storage: ExtensionStorage, schema: SettingsSchema, in
                 items(groupIds) { id ->
                     ListItem(
                         selected = id == selected,
-                        onClick = { selected = id },
+                        onClick = { onSelect(id) },
                         headlineContent = { Text(groupName(id)) },
                         modifier = Modifier
-                            .onFocusChanged { if (it.isFocused) selected = id }
+                            .onFocusChanged { if (it.isFocused) onSelect(id) }
                             .then(if (id == selected) Modifier.focusRequester(initialFocus) else Modifier),
                     )
                 }
@@ -218,41 +256,73 @@ private fun SettingsScreen(storage: ExtensionStorage, schema: SettingsSchema, in
             verticalArrangement = Arrangement.spacedBy(4.dp),
             contentPadding = PaddingValues(top = 52.dp, bottom = 32.dp),
         ) {
-            if (selected == APP_GROUP) {
-                item {
-                    val site = storage.primeVideoSite.also { version }
+            val service = StreamingService.all.firstOrNull { it.settingsGroup == selected }
+            if (service != null && service.hasSiteChoice) {
+                item(key = "$selected.site") {
+                    val site = storage.startUrl(service)
                     ListItem(
                         selected = false,
-                        onClick = {
-                            val sites = StreamingService.primeVideoSites
-                            storage.primeVideoSite = sites[(sites.indexOf(site) + 1) % sites.size]
-                            version++
-                        },
-                        headlineContent = { Text(stringResource(R.string.prime_video_site)) },
-                        supportingContent = { Text(stringResource(R.string.prime_video_site_description)) },
-                        trailingContent = { Text(Uri.parse(site).host ?: site) },
+                        onClick = { onPickSite(service) },
+                        headlineContent = { Text(stringResource(R.string.site)) },
+                        supportingContent = { Text(stringResource(R.string.site_description)) },
+                        trailingContent = { Text(siteName(site)) },
                     )
                 }
-            } else {
-                val group = schema.group(selected)
-                val values = storage.settings().also { version }.optJSONObject(selected)
-                items(group?.settings ?: emptyList(), key = { "$selected.${it.key}" }) { setting ->
-                    val checked = values?.opt(setting.key) as? Boolean ?: setting.default
-                    ListItem(
-                        selected = false,
-                        onClick = {
-                            storage.setSetting(selected, setting.key, !checked)
-                            version++
-                        },
-                        headlineContent = { Text(setting.title) },
-                        supportingContent = {
-                            if (setting.description.isNotBlank()) {
-                                Text(setting.description, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            }
-                        },
-                        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
-                    )
-                }
+            }
+            val group = selected?.let { schema.group(it) } ?: return@LazyColumn
+            val values = storage.settings().also { version }.optJSONObject(group.id)
+            items(group.settings, key = { "${group.id}.${it.key}" }) { setting ->
+                val checked = values?.opt(setting.key) as? Boolean ?: setting.default
+                ListItem(
+                    selected = false,
+                    onClick = {
+                        storage.setSetting(group.id, setting.key, !checked)
+                        version++
+                    },
+                    headlineContent = { Text(setting.title) },
+                    supportingContent = {
+                        if (setting.description.isNotBlank()) {
+                            Text(setting.description, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        }
+                    },
+                    trailingContent = { Switch(checked = checked, onCheckedChange = null) },
+                )
+            }
+        }
+    }
+}
+
+private fun siteName(site: String): String = Uri.parse(site).host?.removePrefix("www.") ?: site
+
+/** Asks which of the service's sites the account is on. */
+@Composable
+private fun SitePicker(service: StreamingService, current: String?, onPick: (String) -> Unit) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(service) { runCatching { focus.requestFocus() } }
+    val focused = current ?: service.sites.first()
+
+    Column(modifier = Modifier.fillMaxSize().padding(horizontal = 58.dp, vertical = 48.dp)) {
+        Text(stringResource(R.string.pick_site_title, service.name), style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(R.string.pick_site_description),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(24.dp))
+        LazyColumn(modifier = Modifier.width(560.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            items(service.sites) { site ->
+                ListItem(
+                    selected = site == current,
+                    onClick = { onPick(site) },
+                    headlineContent = { Text(siteName(site)) },
+                    trailingContent = if (site == current) {
+                        { Text("✓") }
+                    } else {
+                        null
+                    },
+                    modifier = if (site == focused) Modifier.focusRequester(focus) else Modifier,
+                )
             }
         }
     }

@@ -76,7 +76,16 @@ class ExtensionStorage(context: Context) {
 
     private fun markChangedByApp() = app.edit().putInt("revision", revision + 1).apply()
 
-    var primeVideoSite: String
-        get() = app.getString("primeVideoSite", null) ?: StreamingService.primeVideoSites.first()
-        set(value) = app.edit().putString("primeVideoSite", value).apply()
+    /** The site the user picked for [service], or null when not picked yet. */
+    fun site(service: StreamingService): String? =
+        app.getString("site_${service.id}", null)?.takeIf { it in service.sites }
+
+    fun setSite(service: StreamingService, site: String) {
+        require(site in service.sites) { "Unknown site for ${service.id}: $site" }
+        app.edit().putString("site_${service.id}", site).apply()
+        markChangedByApp()
+    }
+
+    /** The start page to open for [service]. */
+    fun startUrl(service: StreamingService): String = site(service) ?: service.sites.first()
 }
