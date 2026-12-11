@@ -72,10 +72,9 @@ function StreamingLayout({ language }: { language: LanguageCode }) {
 
     // English pages have no prefix: send first-time visitors to their language.
     if (preferred && preferred !== DEFAULT_LANGUAGE) {
-      const target = currentPath === "/" ? "" : currentPath;
       return (
         <Navigate
-          to={`${languagePrefix(preferred)}${target}${search}${hash}`}
+          to={`${languagePrefix(preferred)}${currentPath}${search}${hash}`}
           replace
         />
       );
@@ -123,8 +122,7 @@ function StreamingFrame({ currentPath }: { currentPath: string }) {
 
   const changeLanguage = (code: LanguageCode) => {
     storeLanguage(code);
-    const target = currentPath === "/" ? "" : currentPath;
-    navigate(`${languagePrefix(code)}${target}` || "/");
+    navigate(`${languagePrefix(code)}${currentPath}`);
   };
 
   return (

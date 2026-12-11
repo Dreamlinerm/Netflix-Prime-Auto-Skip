@@ -18,8 +18,10 @@ export function useLocale() {
   return {
     language,
     t,
-    /** Prefixes a site path such as "/install" with the page language. */
-    localePath: (path: string) =>
-      path === "/" ? prefix || "/" : `${prefix}${path}`,
+    /**
+     * Prefixes a site path such as "/install" with the page language. Home
+     * pages keep the slash ("/de/"), their URL: "/de" redirects there.
+     */
+    localePath: (path: string) => `${prefix}${path}`,
   };
 }
