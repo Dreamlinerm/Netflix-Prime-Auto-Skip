@@ -49,6 +49,32 @@ Download [Firefox](https://addons.mozilla.org/firefox/addon/netflix-prime-auto-s
 
 The DRM for each streaming service will be installed automatically when a video started for the first time and you may need to reload the page once.
 
+## Install on Android TV (beta)
+
+> [!WARNING]
+> The Android TV app is in beta. Expect bugs, and please report them in the [issues](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues).
+
+The app opens the streaming websites with the extension's features built in, and you control them with the remote. It needs Android TV or Google TV 8.0 or newer. It supports Prime Video, Disney+, Crunchyroll, HBO Max and Paramount+, but not Netflix.
+
+1. Download `StreamingEnhanced-<version>.apk` from the newest Android release on the [releases page](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/releases?q=android-v&expanded=true) (tagged `android-v…`).
+2. Get the APK onto your TV, for example:
+   - With the [Downloader](https://play.google.com/store/apps/details?id=com.esaba.downloader) app from the Play Store: enter the APK's download link and install it.
+   - From a computer with [adb](https://developer.android.com/tools/adb) (turn on developer options and USB or network debugging on the TV): `adb connect <tv-ip>`, then `adb install StreamingEnhanced-<version>.apk`.
+3. When Android asks, allow the app you install with (Downloader, or the file manager) to install unknown apps.
+
+<details>
+  <summary>Using the remote:</summary>
+
+
+- The arrow keys move between buttons and titles, and OK opens them.
+- Hold OK to switch between the arrow key navigation and a mouse cursor.
+- In the player, Left and Right seek, OK pauses, and Up or Down show the controls.
+- Hold Back to return to the app's home screen, where the settings are.
+
+Video quality depends on your TV's DRM support in its web view and can be lower than in the official apps.
+
+</details>
+
 ### Supported Streaming Services
 
 <p align="center">
@@ -74,6 +100,7 @@ The DRM for each streaming service will be installed automatically when a video 
 
 ## Table of Contents
 
+- [Install on Android TV (beta)](#install-on-android-tv-beta)
 - [Android Compatibility](#android-compatibility)
 - [Contributing to Translation](#contributing-to-translation)
 - [Features](#-features)
