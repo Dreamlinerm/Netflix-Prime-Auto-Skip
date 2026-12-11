@@ -11,4 +11,8 @@
     <string name="pick_site_description">Accounts often only work on the site of their country. You can change this later in the settings.</string>
     <string name="load_error">The page could not be loaded</string>
     <string name="ssl_error">The connection to %1$s is not secure. Check that the date and time of the device are correct.</string>
+    <string name="update_available">Update to %1$s</string>
+    <string name="update_downloading">Downloading update… %1$d%%</string>
+    <string name="update_installing">Installing update…</string>
+    <string name="update_failed">Update failed, try again</string>
 </resources>

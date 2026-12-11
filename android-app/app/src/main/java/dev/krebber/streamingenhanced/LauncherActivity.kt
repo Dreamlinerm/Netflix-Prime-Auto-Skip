@@ -37,6 +37,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -61,6 +62,7 @@ class LauncherActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         resumes++
+        AppUpdater.checkIfDue(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -188,8 +190,11 @@ private fun HomeScreen(storage: ExtensionStorage, resumes: Int, onOpen: (Streami
             }
         }
         Spacer(Modifier.height(32.dp))
-        Button(onClick = onSettings, modifier = Modifier.padding(horizontal = inset)) {
-            Text(stringResource(R.string.settings))
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.padding(horizontal = inset)) {
+            Button(onClick = onSettings) {
+                Text(stringResource(R.string.settings))
+            }
+            UpdateButton()
         }
         Spacer(Modifier.weight(1f))
         Text(
@@ -324,6 +329,37 @@ private fun SitePicker(service: StreamingService, current: String?, onPick: (Str
                     modifier = if (site == focused) Modifier.focusRequester(focus) else Modifier,
                 )
             }
+        }
+    }
+}
+
+/** Offers a newer release (see [AppUpdater]) and shows how its installation goes. */
+@Composable
+private fun UpdateButton() {
+    val context = LocalContext.current
+    when (val state = AppUpdater.state) {
+        AppUpdater.State.UpToDate -> Unit
+        is AppUpdater.State.Available -> Button(onClick = { AppUpdater.install(context, state.release) }) {
+            Text(stringResource(R.string.update_available, state.release.version))
+        }
+        is AppUpdater.State.Downloading -> Button(onClick = {}, enabled = false) {
+            Text(stringResource(R.string.update_downloading, state.percent))
+        }
+        is AppUpdater.State.Installing -> Button(onClick = {}, enabled = false) {
+            Text(stringResource(R.string.update_installing))
+        }
+        is AppUpdater.State.Failed -> Row(verticalAlignment = Alignment.CenterVertically) {
+            Button(onClick = { AppUpdater.install(context, state.release) }) {
+                Text(stringResource(R.string.update_failed))
+            }
+            Spacer(Modifier.width(16.dp))
+            Text(
+                state.message,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

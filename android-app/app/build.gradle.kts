@@ -16,6 +16,24 @@ val env = Properties().apply {
 }
 fun envValue(key: String): String = (System.getenv(key) ?: env.getProperty(key) ?: "").trim().trim('"')
 
+// The release key: an update installs only when it is signed with the same key as the
+// installed app. Kept outside the repository, in keystore.properties or the environment.
+val keystore = Properties().apply {
+    val file = rootDir.resolve("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+fun keystoreValue(key: String): String? = System.getenv(key) ?: keystore.getProperty(key)
+
+// The only place for the version: releases are tagged android-v<versionName>, and the
+// version code follows from it (1.2.3 → 10203).
+val appVersion = "1.1.0"
+val appVersionCode = appVersion.split(".").map { it.toInt() }.let { (major, minor, patch) ->
+    major * 10000 + minor * 100 + patch
+}
+
+// GitHub repository whose releases the app updates from.
+val updateRepository = "Dreamlinerm/Netflix-Prime-Auto-Skip"
+
 android {
     namespace = "dev.krebber.streamingenhanced"
     compileSdk = 35
@@ -24,15 +42,37 @@ android {
         applicationId = "dev.krebber.streamingenhanced"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = appVersionCode
+        versionName = appVersion
 
         buildConfigField("String", "TMDB_TOKEN", "\"${envValue("TMDB_TOKEN")}\"")
         buildConfigField("String", "MAL_CLIENT_ID", "\"${envValue("MAL_CLIENT_ID")}\"")
+        // Debug builds can read releases from elsewhere to test updates: -PupdateFeedUrl=…
+        val updateFeedUrl = (findProperty("updateFeedUrl") as String?)
+            ?: "https://api.github.com/repos/$updateRepository/releases?per_page=30"
+        buildConfigField("String", "UPDATE_FEED_URL", "\"$updateFeedUrl\"")
+    }
+
+    signingConfigs {
+        create("release") {
+            // Relative paths start at android-app/.
+            keystoreValue("ANDROID_KEYSTORE_FILE")?.let { storeFile = rootProject.file(it) }
+            storePassword = keystoreValue("ANDROID_KEYSTORE_PASSWORD")
+            keyAlias = keystoreValue("ANDROID_KEY_ALIAS")
+            keyPassword = keystoreValue("ANDROID_KEY_PASSWORD")
+        }
     }
 
     buildTypes {
+        debug {
+            // Debug builds are signed with another key and cannot install releases: they only
+            // look for updates when testing with -PupdateFeedUrl.
+            buildConfigField("boolean", "UPDATE_CHECKS", hasProperty("updateFeedUrl").toString())
+        }
         release {
+            buildConfigField("boolean", "UPDATE_CHECKS", "true")
+            // Without the key, the release APK is left unsigned.
+            if (keystoreValue("ANDROID_KEYSTORE_FILE") != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

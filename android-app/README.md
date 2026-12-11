@@ -24,6 +24,30 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Debug builds enable WebView debugging: open `chrome://inspect` in Chrome, or forward the `webview_devtools_remote_<pid>` socket with `adb forward`.
 
+## Updates
+
+Release builds look for updates once a day, in the GitHub releases of this repository tagged `android-v<version>` (`AppUpdater.kt`). A newer one shows an "Update to …" button on the home screen. The app downloads the APK over https from GitHub only, checks the SHA-256 that GitHub lists for it, and hands it to the package installer. The first time, Android asks to allow installing apps from Streaming Enhanced. Android installs an update only if it is signed with the same key as the installed app, so every release must use the same key.
+
+Debug builds are signed with your local debug key and do not look for updates, unless you test the updater: build with `-PupdateFeedUrl=http://10.0.2.2:<port>/releases.json` and serve a file in the format of the [GitHub API](https://docs.github.com/en/rest/releases/releases#list-releases) from your computer. Debug builds allow plain http to `10.0.2.2` (the emulator's host) for this.
+
+## Releasing
+
+Once, create the release key and keep it safe. Losing it means installed apps cannot be updated anymore; users would have to uninstall and lose their settings.
+
+```sh
+keytool -genkeypair -v -keystore streaming-enhanced-release.jks -alias streaming-enhanced -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Then add these repository secrets (Settings → Secrets and variables → Actions): `ANDROID_KEYSTORE_BASE64` (the `.jks` file in base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `TMDB_TOKEN` and `MAL_CLIENT_ID`.
+
+For each release:
+
+1. Raise `appVersion` in `app/build.gradle.kts` (the version code follows from it) and commit.
+2. Tag the commit and push the tag: `git tag android-v1.1.1 && git push origin android-v1.1.1`.
+3. The "Android release" workflow builds the signed APK and creates the release with `StreamingEnhanced-<version>.apk`. It is not marked as the latest release, which stays the extension's.
+
+To build a signed APK locally, put the same values in `android-app/keystore.properties` (ignored by git) as `ANDROID_KEYSTORE_FILE` (relative to `android-app/`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`, and run `./gradlew assembleRelease`.
+
 ## Limits
 
 - The sites get the desktop Chrome user agent for Windows. With Linux instead, Prime Video plays at most 480p. Video quality depends on the device's Widevine level in the WebView, which is often lower than in the official apps.

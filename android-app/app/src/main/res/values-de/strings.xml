@@ -10,4 +10,8 @@
     <string name="pick_site_description">Konten funktionieren oft nur auf der Seite ihres Landes. Du kannst das später in den Einstellungen ändern.</string>
     <string name="load_error">Die Seite konnte nicht geladen werden</string>
     <string name="ssl_error">Die Verbindung zu %1$s ist nicht sicher. Prüfe, ob Datum und Uhrzeit des Geräts stimmen.</string>
+    <string name="update_available">Auf %1$s aktualisieren</string>
+    <string name="update_downloading">Update wird geladen… %1$d %%</string>
+    <string name="update_installing">Update wird installiert…</string>
+    <string name="update_failed">Update fehlgeschlagen, erneut versuchen</string>
 </resources>
