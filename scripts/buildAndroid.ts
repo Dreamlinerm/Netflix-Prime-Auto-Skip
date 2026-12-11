@@ -17,7 +17,6 @@ const outDir = path.join(root, "android-app/app/src/main/assets/extension")
 // with the default run_at "document_idle". The app injects them at document start.
 const entries: Record<string, string> = {
 	amazon: "src/content-script/amazon.ts",
-	netflix: "src/content-script/netflix.ts",
 	disney: "src/content-script/disney.ts",
 	crunchyroll: "src/content-script/crunchyroll.ts",
 	max: "src/content-script/max.ts",
@@ -25,8 +24,9 @@ const entries: Record<string, string> = {
 	"tv-navigation": "src/android/tv-navigation.ts",
 }
 
-// Settings groups shown in the app, in this order.
-const settingsGroups = ["Amazon", "Netflix", "Disney", "Crunchyroll", "HBO", "Paramount", "Video"] as const
+// Settings groups shown in the app, in this order. Netflix is left out: its servers reject
+// the WebView's Widevine, so its videos do not play in the app.
+const settingsGroups = ["Amazon", "Disney", "Crunchyroll", "HBO", "Paramount", "Video"] as const
 
 async function buildEntry(name: string, entry: string) {
 	await build({

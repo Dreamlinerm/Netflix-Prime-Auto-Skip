@@ -30,15 +30,6 @@ data class StreamingService(
                 color = 0xFF00A8E1,
             ),
             StreamingService(
-                id = "netflix",
-                name = "Netflix",
-                settingsGroup = "Netflix",
-                script = "netflix.js",
-                hosts = listOf("netflix.com", "netflix.ca", "netflix.com.au"),
-                startUrl = "https://www.netflix.com/browse",
-                color = 0xFFE50914,
-            ),
-            StreamingService(
                 id = "disney",
                 name = "Disney+",
                 settingsGroup = "Disney",

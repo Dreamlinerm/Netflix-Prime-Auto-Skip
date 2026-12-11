@@ -168,7 +168,7 @@ private fun HomeScreen(storage: ExtensionStorage, resumes: Int, onOpen: (Streami
 @Composable
 private fun statisticsText(storage: ExtensionStorage, resumes: Int): String {
     val statistics = storage.settings().also { resumes }.optJSONObject("Statistics")
-    val adSeconds = listOf("AmazonAdTimeSkipped", "NetflixAdTimeSkipped", "DisneyAdTimeSkipped", "ParamountAdTimeSkipped")
+    val adSeconds = listOf("AmazonAdTimeSkipped", "DisneyAdTimeSkipped", "ParamountAdTimeSkipped")
         .sumOf { statistics?.optDouble(it, 0.0) ?: 0.0 }
     val segments = statistics?.optInt("SegmentsSkipped", 0) ?: 0
     return stringResource(R.string.statistics, (adSeconds / 60).roundToInt(), segments)

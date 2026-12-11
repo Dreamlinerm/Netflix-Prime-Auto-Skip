@@ -104,12 +104,20 @@ class BrowserActivity : ComponentActivity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val scheme = request.url.scheme
+                // Some sites redirect to http:// (Disney+ to http://www.disneyplus.com/home),
+                // which the app does not load. Browsers upgrade those, so do the same.
+                if (scheme == "http" && request.isForMainFrame) {
+                    view.loadUrl(request.url.buildUpon().scheme("https").build().toString())
+                    return true
+                }
                 // Links to apps (intent:, market:, …) would leave the app.
-                return scheme != "https" && scheme != "http"
+                return scheme != "https"
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-                if (request.isForMainFrame) showError("${error.description} (${error.errorCode})")
+                if (!request.isForMainFrame) return
+                Log.w(TAG, "Could not load ${request.url}: ${error.description}")
+                showError("${error.description} (${error.errorCode})")
             }
 
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {

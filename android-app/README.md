@@ -26,5 +26,7 @@ Debug builds enable WebView debugging: open `chrome://inspect` in Chrome, or for
 
 ## Limits
 
-- The sites get the desktop Chrome user agent. Video quality depends on the device's Widevine level in the WebView, which is often lower than in the official apps.
+- The sites get the desktop Chrome user agent for Windows. With Linux instead, Prime Video plays at most 480p. Video quality depends on the device's Widevine level in the WebView, which is often lower than in the official apps.
+- Netflix is not supported. Its player uses Widevine for its own key exchange, and Netflix's servers reject Android's Widevine for the web player (error M7111-1957-205064, "Invalid device state for renewal"). Tested with the Windows user agent and with a consistent Linux identity (user agent, client hints and `navigator.platform`).
+- Some sites redirect to `http://` (Disney+). The app loads those over `https://` and never loads unencrypted pages.
 - Prime Video accounts from amazon.com, .de, .co.uk and .co.jp only work on their own site. Choose it under Settings → App.
