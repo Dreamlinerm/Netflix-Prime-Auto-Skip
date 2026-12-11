@@ -8,7 +8,7 @@
     "dev": "vite",
     "prebuild": "npm run generate:sitemap",
     "build": "tsc -b && vite build",
-    "postbuild": "node --experimental-strip-types scripts/prerender.ts",
+    "postbuild": "vite build --ssr src/entry-server.tsx --outDir dist-ssr && node --experimental-strip-types scripts/prerender.ts",
     "generate:sitemap": "node --experimental-strip-types scripts/generate-sitemap.ts",
     "lint": "eslint .",
     "preview": "vite preview",

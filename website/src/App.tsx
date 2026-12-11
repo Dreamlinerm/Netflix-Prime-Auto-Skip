@@ -18,39 +18,43 @@ function StatisticsLoading() {
   return <p role="status">{t("statistics.loading")}</p>;
 }
 
+/** The routes, shared by the browser and scripts/prerender.ts. */
+export function AppRoutes() {
+  return (
+    <Routes>
+      {LANGUAGES.map(({ code }) => (
+        <Route
+          key={code}
+          path={languagePrefix(code) || "/"}
+          element={<StreamingLayout language={code} />}
+        >
+          <Route index element={<StreamingHomePage />} />
+          <Route
+            path={STREAMING_ROUTE_PATHS.install}
+            element={<InstallPage />}
+          />
+          <Route path={STREAMING_ROUTE_PATHS.help} element={<HelpPage />} />
+          <Route path={STREAMING_ROUTE_PATHS.faq} element={<FaqPage />} />
+          <Route
+            path={STREAMING_ROUTE_PATHS.statistics}
+            element={
+              <Suspense fallback={<StatisticsLoading />}>
+                <StatisticsPage />
+              </Suspense>
+            }
+          />
+          <Route path={STREAMING_ROUTE_PATHS.donate} element={<DonatePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      ))}
+    </Routes>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        {LANGUAGES.map(({ code }) => (
-          <Route
-            key={code}
-            path={languagePrefix(code) || "/"}
-            element={<StreamingLayout language={code} />}
-          >
-            <Route index element={<StreamingHomePage />} />
-            <Route
-              path={STREAMING_ROUTE_PATHS.install}
-              element={<InstallPage />}
-            />
-            <Route path={STREAMING_ROUTE_PATHS.help} element={<HelpPage />} />
-            <Route path={STREAMING_ROUTE_PATHS.faq} element={<FaqPage />} />
-            <Route
-              path={STREAMING_ROUTE_PATHS.statistics}
-              element={
-                <Suspense fallback={<StatisticsLoading />}>
-                  <StatisticsPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path={STREAMING_ROUTE_PATHS.donate}
-              element={<DonatePage />}
-            />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        ))}
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

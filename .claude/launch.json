@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "website", "run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "website-build",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--prefix", "website", "wrangler", "dev", "--cwd", "website", "--port", "8787"],
+      "port": 8787
     }
   ]
 }

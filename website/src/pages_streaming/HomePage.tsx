@@ -21,6 +21,7 @@ import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLocale } from "@/i18n/locale";
+import { useClientValue } from "@/useClientValue";
 
 const features = [
   { key: "ads", Icon: BlockRoundedIcon },
@@ -69,7 +70,8 @@ const card =
 
 function InstallButton() {
   const { t, localePath } = useLocale();
-  const [store] = useState(() => detectStore());
+  // The pre-rendered page links to the install page for every browser.
+  const store = useClientValue(detectStore);
   const className =
     "streaming-button min-h-12 bg-[var(--color-accent)] px-6 py-3 text-[1.05rem] tracking-[0.08em] hover:bg-[var(--color-accent-hover)]";
 

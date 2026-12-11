@@ -19,6 +19,11 @@ export default defineConfig({
   define: {
     __EXTENSION_VERSION__: JSON.stringify(extensionVersion),
   },
+  // The server build (scripts/prerender.ts) bundles the packages, so Node
+  // doesn't have to resolve their imports.
+  ssr: {
+    noExternal: true,
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

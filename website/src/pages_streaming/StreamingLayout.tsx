@@ -18,6 +18,7 @@ import {
 } from "@/i18n/languages";
 import { LocaleContext, useLocale } from "@/i18n/locale";
 import { pageHead, streamingPages } from "@/pages_streaming/pageMeta";
+import { useClientValue } from "@/useClientValue";
 import "@/pages_streaming/HomePage.css";
 
 const LANGUAGE_STORAGE_KEY = "streaming-language";
@@ -42,6 +43,11 @@ function storeLanguage(language: LanguageCode) {
   }
 }
 
+/** Language the visitor chose before, or else their browser's language. */
+function preferredLanguage() {
+  return storedLanguage() ?? matchLanguage(navigator.languages ?? []);
+}
+
 /** Path of the page without the language prefix, e.g. "/install". */
 function pagePath(pathname: string, language: LanguageCode) {
   const path = pathname.slice(languagePrefix(language).length);
@@ -51,6 +57,9 @@ function pagePath(pathname: string, language: LanguageCode) {
 function StreamingLayout({ language }: { language: LanguageCode }) {
   const { pathname, search, hash } = useLocation();
   const currentPath = pagePath(pathname, language);
+  // Not known when pages are pre-rendered: the redirect below happens right
+  // after the page hydrates.
+  const preferred = useClientValue(preferredLanguage);
 
   if (language === DEFAULT_LANGUAGE) {
     // "/en/install" asks for English: remember it, then drop the prefix,
@@ -62,8 +71,6 @@ function StreamingLayout({ language }: { language: LanguageCode }) {
     }
 
     // English pages have no prefix: send first-time visitors to their language.
-    const preferred =
-      storedLanguage() ?? matchLanguage(navigator.languages ?? []);
     if (preferred && preferred !== DEFAULT_LANGUAGE) {
       const target = currentPath === "/" ? "" : currentPath;
       return (

@@ -1,8 +1,9 @@
-// Writes one HTML file per page and language into dist, with the title,
-// description, canonical URL and link preview tags already in the head. Link
-// previews (Discord, WhatsApp, X, ...) don't run JavaScript, so without this
-// they only see the shared index.html. The body stays empty: the app renders
-// it as before.
+// Writes one HTML file per page and language into dist, with the rendered
+// page in the body and the title, description, canonical URL and link preview
+// tags in the head. Search engines and link previews (Discord, WhatsApp,
+// X, ...) then see the page without running JavaScript; the browser hydrates
+// it (src/main.tsx). The page is rendered by dist-ssr/entry-server.js, the
+// server build of src/entry-server.tsx (`npm run build` makes both).
 //
 // Files (the Cloudflare Worker assets serve /install from install.html and
 // /de/ from de/index.html):
@@ -20,9 +21,14 @@ import { fileURLToPath } from "node:url";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGES,
+  languagePrefix,
   type LanguageCode,
 } from "../src/i18n/languages.ts";
 import { pageHead, streamingPages } from "../src/pages_streaming/pageMeta.ts";
+
+const { render } = (await import(
+  new URL("../dist-ssr/entry-server.js", import.meta.url).href
+)) as { render: (url: string) => Promise<string> };
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = resolve(root, "dist");
@@ -53,7 +59,8 @@ function escapeHtml(value: string) {
 
 function replaceOnce(html: string, search: RegExp, replacement: string) {
   if (!search.test(html)) throw new Error(`index.html has no ${search}`);
-  return html.replace(search, replacement);
+  // A function, so "$" in the replacement isn't read as a pattern.
+  return html.replace(search, () => replacement);
 }
 
 function outputFile(language: LanguageCode, path: string) {
@@ -93,6 +100,12 @@ for (const { code } of LANGUAGES) {
       html,
       /<title>[^<]*<\/title>/,
       `<title>${escapeHtml(title)}</title>\n${head}`,
+    );
+    const url = `${languagePrefix(code)}${page.path === "/" ? "/" : page.path}`;
+    html = replaceOnce(
+      html,
+      /<div id="root"><\/div>/,
+      `<div id="root">${await render(url)}</div>`,
     );
 
     const file = resolve(dist, outputFile(code, page.path));

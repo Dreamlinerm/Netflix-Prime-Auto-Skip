@@ -22,9 +22,12 @@ to `main` that changes this folder:
 
 ## Pages and languages
 
-`scripts/prerender.ts` writes the title, description, canonical URL and link
-preview tags of every page into static HTML files (`src/pages_streaming/pageMeta.ts`),
-because link previews don't run JavaScript. The languages are the same as the
+`scripts/prerender.ts` writes every page into static HTML files: the rendered
+page (`src/entry-server.tsx`) and its title, description, canonical URL and link
+preview tags (`src/pages_streaming/pageMeta.ts`), because search engines and link
+previews may not run JavaScript. The browser hydrates the page (`src/main.tsx`).
+Values only the browser knows, such as the user agent, come from `useClientValue`,
+so the first render matches the HTML. The languages are the same as the
 extension's (`src/i18n/languages.ts`); their texts are in `src/i18n/locales`.
 
 ## Sitemap
