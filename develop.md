@@ -54,6 +54,12 @@ TMDB_TOKEN=...
 - `web-ext sign --channel listed --api-key $env:AMO_JWT_ISSUER --api-secret $env:AMO_JWT_SECRET` sign the extension for release.
 - `web-ext sign --channel unlisted --api-key %AMO_JWT_ISSUER% --api-secret %AMO_JWT_SECRET%` sign the extension for unlisted release.
 
+### Releasing
+
+1. Raise `version` in `package.json` and add a `# <version>` section to `CHANGELOG.md`, then commit.
+2. Tag the commit and push the tag: `git tag v1.1.114 && git push origin v1.1.114`.
+3. The "Extension release" workflow (`.github/workflows/extension-release.yml`) runs the tests, builds `chrome-<version>.zip` and `firefox-<version>.zip` and creates the release with the changelog section as notes. It needs the repository secrets `TMDB_TOKEN` and `MAL_CLIENT_ID`.
+
 ### Firefox review:
 
 Firefox reviewers install instructions:

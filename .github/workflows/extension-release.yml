@@ -1,0 +1,71 @@
+# Builds the Chrome and Firefox extension and publishes them as the latest GitHub release,
+# with the version's section of CHANGELOG.md as release notes.
+# Start it by pushing a tag v<version> (like android-v<version> for the app) that matches "version" in package.json. See develop.md, "Releasing".
+name: Extension release
+
+on:
+  push:
+    tags: ["v[0-9]*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          package_version=$(node -p 'require("./package.json").version')
+          if [ "$version" != "$package_version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $package_version in package.json"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Read the changelog
+        # The lines below "# <version>" up to the next heading
+        run: |
+          awk -v heading="# $VERSION" '
+            $0 == heading { found = 1; next }
+            found && /^# / { exit }
+            found { print }
+          ' CHANGELOG.md | sed '/./,$!d' > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no entries under \"# $VERSION\""
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/notes.md"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+
+      - name: Write the API keys
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+        run: printf 'TMDB_TOKEN=%s\nMAL_CLIENT_ID=%s\n' "$TMDB_TOKEN" "$MAL_CLIENT_ID" > .env
+
+      - name: Test
+        run: npx vitest run
+
+      - name: Build
+        # Each build also writes dist/<browser>-<version>.zip
+        run: |
+          npm run build:chrome
+          npm run build:firefox
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/chrome-$VERSION.zip" "dist/firefox-$VERSION.zip" \
+            --title "Browser extension $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --latest
