@@ -88,7 +88,7 @@
   "showRatingSwitch": "TMDB 評級：",
   "showRatingDescription": "為每部電影和連續劇添加 TMDB 評級",
   "releaseCalendarSwitch": "新增發布日曆選項：",
-  "releaseCalendarDescription": "新增「僅顯示監視清單」過濾器並將即將發布的監視清單版本儲存到日曆中",
+  "releaseCalendarDescription": "在不同瀏覽器間記住日曆的篩選、監視清單和時間格式設定，並將即將發布的監視清單內容儲存到日曆中",
   "epilepsySwitch": "癲癇選項",
   "epilepsyDescription": "跳過廣告時使螢幕變暗",
   "userAgentSwitch": "切換到桌面網站",

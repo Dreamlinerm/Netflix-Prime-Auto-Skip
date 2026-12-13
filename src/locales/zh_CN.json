@@ -66,7 +66,7 @@
   "showRatingSwitch": "TMDB Rating：",
   "showRatingDescription": "为每部电影和剧集添加 TMDB 评级",
   "releaseCalendarSwitch": "添加发布日历选项：",
-  "releaseCalendarDescription": "添加“仅显示关注列表”筛选器，并将关注列表中的即将播出内容保存到日历。",
+  "releaseCalendarDescription": "在不同浏览器间记住日历的筛选、关注列表和时间格式设置，并将关注列表中的即将播出内容保存到日历。",
   "epilepsySwitch": "癫痫选项",
   "epilepsyDescription": "跳过广告时使屏幕变暗",
   "userAgentSwitch": "切换到桌面网站",

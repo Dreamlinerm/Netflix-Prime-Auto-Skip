@@ -66,7 +66,7 @@
   "showRatingSwitch": "Ocena TMDB:",
   "showRatingDescription": "Dodawanie oceny TMDB do każdego filmu i serialu",
   "releaseCalendarSwitch": "Dodaj opcje kalendarza wydań:",
-  "releaseCalendarDescription": "Dodaje filtr „Pokaż tylko listę obserwowanych” i zapisuje nadchodzące premiery z tej listy w kalendarzu.",
+  "releaseCalendarDescription": "Zapamiętuje między przeglądarkami filtr, listę obserwowanych i format godziny kalendarza oraz zapisuje w nim nadchodzące premiery z tej listy.",
   "epilepsySwitch": "Opcja padaczki",
   "epilepsyDescription": "Przyciemnianie ekranu podczas pomijania reklam",
   "userAgentSwitch": "Przełączanie na witryny stacjonarne",

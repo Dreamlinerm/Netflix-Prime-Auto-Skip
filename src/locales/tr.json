@@ -66,7 +66,7 @@
   "showRatingSwitch": "TMDB Değerlendirmesi:",
   "showRatingDescription": "Her film ve diziye TMDB derecelendirmesinin eklenmesi",
   "releaseCalendarSwitch": "Yayın Takvimi seçenekleri ekleyin:",
-  "releaseCalendarDescription": "'Yalnızca izleme listesini göster' filtresini ekler ve listedeki yaklaşan yayınları takvime kaydeder.",
+  "releaseCalendarDescription": "Takvimin filtre, izleme listesi ve saat biçimi ayarlarını tarayıcılar arasında hatırlar ve listedeki yaklaşan yayınları takvime kaydeder.",
   "epilepsySwitch": "Epilepsi seçeneği",
   "epilepsyDescription": "Reklamı atlarken ekranı karartın",
   "userAgentSwitch": "Masaüstü web sitelerine geçiş yapın",

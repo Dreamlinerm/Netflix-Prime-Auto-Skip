@@ -498,11 +498,10 @@ async function startdoubleClick() {
 // #region Release Calendar
 // Save queued shows with their series links and weekday/airtime. Restore saved shows only for upcoming slots;
 // prune past airtimes and keep a prior-day entry only while its title is still listed in Crunchyroll's calendar.
-// The watchlist-only filter leaves premieres visible, and restored tiles follow Crunchyroll's layout and time format.
+// Restored tiles follow Crunchyroll's layout and time format.
 
 export const getEpisodeRegex = /(\d+)(?!.*\d)/
 
-const calendarHiddenClass = "streaming-enhanced-calendar-hidden"
 const savedCalendarAttribute = "data-enhanced-saved-calendar"
 
 function normalizeCalendarText(value: string, locale: string) {
@@ -595,11 +594,6 @@ export function formatCalendarReleaseTime(time: string, locale: string, use24Hou
 	const options: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" }
 	if (use24Hour !== undefined) options.hourCycle = use24Hour ? "h23" : "h12"
 	return new Date(time).toLocaleTimeString(locale, options)
-}
-
-export function shouldHideCalendarRelease(card: ParentNode, filterQueued: boolean) {
-	const isPremiere = card.querySelector('[data-t="premiere-tag"]') !== null
-	return filterQueued && !isCalendarReleaseQueued(card) && !isPremiere
 }
 
 function getCalendarItemKey(item: CrunchyList[number]) {
@@ -801,8 +795,7 @@ export function updateSavedCalendarCellTime(cell: ParentNode, time: string, loca
 
 function syncSavedCalendar(columns: HTMLElement[], locale: string) {
 	const currentDate = new Date()
-	const use24Hour =
-		document.querySelector<HTMLInputElement>('input[name="release-calendar-time-format"]')?.checked ?? false
+	const use24Hour = document.querySelector<HTMLInputElement>(timeFormatToggleSelector)?.checked ?? false
 	const { items: liveItems, shownTitles } = getCalendarItemsFromPage(columns, locale)
 	const savedItems = addSeriesBanners(
 		mergeCalendarItems(toRaw(crunchyList.value), liveItems, shownTitles, columns, locale, currentDate),
@@ -810,7 +803,6 @@ function syncSavedCalendar(columns: HTMLElement[], locale: string) {
 	)
 	if (JSON.stringify(toRaw(crunchyList.value)) !== JSON.stringify(savedItems)) crunchyList.value = savedItems
 
-	document.querySelectorAll('[data-t="day-empty-message"]').forEach((message) => message.remove())
 	const tilesToDisplay = new Map(
 		savedItems
 			.filter((item) => shouldDisplaySavedCalendarItem(item, shownTitles, columns, locale, currentDate))
@@ -839,29 +831,13 @@ function syncSavedCalendar(columns: HTMLElement[], locale: string) {
 	})
 }
 
-function applyQueuedCalendarFilter() {
-	const filter = document.querySelector<HTMLInputElement>("#enhanced-filter-queued")
-	if (filter && filter.checked !== settings.value.Crunchyroll.filterQueued) {
-		filter.checked = settings.value.Crunchyroll.filterQueued
-	}
-	document
-		.querySelectorAll<HTMLElement>('[data-t="release-calendar-card"]:not([data-enhanced-saved-calendar])')
-		.forEach((card) => {
-			const cell = card.closest<HTMLElement>('[data-t="release-cell"]') ?? card
-			const shouldHide = shouldHideCalendarRelease(card, settings.value.Crunchyroll.filterQueued)
-			if (cell.classList.contains(calendarHiddenClass) !== shouldHide) {
-				cell.classList.toggle(calendarHiddenClass, shouldHide)
-			}
-		})
-}
-
 function addCalendarStyles() {
 	if (document.getElementById("enhanced-crunchyroll-calendar-style")) return
 	const style = document.createElement("style")
 	style.id = "enhanced-crunchyroll-calendar-style"
 	style.textContent = `
-		.${calendarHiddenClass} { display: none !important; }
-		.enhanced-calendar-filter { display: inline-flex; align-items: center; gap: 0.5rem; }
+		/* hide instead of removing: React still owns the empty-day message */
+		.day-body:has([${savedCalendarAttribute}]) [data-t="day-empty-message"] { display: none; }
 		[${calendarProgressAttribute}] { position: relative; }
 		[${calendarProgressAttribute}]::after {
 			content: ""; position: absolute; left: 0; bottom: 0; height: 4px; z-index: 2;
@@ -878,25 +854,116 @@ function addCalendarStyles() {
 	document.head.appendChild(style)
 }
 
-function addQueuedCalendarFilter() {
-	const titleGroup = document.querySelector<HTMLElement>(".title-group")
-	if (!titleGroup || titleGroup.querySelector("#enhanced-filter-queued")) return
-	const label = document.createElement("label")
-	label.className = "enhanced-calendar-filter"
-	label.htmlFor = "enhanced-filter-queued"
-	const input = document.createElement("input")
-	input.id = "enhanced-filter-queued"
-	input.type = "checkbox"
-	input.checked = settings.value.Crunchyroll.filterQueued
-	input.addEventListener("change", () => {
-		settings.value.Crunchyroll.filterQueued = input.checked
-		applyQueuedCalendarFilter()
-	})
-	const text = document.createElement("span")
-	text.textContent = "Show watchlist only"
-	label.append(input, text)
-	titleGroup.appendChild(label)
+// #region Calendar buttons
+// Crunchyroll keeps the audio filter and time format only in this browser's localStorage and resets the
+// watchlist toggle on every visit. Save all three in the synced settings and restore them once per visit.
+type CalendarButtons = settingsType["General"]["Crunchyroll_calendarButtons"]
+const audioFilterStorageKey = "RELEASE_CALENDAR_AUDIO_FILTER"
+const watchlistToggleSelector = 'input[name="release-calendar-watchlist-filter"]'
+const timeFormatToggleSelector = 'input[name="release-calendar-time-format"]'
+const audioFilterTriggerSelector = '.erc-language-filtering [role="button"]'
+let calendarButtonsState: "pending" | "restoring" | "done" = "pending"
+// last state seen on this page: save only changes made here, so a calendar open in another browser is not overwritten
+let lastCalendarButtons: string | undefined
+
+// "" means no audio filter
+export function getCalendarAudioFilter(storage: Pick<Storage, "getItem"> = localStorage) {
+	try {
+		const value: unknown = JSON.parse(storage.getItem(audioFilterStorageKey) ?? "null")
+		return typeof value === "string" ? value : ""
+	} catch {
+		return ""
+	}
 }
+
+export function getCalendarButtons(root: ParentNode, audio: string, saved: CalendarButtons): CalendarButtons {
+	// keep the saved value of a toggle that is not shown, e.g. the watchlist toggle while logged out
+	return {
+		saved: true,
+		audio,
+		watchlist: root.querySelector<HTMLInputElement>(watchlistToggleSelector)?.checked ?? saved.watchlist,
+		use24Hour: root.querySelector<HTMLInputElement>(timeFormatToggleSelector)?.checked ?? saved.use24Hour,
+	}
+}
+
+function setCalendarToggle(selector: string, checked: boolean) {
+	const input = document.querySelector<HTMLInputElement>(selector)
+	if (input && input.checked !== checked) input.closest<HTMLElement>('[role="switch"]')?.click()
+}
+
+async function waitForCalendarElement<T extends Element>(selector: string, timeout = 2000) {
+	for (let waited = 0; waited < timeout; waited += 50) {
+		const element = document.querySelector<T>(selector)
+		if (element) return element
+		await new Promise((resolve) => setTimeout(resolve, 50))
+	}
+	return null
+}
+
+async function setCalendarAudioFilter(audio: string) {
+	// the filter button can render after the toggles, and early clicks may not reach React yet
+	for (let attempt = 0; attempt < 5 && getCalendarAudioFilter() !== audio; attempt++) {
+		await trySetCalendarAudioFilter(audio)
+		await new Promise((resolve) => setTimeout(resolve, 300))
+	}
+}
+
+async function trySetCalendarAudioFilter(audio: string) {
+	const trigger = await waitForCalendarElement<HTMLElement>(audioFilterTriggerSelector)
+	if (!trigger) return
+	if (trigger.getAttribute("aria-expanded") !== "true") trigger.click()
+	const actionSelector = audio ? '[data-t="audio-language-filter-apply"]' : '[data-t="audio-language-filter-clear"]'
+	const action = await waitForCalendarElement<HTMLElement>(actionSelector)
+	const option = document.querySelector<HTMLInputElement>(
+		`[data-t="audio-language-filter-option"] input[value="${CSS.escape(audio)}"]`,
+	)
+	if (action && (!audio || option)) {
+		if (option) {
+			option.click()
+			// let React store the selection before applying it
+			await new Promise((resolve) => setTimeout(resolve, 150))
+		}
+		action.click()
+	} else if (trigger.getAttribute("aria-expanded") === "true") {
+		// the saved language is not offered here
+		trigger.click()
+	}
+}
+
+async function restoreCalendarButtons() {
+	calendarButtonsState = "restoring"
+	const saved = settings.value.General.Crunchyroll_calendarButtons
+	try {
+		if (saved.saved) {
+			setCalendarToggle(timeFormatToggleSelector, saved.use24Hour)
+			// missing while logged out
+			if (await waitForCalendarElement(watchlistToggleSelector)) {
+				setCalendarToggle(watchlistToggleSelector, saved.watchlist)
+			}
+			if (getCalendarAudioFilter() !== saved.audio) await setCalendarAudioFilter(saved.audio)
+		}
+	} finally {
+		calendarButtonsState = "done"
+	}
+	saveCalendarButtons()
+}
+
+function saveCalendarButtons() {
+	if (calendarButtonsState !== "done") return
+	const saved = settings.value.General.Crunchyroll_calendarButtons
+	const current = getCalendarButtons(document, getCalendarAudioFilter(), saved)
+	const currentJson = JSON.stringify(current)
+	if (currentJson === lastCalendarButtons) return
+	lastCalendarButtons = currentJson
+	if (JSON.stringify(toRaw(saved)) !== currentJson) settings.value.General.Crunchyroll_calendarButtons = current
+}
+
+function syncCalendarButtons() {
+	if (!document.querySelector(timeFormatToggleSelector)) return
+	if (calendarButtonsState === "pending") void restoreCalendarButtons()
+	else saveCalendarButtons()
+}
+// #endregion
 
 // #region Watched episodes
 // Crunchyroll stores the playhead per audio version, so look up every version of a calendar episode
@@ -1058,12 +1125,18 @@ document.addEventListener("visibilitychange", () => {
 let calendarSyncTimeout: ReturnType<typeof setTimeout> | undefined
 let calendarObserver: MutationObserver | undefined
 function syncReleaseCalendar() {
-	if (!location.pathname.includes("/releasecalendar")) return
+	if (!location.pathname.includes("/releasecalendar")) {
+		// restore again when the user comes back to the calendar
+		if (calendarButtonsState === "done") {
+			calendarButtonsState = "pending"
+			lastCalendarButtons = undefined
+		}
+		return
+	}
 	const columns = Array.from(document.querySelectorAll<HTMLElement>('section[data-t="day-column"]'))
 	if (columns.length === 0) return
 	addCalendarStyles()
-	addQueuedCalendarFilter()
-	applyQueuedCalendarFilter()
+	syncCalendarButtons()
 	markWatchedCalendarEpisodes()
 	syncSavedCalendar(columns, document.documentElement.lang || navigator.language)
 }

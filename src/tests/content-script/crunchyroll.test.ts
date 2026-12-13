@@ -12,7 +12,8 @@ import {
 	updateSavedCalendarCellTime,
 	parseCalendarReleaseTimestamp,
 	shouldDisplaySavedCalendarItem,
-	shouldHideCalendarRelease,
+	getCalendarAudioFilter,
+	getCalendarButtons,
 	shouldBlockPreviewSkip,
 	getCalendarEpisodeId,
 	getCalendarWatchState,
@@ -167,18 +168,27 @@ describe("release calendar", () => {
 		expect(mergeCalendarItems([oldItem], [], new Set(), [], "en")).toEqual([{ href, name: "a", time }])
 	})
 
-	it("keeps premieres visible when filtering to watchlist shows", () => {
-		const premiere = document.createElement("div")
-		premiere.innerHTML = '<div data-t="premiere-tag"></div><button data-t="add-to-watchlist-btn"></button>'
-		expect(shouldHideCalendarRelease(premiere, true)).toBe(false)
+	it("reads Crunchyroll's stored audio filter", () => {
+		const storage = (value: string | null) => ({ getItem: () => value })
+		expect(getCalendarAudioFilter(storage('"ja-JP"'))).toBe("ja-JP")
+		expect(getCalendarAudioFilter(storage("null"))).toBe("")
+		expect(getCalendarAudioFilter(storage(null))).toBe("")
+		expect(getCalendarAudioFilter(storage("{broken"))).toBe("")
+	})
 
-		const regularRelease = document.createElement("div")
-		regularRelease.innerHTML = '<button data-t="add-to-watchlist-btn"></button>'
-		expect(shouldHideCalendarRelease(regularRelease, true)).toBe(true)
+	it("reads the calendar's toggles and keeps the saved value of a missing toggle", () => {
+		const saved = { saved: true, audio: "en-US", watchlist: true, use24Hour: false }
+		const root = document.createElement("div")
+		root.innerHTML = '<input type="checkbox" name="release-calendar-time-format" checked>'
+		expect(getCalendarButtons(root, "ja-JP", saved)).toEqual({
+			saved: true,
+			audio: "ja-JP",
+			watchlist: true,
+			use24Hour: true,
+		})
 
-		const queuedRelease = document.createElement("div")
-		queuedRelease.innerHTML = '<button data-t="remove-from-watchlist-btn"></button>'
-		expect(shouldHideCalendarRelease(queuedRelease, true)).toBe(false)
+		root.innerHTML += '<input type="checkbox" name="release-calendar-watchlist-filter">'
+		expect(getCalendarButtons(root, "", saved)).toEqual({ saved: true, audio: "", watchlist: false, use24Hour: true })
 	})
 
 	it("uses weekday and airtime, not the saved calendar date, to determine upcoming releases", () => {

@@ -33,7 +33,7 @@ Plattformspezifische Funktionen:
 
 - Crunchyroll:
     - Wählt automatisch dein zuletzt verwendetes Profil aus
-    - Veröffentlichungskalender: zeigt nur deine Watchlist, ergänzt kommende Sendezeiten deiner Serien und markiert bereits gesehene Folgen
+    - Veröffentlichungskalender: zeigt die Sendezeiten kommender Folgen, markiert Folgen als gesehen und speichert deine Filtereinstellungen, damit sie automatisch wieder angewendet werden
     - Vergrößert das Video auf das ganze Fenster
 
 Unterstützte Streamingdienste:

@@ -33,7 +33,7 @@ Funciones específicas de cada plataforma:
 
   • Crunchyroll:
       • Selecciona automáticamente tu último perfil utilizado
-      • Calendario de estrenos: muestra solo tu lista, añade los próximos horarios de tus series y marca los episodios que ya has visto
+      • Calendario de estrenos: muestra los horarios de los próximos episodios, marca los episodios como vistos y guarda tus filtros para volver a aplicarlos automáticamente
       • Amplía el vídeo a toda la ventana
 
 Servicios de streaming compatibles:

@@ -66,7 +66,7 @@
   "showRatingSwitch": "TMDB Bewertung:",
   "showRatingDescription": "Zeigt die TMDB Bewertung für jeden Film/Serie an",
   "releaseCalendarSwitch": "Release-Kalender Optionen hinzufügen:",
-  "releaseCalendarDescription": "Ergänzt den Filter „Nur Watchlist anzeigen“ und speichert kommende Watchlist-Veröffentlichungen im Kalender.",
+  "releaseCalendarDescription": "Merkt sich Filter, Watchlist- und Zeitformat-Einstellung des Kalenders browserübergreifend und speichert kommende Watchlist-Veröffentlichungen im Kalender.",
   "epilepsySwitch": "Epilepsy option",
   "epilepsyDescription": "Beim überspringen der Werbung den Bildschirm verdunkeln",
   "userAgentSwitch": "Zu Desktop-Webseiten wechseln",

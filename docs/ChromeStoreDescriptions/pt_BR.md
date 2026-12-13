@@ -33,7 +33,7 @@ Recursos específicos de cada plataforma:
 
   • Crunchyroll:
       • Seleciona automaticamente o último perfil usado
-      • Calendário de lançamentos: mostra só a sua lista, adiciona os próximos horários das suas séries e marca os episódios já assistidos
+      • Calendário de lançamentos: mostra os horários dos próximos episódios, marca episódios como assistidos e salva suas configurações de filtro para aplicá-las de novo automaticamente
       • Amplia o vídeo para a janela inteira
 
 Serviços de streaming compatíveis:

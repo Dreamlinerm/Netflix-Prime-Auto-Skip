@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.1.114
+
+- Crunchyroll: Now saves and reapplies calendar button states and removes obsolete watchlist setting.
+
 # 1.1.113
 
 - Add Store description localization

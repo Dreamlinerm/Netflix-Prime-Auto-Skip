@@ -158,7 +158,7 @@ Platform-specific features:
 
 - Crunchyroll:
     - Automatically selects your last-used profile
-    - Release calendar: shows only your watchlist, adds the upcoming air times of your shows and marks episodes you already watched
+    - Release calendar: shows upcoming episode air times, marks episodes as watched, and saves your filter settings so they are applied again automatically
     - Expands the video to fill the whole window
 
 Supported streaming services:

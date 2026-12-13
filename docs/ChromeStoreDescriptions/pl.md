@@ -33,7 +33,7 @@ Funkcje dla poszczególnych platform:
 
   • Crunchyroll:
       • Automatycznie wybiera ostatnio używany profil
-      • Kalendarz premier: pokazuje tylko twoją listę obserwowanych, dodaje nadchodzące godziny emisji twoich serii i oznacza obejrzane odcinki
+      • Kalendarz premier: pokazuje godziny emisji nadchodzących odcinków, oznacza odcinki jako obejrzane i zapisuje ustawienia filtrów, aby automatycznie je ponownie zastosować
       • Powiększa wideo na całe okno
 
 Obsługiwane serwisy streamingowe:

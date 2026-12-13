@@ -43,7 +43,6 @@ export type settingsType = {
 		releaseCalendar: boolean
 		profile: boolean
 		bigPlayer: boolean
-		filterQueued: boolean
 		showRating: boolean
 	}
 	HBO: {
@@ -89,6 +88,8 @@ export type settingsType = {
 		GCdate: string
 		MALGCdate: string
 		Crunchyroll_skipTimeout: number
+		// state of the release calendar's own filter, watchlist and time format buttons; saved: false until first seen
+		Crunchyroll_calendarButtons: { saved: boolean; audio: string; watchlist: boolean; use24Hour: boolean }
 		RatingThresholds: Array<{ color: string; value: number }>
 	}
 }
@@ -145,7 +146,6 @@ export const defaultSettings = {
 		releaseCalendar: true,
 		profile: true,
 		bigPlayer: true,
-		filterQueued: true,
 		showRating: true,
 	},
 	HBO: {
@@ -191,6 +191,7 @@ export const defaultSettings = {
 		GCdate: "2024-01-01",
 		MALGCdate: "2024-01-01",
 		Crunchyroll_skipTimeout: 0,
+		Crunchyroll_calendarButtons: { saved: false, audio: "", watchlist: false, use24Hour: false },
 		RatingThresholds: [
 			{ color: RatingColors.Red, value: 5.5 },
 			{ color: RatingColors.Yellow, value: 7 },

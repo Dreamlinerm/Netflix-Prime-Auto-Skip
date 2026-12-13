@@ -33,7 +33,7 @@ Funzionalità specifiche per piattaforma:
 
 - Crunchyroll:
     - Seleziona automaticamente l'ultimo profilo utilizzato
-    - Calendario delle uscite: mostra solo la tua watchlist, aggiunge i prossimi orari delle tue serie e segna gli episodi già visti
+    - Calendario delle uscite: mostra gli orari dei prossimi episodi, segna gli episodi come visti e salva i tuoi filtri per applicarli di nuovo automaticamente
     - Ingrandisce il video a tutta la finestra
 
 Servizi di streaming supportati:

@@ -33,7 +33,7 @@ Platforma özel özellikler:
 
 - Crunchyroll:
     - Son kullandığınız profili otomatik olarak seçer
-    - Yayın takvimi: yalnızca izleme listenizi gösterir, dizilerinizin yaklaşan yayın saatlerini ekler ve izlediğiniz bölümleri işaretler
+    - Yayın takvimi: yaklaşan bölümlerin yayın saatlerini gösterir, bölümleri izlendi olarak işaretler ve filtre ayarlarınızı kaydederek otomatik olarak yeniden uygular
     - Videoyu tüm pencereye genişletir
 
 Desteklenen yayın hizmetleri:

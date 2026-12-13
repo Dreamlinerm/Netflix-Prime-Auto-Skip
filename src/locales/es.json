@@ -66,7 +66,7 @@
   "showRatingSwitch": "Clasificación TMDB:",
   "showRatingDescription": "Añadir la clasificación TMDB a todas las películas y series",
   "releaseCalendarSwitch": "Añadir opciones de calendario de estrenos:",
-  "releaseCalendarDescription": "Añade el filtro «Mostrar solo la lista de seguimiento» y guarda los próximos estrenos de esa lista en el calendario.",
+  "releaseCalendarDescription": "Recuerda en todos los navegadores el filtro, la lista de seguimiento y el formato de hora del calendario, y guarda en él los próximos estrenos de esa lista.",
   "epilepsySwitch": "Modo epilepsia:",
   "epilepsyDescription": "Oscurecer la pantalla al omitir un anuncio",
   "userAgentSwitch": "Cambiar a sitio web de escritorio:",

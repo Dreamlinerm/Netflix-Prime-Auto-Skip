@@ -68,7 +68,7 @@
   "showRatingSwitch": "Notation TMDB :",
   "showRatingDescription": "Ajouter la note TMDB à chaque film et série",
   "releaseCalendarSwitch": "Ajouter des options de calendrier de diffusion :",
-  "releaseCalendarDescription": "Ajoute le filtre « Afficher uniquement la liste de suivi » et enregistre dans le calendrier les prochaines sorties de cette liste.",
+  "releaseCalendarDescription": "Mémorise d'un navigateur à l'autre le filtre, la liste de suivi et le format horaire du calendrier, et y enregistre les prochaines sorties de cette liste.",
   "epilepsySwitch": "Option épilepsie",
   "epilepsyDescription": "Assombrir l'écran lorsque l'on saute la publicité",
   "userAgentSwitch": "Passer à des sites web de bureau",

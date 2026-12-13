@@ -33,7 +33,7 @@ Fonctionnalités par plateforme :
 
 - Crunchyroll :
     - Sélectionne automatiquement votre dernier profil utilisé
-    - Calendrier des sorties : affiche uniquement votre liste, ajoute les prochaines heures de diffusion de vos séries et marque les épisodes déjà vus
+    - Calendrier des sorties : affiche les heures de diffusion des prochains épisodes, marque les épisodes comme vus et enregistre vos filtres pour les réappliquer automatiquement
     - Agrandit la vidéo à toute la fenêtre
 
 Services de streaming pris en charge :
