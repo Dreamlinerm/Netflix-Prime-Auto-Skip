@@ -36,14 +36,11 @@
       • 發行日曆：顯示即將播出集數的播出時間、將集數標示為已看，並儲存你的篩選設定以便自動再次套用
       • 將影片放大至填滿整個視窗
 
-支援的串流平台：
+  • HBO Max:
+      • 無
 
-  • Netflix
-  • Prime Video
-  • Disney+（Hotstar、STAR+）
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
+  • Paramount+:
+      • 無
 
 在 Android 上，擴充功能可在 Firefox（桌面版模式）中用於 Netflix 以外的所有平台。
 

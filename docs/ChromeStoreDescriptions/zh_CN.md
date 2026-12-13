@@ -36,14 +36,11 @@
       • 发布日历：显示即将播出剧集的播出时间，将剧集标记为已看，并保存你的筛选设置以便自动再次应用
       • 将视频放大到整个窗口
 
-支持的流媒体平台：
+  • HBO Max:
+      • 无
 
-  • Netflix
-  • Prime Video
-  • Disney+ (Hotstar, STAR+)
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
+  • Paramount+:
+      • 无
 
 在 Android 上，扩展可在 Firefox（桌面模式）中用于除 Netflix 以外的所有平台。
 

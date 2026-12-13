@@ -36,14 +36,11 @@
       • リリースカレンダー: 今後のエピソードの配信時間を表示し、視聴済みのエピソードをマークし、フィルター設定を保存して自動的に再適用
       • 動画をウィンドウ全体に拡大
 
-対応ストリーミングサービス:
+  • HBO Max:
+      • なし
 
-  • Netflix
-  • Prime Video
-  • Disney+ (Hotstar, STAR+)
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
+  • Paramount+:
+      • なし
 
 Android では、Netflix 以外のすべてのサービスで Firefox（デスクトップモード）に対応しています。
 

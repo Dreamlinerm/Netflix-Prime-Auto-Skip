@@ -36,14 +36,11 @@ Funzionalità specifiche per piattaforma:
     - Calendario delle uscite: mostra gli orari dei prossimi episodi, segna gli episodi come visti e salva i tuoi filtri per applicarli di nuovo automaticamente
     - Ingrandisce il video a tutta la finestra
 
-Servizi di streaming supportati:
+- HBO Max:
+    - Nessuna
 
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
+- Paramount+:
+    - Nessuna
 
 Su Android, l'estensione funziona in Firefox (modalità desktop) con tutti questi servizi tranne Netflix.
 

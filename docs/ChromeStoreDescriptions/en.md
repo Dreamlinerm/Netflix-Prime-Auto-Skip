@@ -36,14 +36,11 @@ Platform-specific features:
       • Release calendar: shows upcoming episode air times, marks episodes as watched, and saves your filter settings so they are applied again automatically
       • Expands the video to fill the whole window
 
-Supported streaming services:
+  • HBO Max:
+      • None
 
-  • Netflix
-  • Prime Video
-  • Disney+ (Hotstar, STAR+)
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
+  • Paramount+:
+      • None
 
 On Android, the extension works in Firefox (desktop mode) on all of these services except Netflix.
 

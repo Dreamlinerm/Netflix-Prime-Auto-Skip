@@ -36,14 +36,11 @@ Plattformspezifische Funktionen:
     - Veröffentlichungskalender: zeigt die Sendezeiten kommender Folgen, markiert Folgen als gesehen und speichert deine Filtereinstellungen, damit sie automatisch wieder angewendet werden
     - Vergrößert das Video auf das ganze Fenster
 
-Unterstützte Streamingdienste:
+- HBO Max:
+    - Keine
 
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
+- Paramount+:
+    - Keine
 
 Auf Android funktioniert die Erweiterung in Firefox (Desktop-Modus) bei allen diesen Diensten außer Netflix.
 

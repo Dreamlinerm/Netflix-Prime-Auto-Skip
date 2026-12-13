@@ -36,14 +36,11 @@
     - 출시 캘린더: 다음 에피소드 방영 시간 표시, 본 에피소드 표시, 필터 설정을 저장해 자동으로 다시 적용
     - 동영상을 창 전체로 확대
 
-지원 스트리밍 서비스:
+- HBO Max:
+    - 없음
 
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
+- Paramount+:
+    - 없음
 
 Android에서는 Firefox(데스크톱 모드)에서 Netflix를 제외한 모든 서비스를 지원합니다.
 

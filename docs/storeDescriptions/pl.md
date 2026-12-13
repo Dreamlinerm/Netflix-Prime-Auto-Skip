@@ -36,14 +36,11 @@ Funkcje dla poszczególnych platform:
     - Kalendarz premier: pokazuje godziny emisji nadchodzących odcinków, oznacza odcinki jako obejrzane i zapisuje ustawienia filtrów, aby automatycznie je ponownie zastosować
     - Powiększa wideo na całe okno
 
-Obsługiwane serwisy streamingowe:
+- HBO Max:
+    - Brak
 
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
+- Paramount+:
+    - Brak
 
 Na Androidzie rozszerzenie działa w Firefoksie (tryb komputerowy) we wszystkich tych serwisach oprócz Netflixa.
 

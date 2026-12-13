@@ -36,14 +36,11 @@ Funcionalidades específicas de cada plataforma:
       • Calendário de lançamentos: mostra os horários dos próximos episódios, marca episódios como vistos e guarda as suas definições de filtro para as aplicar novamente de forma automática
       • Amplia o vídeo para toda a janela
 
-Serviços de streaming suportados:
+  • HBO Max:
+      • Nenhuma
 
-  • Netflix
-  • Prime Video
-  • Disney+ (Hotstar, STAR+)
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
+  • Paramount+:
+      • Nenhuma
 
 No Android, a extensão funciona no Firefox (modo computador) em todos estes serviços, exceto na Netflix.
 

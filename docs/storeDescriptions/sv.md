@@ -36,14 +36,11 @@ Plattformsspecifika funktioner:
     - Utgivningskalendern: visar sändningstider för kommande avsnitt, markerar avsnitt som sedda och sparar dina filterinställningar så att de tillämpas automatiskt igen
     - Förstorar videon till hela fönstret
 
-Streamingtjänster som stöds:
+- HBO Max:
+    - Inga
 
-- Netflix
-- Prime Video
-- Disney+ (Hotstar, STAR+)
-- Crunchyroll
-- HBO Max
-- Paramount+
+- Paramount+:
+    - Inga
 
 På Android fungerar tillägget i Firefox (skrivbordsläge) på alla dessa tjänster utom Netflix.
 

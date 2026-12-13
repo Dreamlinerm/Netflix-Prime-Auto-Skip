@@ -36,14 +36,11 @@ Platforma özel özellikler:
       • Yayın takvimi: yaklaşan bölümlerin yayın saatlerini gösterir, bölümleri izlendi olarak işaretler ve filtre ayarlarınızı kaydederek otomatik olarak yeniden uygular
       • Videoyu tüm pencereye genişletir
 
-Desteklenen yayın hizmetleri:
+  • HBO Max:
+      • Yok
 
-  • Netflix
-  • Prime Video
-  • Disney+ (Hotstar, STAR+)
-  • Crunchyroll
-  • HBO Max
-  • Paramount+
+  • Paramount+:
+      • Yok
 
 Android'de eklenti, Netflix dışındaki tüm bu hizmetlerde Firefox'ta (masaüstü modu) çalışır.
 

@@ -45,7 +45,7 @@ This project is a browser extension. Assume `npm run dev:firefox`, `npm run fire
 - Edit only `docs/storeDescriptions/<lang>.md` (Firefox, Markdown lists). Then run `npm run copyDocsFtoC` (`scripts/copyDocsFtoC.ts`): it writes `docs/ChromeStoreDescriptions` with `•` bullets and copies `en.md` into the README between `<!-- description -->` and `<!-- descriptionEnd -->`. Do not edit those by hand.
 - `npm run amoDescriptions` compares them with the Firefox listing (needs `AMO_API_KEY`/`AMO_API_SECRET` in `.env`); add `-- --send` to upload. Chrome and Edge have no API for listing texts: paste `docs/ChromeStoreDescriptions` there.
 - For a new language, also add it to the language table in the README, and its AMO locale to `scripts/amoDescriptions.ts`.
-- The Chrome Web Store rejects listings for keyword spam ("Yellow Argon"). Do not list streaming services in running text such as the intro or the disclaimer. Per-service feature sections are fine.
+- The Chrome Web Store rejects listings for keyword spam ("Yellow Argon"). Do not list streaming services in running text such as the intro or the disclaimer. A plain list of the supported services was rejected too. Per-service feature sections are fine: every service has one under the platform-specific features, with "None" if it has no own features.
 - The extension name already contains Netflix, Disney+ and Prime Video. Do not repeat them in `extensionDescription` (`src/locales`), which must stay under 132 characters, Chrome's limit.
 
 ## Checks
