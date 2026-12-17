@@ -27,6 +27,13 @@ let lastRect: Rect | null = null
 let focusUrl = ""
 let ring: HTMLDivElement | null = null
 let ringFrame = 0
+let ringTimer: ReturnType<typeof setTimeout> | undefined
+/** Frames in a row in which the highlighted element did not move. */
+let stillFrames = 0
+/** When the ring last checked that the element is still shown, which costs more than its position. */
+let lastShownCheck = 0
+/** What the ring shows, to only touch its style when that changes. */
+let ringBox = ""
 /** The previous element and the direction that left it, so the opposite direction returns to it. */
 let previous: { element: Element; direction: Direction } | null = null
 
@@ -41,12 +48,16 @@ export function focusPoint(): { x: number; y: number } | null {
 	return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
 }
 
+const RING_TRANSITION = "transform .12s ease-out,width .12s ease-out,height .12s ease-out"
+
 function ensureRing(): HTMLDivElement {
 	if (!ring) {
 		ring = document.createElement("div")
 		ring.id = "streaming-enhanced-focus"
-		ring.style.cssText =
-			"position:fixed;box-sizing:border-box;border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 2px rgba(0,174,239,.9),0 0 18px 4px rgba(0,174,239,.55);z-index:2147483647;pointer-events:none;display:none;transition:left .12s ease-out,top .12s ease-out,width .12s ease-out,height .12s ease-out;"
+		// Moved with transform, in its own layer, so following the element does not lay out or repaint the page.
+		ring.style.cssText = `position:fixed;left:0;top:0;box-sizing:border-box;border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 2px rgba(0,174,239,.9),0 0 18px 4px rgba(0,174,239,.55);z-index:2147483647;pointer-events:none;display:none;contain:strict;will-change:transform;transition:${RING_TRANSITION};`
+		window.addEventListener("scroll", followElement, { capture: true, passive: true })
+		window.addEventListener("resize", followElement, { passive: true })
 	}
 	const parent = overlayParent()
 	if (ring.parentElement !== parent) parent.appendChild(ring)
@@ -62,35 +73,79 @@ export function setHideCheck(check: () => boolean) {
 	hideWhen = check
 }
 
+/** After this many frames without movement, the ring checks less often. */
+const STILL_FRAMES = 20
+const IDLE_CHECK_MS = 250
+const SHOWN_CHECK_MS = 200
+
 function updateRing() {
 	ringFrame = 0
+	clearTimeout(ringTimer)
+	ringTimer = undefined
 	if (!ring || ring.style.display === "none") return
 	const element = focused()
 	const rect = element?.getBoundingClientRect()
 	// The element disappeared (a closed dialog) or the player took over the screen.
-	if (!element || !rect || rect.width === 0 || rect.height === 0 || !isShown(element) || hideWhen()) {
+	let gone = !element || !rect || rect.width === 0 || rect.height === 0
+	const now = performance.now()
+	if (!gone && now - lastShownCheck >= SHOWN_CHECK_MS) {
+		lastShownCheck = now
+		gone = !isShown(element!) || hideWhen()
+	}
+	if (gone) {
 		clearFocus()
 		return
 	}
-	lastRect = rect
-	ring.style.left = `${rect.left - RING_PADDING}px`
-	ring.style.top = `${rect.top - RING_PADDING}px`
-	ring.style.width = `${rect.width + RING_PADDING * 2}px`
-	ring.style.height = `${rect.height + RING_PADDING * 2}px`
-	// Follow scrolling and animations of the page.
+	lastRect = rect!
+	const x = Math.round(rect!.left - RING_PADDING)
+	const y = Math.round(rect!.top - RING_PADDING)
+	const width = Math.round(rect!.width + RING_PADDING * 2)
+	const height = Math.round(rect!.height + RING_PADDING * 2)
+	const box = `${x},${y},${width},${height}`
+	if (box !== ringBox) {
+		ringBox = box
+		stillFrames = 0
+		ring.style.transform = `translate(${x}px,${y}px)`
+		ring.style.width = `${width}px`
+		ring.style.height = `${height}px`
+	} else stillFrames++
+	// Follow scrolling and animations of the page every frame while it moves, else check now and then.
+	if (stillFrames < STILL_FRAMES) ringFrame = requestAnimationFrame(updateRing)
+	else ringTimer = setTimeout(updateRing, IDLE_CHECK_MS)
+}
+
+/** Follows the element every frame again, as the page scrolls. */
+function followElement() {
+	if (!ring || ring.style.display === "none") return
+	stillFrames = 0
+	if (ringFrame) return
+	clearTimeout(ringTimer)
+	ringTimer = undefined
 	ringFrame = requestAnimationFrame(updateRing)
 }
 
 function showRing() {
 	const element = ensureRing()
+	const hidden = element.style.display === "none"
 	element.style.display = "block"
-	if (!ringFrame) updateRing()
+	lastShownCheck = 0
+	// From where it was hidden, the ring would slide across the screen.
+	if (hidden) {
+		element.style.transition = "none"
+		ringBox = ""
+		updateRing()
+		void element.offsetWidth
+		element.style.transition = RING_TRANSITION
+	}
+	followElement()
 }
 
 export function hideRing() {
 	if (ring) ring.style.display = "none"
 	cancelAnimationFrame(ringFrame)
+	clearTimeout(ringTimer)
 	ringFrame = 0
+	ringTimer = undefined
 }
 
 /** Keeps the highlight inside the fullscreen element, which is the only thing rendered. */
@@ -285,7 +340,8 @@ function candidates(): { element: Element; rect: Rect }[] {
 	}
 	const modal = modalRoot(all)
 	const result = modal ? all.filter(({ element }) => deepContains(modal, element)) : all
-	return result.filter((candidate) => !isBackdrop(candidate, result))
+	const minBackdropArea = window.innerWidth * window.innerHeight * MIN_BACKDROP_SHARE
+	return result.filter((candidate) => !isBackdrop(candidate, result, minBackdropArea))
 }
 
 /** Share of the window from which a link with buttons on it counts as a backdrop. */
@@ -295,8 +351,12 @@ const MIN_BACKDROP_SHARE = 0.25
  * Big links behind other buttons, like the banners at the top of start pages. Focusing
  * them would hide the buttons on top, since those lie inside them.
  */
-function isBackdrop({ element, rect }: { element: Element; rect: Rect }, all: { element: Element; rect: Rect }[]) {
-	if (rect.width * rect.height < window.innerWidth * window.innerHeight * MIN_BACKDROP_SHARE) return false
+function isBackdrop(
+	{ element, rect }: { element: Element; rect: Rect },
+	all: { element: Element; rect: Rect }[],
+	minArea: number,
+) {
+	if (rect.width * rect.height < minArea) return false
 	return all.some(
 		(other) =>
 			other.element !== element &&

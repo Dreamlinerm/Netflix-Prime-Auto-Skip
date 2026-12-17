@@ -94,7 +94,8 @@ const AmazonObserver = new MutationObserver(Amazon)
 function Amazon() {
 	if (settings.value.Amazon?.filterPaid) Amazon_FilterPaid()
 	const video = document.querySelector(AmazonVideoClass) as HTMLVideoElement
-	if (settings.value.Amazon?.skipIntro) Amazon_Intro(video)
+	// The skip button only exists in the player. Without it, this would read the text of every button on each change of the page.
+	if (settings.value.Amazon?.skipIntro && video) Amazon_Intro(video)
 	if (settings.value.Amazon?.skipCredits) Amazon_Credits()
 	if (settings.value.Amazon?.watchCredits) Amazon_Watch_Credits()
 	if (settings.value.Amazon?.speedSlider) Amazon_SpeedSlider(video)

@@ -45,6 +45,8 @@ let idleTimer: ReturnType<typeof setTimeout> | undefined
 let keepControlsTimer: ReturnType<typeof setInterval> | undefined
 let wiggle = 1
 let lastSeek = 0
+/** When the last move of the highlight was done. Repeats of a held key that arrived before are dropped. */
+let navigatedAt = 0
 
 // The video of an open player: in fullscreen, or covering nearly the whole window.
 // Trailers on the start pages are wide too, but not as high.
@@ -339,9 +341,13 @@ function onKeyDown(event: KeyboardEvent) {
 			}
 		} else if (editing && (!vertical || mode === "cursor")) {
 			handled = false
+		} else if (event.repeat && mode === "focus" && event.timeStamp < navigatedAt) {
+			// Held keys repeat faster than slow pages find the next element. Repeats that
+			// queued up meanwhile would keep moving the highlight after the key is released.
 		} else {
 			if (editing) (document.activeElement as HTMLElement).blur()
 			navigate(direction, event.repeat)
+			navigatedAt = performance.now()
 		}
 	} else if (key === "Enter") {
 		if (editing) handled = false
