@@ -87,9 +87,17 @@ async function Disney_skipAd(video: HTMLVideoElement) {
 					sendMessage("increaseBadge", {}, "background")
 				}
 				lastAdTimeText = video.currentTime
+				video.muted = true
+				if (settings.value.Video?.epilepsy) video.style.opacity = "0"
 				video.currentTime += adTime
 			}
-		} else lastAdTimeText = 0
+		} else {
+			if (lastAdTimeText != 0) {
+				video.muted = false
+				if (settings.value.Video?.epilepsy) video.style.opacity = "1"
+			}
+			lastAdTimeText = 0
+		}
 		// remove das video wird nach der pause fortgesetzt text after skipping ad
 		const continueText = document.querySelector("p.toast-notification__text[aria-hidden='true']")
 		if (continueText?.checkVisibility()) {
