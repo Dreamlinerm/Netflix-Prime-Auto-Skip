@@ -534,7 +534,9 @@ function score(from: Rect, to: Rect, direction: Direction): number | null {
 	const gap = Math.max(0, -beam)
 	// Among elements in the beam, prefer those aligned with the start (rows of cards).
 	const offset = horizontal ? Math.abs(to.top - from.top) : Math.abs(to.left - from.left)
-	const outOfBeam = beam > 0 ? 0 : window.innerHeight / 3
+	// Elements just beside the beam, such as the cards next to a small link between them,
+	// still come before elements in the beam that lie rows further.
+	const outOfBeam = beam > 0 ? 0 : Math.min(window.innerHeight / 3, gap * 6)
 	return major + gap * 3 + offset * 0.2 + outOfBeam
 }
 
@@ -638,15 +640,7 @@ export function focusNearest(x: number, y: number, within?: (element: Element) =
 }
 
 /** Moves the highlight. Returns false when nothing is in that direction. */
-/** The footer of the page. */
-const FOOTER = "footer, [role='contentinfo']"
-
-/**
- * Moves the highlight. Returns false when nothing is in that direction. Down does not go
- * into the footer of the page unless [enterFooter]: sites load more rows when the page
- * scrolls near its end (Prime Video), and the footer is only where the page ends for now.
- */
-export function moveFocus(direction: Direction, within?: (element: Element) => boolean, enterFooter = false): boolean {
+export function moveFocus(direction: Direction, within?: (element: Element) => boolean): boolean {
 	const element = focused()
 	if (!element) {
 		if (location.href === focusUrl) {
@@ -667,22 +661,17 @@ export function moveFocus(direction: Direction, within?: (element: Element) => b
 		return focusNearest(window.innerWidth * 0.1, window.innerHeight * 0.4, within)
 	}
 	const from = toRect(element.getBoundingClientRect())
-	const skipFooter = !enterFooter && direction === "down" && !element.closest(FOOTER)
-	const allowed = skipFooter ? (each: Element) => !each.closest(FOOTER) && (!within || within(each)) : within
 	// First among the elements near the window, where moves almost always go. A target out
 	// of line may mean that the one in line is further out, such as the next card of a carousel.
 	const near = candidates(true)
-	if (
-		near.some((candidate) => candidate.element === element) &&
-		moveFrom(element, from, near, direction, allowed, true)
-	)
+	if (near.some((candidate) => candidate.element === element) && moveFrom(element, from, near, direction, within, true))
 		return true
 	const all = candidates()
 	// A dialog opened over the element: continue in the dialog.
 	if (!all.some((candidate) => candidate.element === element)) {
 		return focusNearest(from.left + from.width / 2, from.top + from.height / 2, within)
 	}
-	return moveFrom(element, from, all, direction, allowed)
+	return moveFrom(element, from, all, direction, within)
 }
 
 function moveFrom(

@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.1.4
+
+
+
 # 1.1.3
 
 - Faster navigation with the remote.

@@ -43,6 +43,20 @@ async function addSkippedTime(startTime: number, endTime: number, key: Statistic
 if (isPrimeVideo) {
 	startSharedFunctions(Platforms.Amazon)
 	startAmazon()
+	if (__ANDROID__) Amazon_hideForRemote()
+}
+
+/**
+ * Parts of Amazon's page the remote's focus navigation would end up in on the TV:
+ * - the shortcut menu for keyboard users, which waits outside the window and opens when
+ *   one of its links gets focus;
+ * - the footer with Amazon's shop links, which Down reaches before Prime Video has loaded
+ *   the next rows. Without it, the page ends with the rows.
+ */
+function Amazon_hideForRemote() {
+	const style = document.createElement("style")
+	style.textContent = "#shortcut-menu, #navFooter { display: none !important; }"
+	;(document.head ?? document.documentElement).appendChild(style)
 }
 
 async function startAmazon() {
