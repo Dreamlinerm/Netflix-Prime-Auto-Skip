@@ -13,4 +13,6 @@
   "observability": {
     "enabled": true,
   },
+  // Required by `wrangler preview` (Workers Builds PR previews). Empty is enough.
+  "previews": {},
 }
