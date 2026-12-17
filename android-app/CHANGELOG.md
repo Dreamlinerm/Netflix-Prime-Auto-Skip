@@ -2,7 +2,11 @@
 
 # 1.1.4
 
-
+- Opens primevideo.com and disneyplus.com right away, without asking for the site first. Other sites can still be picked in the settings.
+- Smoother up and down navigation on Prime Video, without skipping rows.
+- Shows the details of a title only after the selection rests on it for half a second.
+- Hides Amazon's shortcut menu and footer on Prime Video, which the remote could get stuck in.
+- Less background work for the ratings, for better performance on slower devices.
 
 # 1.1.3
 
