@@ -13,8 +13,8 @@ data class StreamingService(
     val script: String,
     val hosts: List<String>,
     /**
-     * Start pages of the service's sites, the default first. With more than one, the user
-     * picks one: accounts often only work on the site of their country.
+     * Start pages of the service's sites, the default first, which opens until the user picks
+     * another in the settings: accounts often only work on the site of their country.
      */
     val sites: List<String>,
     val color: Long,

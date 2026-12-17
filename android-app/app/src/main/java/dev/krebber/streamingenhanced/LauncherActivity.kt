@@ -86,9 +86,8 @@ class LauncherActivity : ComponentActivity() {
                     var settingsGroup by remember {
                         mutableStateOf(StreamingService.byId(settingsFor)?.settingsGroup ?: SettingsSchema.VIDEO_GROUP)
                     }
-                    // The service whose site is being picked, and whether to open it afterwards.
+                    // The service whose site is being picked in the settings.
                     var pickSiteFor by remember { mutableStateOf<StreamingService?>(null) }
-                    var openAfterPick by remember { mutableStateOf(false) }
                     val open = { service: StreamingService ->
                         startActivity(BrowserActivity.intent(this@LauncherActivity, service))
                     }
@@ -99,7 +98,6 @@ class LauncherActivity : ComponentActivity() {
                             SitePicker(picking, storage.site(picking)) { site ->
                                 storage.setSite(picking, site)
                                 pickSiteFor = null
-                                if (openAfterPick) open(picking)
                             }
                             BackHandler { pickSiteFor = null }
                         }
@@ -109,10 +107,7 @@ class LauncherActivity : ComponentActivity() {
                                 schema = schema,
                                 selected = settingsGroup,
                                 onSelect = { settingsGroup = it },
-                                onPickSite = {
-                                    openAfterPick = false
-                                    pickSiteFor = it
-                                },
+                                onPickSite = { pickSiteFor = it },
                                 onCheckUpdates = { AppUpdater.checkNow(this@LauncherActivity) },
                             )
                             BackHandler {
@@ -123,15 +118,8 @@ class LauncherActivity : ComponentActivity() {
                         else -> HomeScreen(
                             storage = storage,
                             resumes = resumes,
-                            onOpen = { service ->
-                                // The first time, ask which site the account is on.
-                                if (service.hasSiteChoice && storage.site(service) == null) {
-                                    openAfterPick = true
-                                    pickSiteFor = service
-                                } else {
-                                    open(service)
-                                }
-                            },
+                            // Opens the default site until another is picked in the settings.
+                            onOpen = { service -> open(service) },
                             onSettings = { showSettings = true },
                         )
                     }
