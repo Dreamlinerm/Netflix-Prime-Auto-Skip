@@ -33,18 +33,42 @@ export const stores = [
 ];
 
 /**
- * Android TV app, from the newest GitHub release whose tag starts with
- * `tagPrefix`. The install page looks it up at `releasesApiUrl`; `href` is
- * shown until then, or if that fails.
+ * Android TV app, from the GitHub release of the newest tag that starts with
+ * `tagPrefix`. The install page looks it up in the GitHub API at `apiUrl`
+ * (see `newestTagVersions`); `href` is shown until then, or if that fails.
  */
 export const androidTvStore = {
   name: "Android TV",
   logo: androidLogo,
   href: `${repositoryUrl}/releases/latest`,
-  releasesApiUrl:
-    "https://api.github.com/repos/Dreamlinerm/Netflix-Prime-Auto-Skip/releases?per_page=100",
+  apiUrl: "https://api.github.com/repos/Dreamlinerm/Netflix-Prime-Auto-Skip",
   tagPrefix: "android-v",
 };
+
+/**
+ * Versions of the tags `prefix<major>.<minor>.<patch>` in GitHub's list of
+ * matching references (`git/matching-refs/tags/<prefix>`), newest first. That
+ * list is about 1 KB, where the list of releases is about 300 KB, mostly
+ * extension releases.
+ */
+export function newestTagVersions(refs: unknown, prefix: string): string[] {
+  if (!Array.isArray(refs)) throw new Error("Unexpected tag list");
+  const parts = (version: string) => version.split(".").map(Number);
+  return refs
+    .map((item: unknown) =>
+      typeof item === "object" &&
+      item !== null &&
+      "ref" in item &&
+      typeof item.ref === "string"
+        ? item.ref.replace(`refs/tags/${prefix}`, "")
+        : "",
+    )
+    .filter((version) => /^\d+\.\d+\.\d+$/.test(version))
+    .sort((a, b) => {
+      const [x, y] = [parts(a), parts(b)];
+      return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
+    });
+}
 
 export const services = [
   "Netflix",

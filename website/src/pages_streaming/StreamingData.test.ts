@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { detectStore } from "@/pages_streaming/StreamingData";
+import {
+  detectStore,
+  newestTagVersions,
+} from "@/pages_streaming/StreamingData";
 
 const userAgents = {
   firefox:
@@ -33,5 +36,29 @@ describe("detectStore", () => {
 
   it.each(["firefoxIos", "safari"] as const)("%s has no store", (browser) => {
     expect(detectStore(userAgents[browser])).toBeUndefined();
+  });
+});
+
+describe("newestTagVersions", () => {
+  const ref = (name: string) => ({ ref: `refs/tags/${name}` });
+
+  it("sorts the versions numerically, newest first", () => {
+    const refs = ["android-v1.1.2", "android-v1.10.0", "android-v1.2.0"].map(
+      ref,
+    );
+    expect(newestTagVersions(refs, "android-v")).toEqual([
+      "1.10.0",
+      "1.2.0",
+      "1.1.2",
+    ]);
+  });
+
+  it("skips tags that are not a version", () => {
+    const refs = [ref("android-v1.1.0"), ref("android-vtest"), { sha: "x" }];
+    expect(newestTagVersions(refs, "android-v")).toEqual(["1.1.0"]);
+  });
+
+  it("rejects an unexpected response", () => {
+    expect(() => newestTagVersions({ message: "Not Found" }, "x")).toThrow();
   });
 });

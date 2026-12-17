@@ -47,10 +47,10 @@ android {
 
         buildConfigField("String", "TMDB_TOKEN", "\"${envValue("TMDB_TOKEN")}\"")
         buildConfigField("String", "MAL_CLIENT_ID", "\"${envValue("MAL_CLIENT_ID")}\"")
-        // Debug builds can read releases from elsewhere to test updates: -PupdateFeedUrl=…
-        val updateFeedUrl = (findProperty("updateFeedUrl") as String?)
-            ?: "https://api.github.com/repos/$updateRepository/releases?per_page=100"
-        buildConfigField("String", "UPDATE_FEED_URL", "\"$updateFeedUrl\"")
+        // Debug builds can read releases from elsewhere to test updates: -PupdateApiUrl=…
+        val updateApiUrl = (findProperty("updateApiUrl") as String?)
+            ?: "https://api.github.com/repos/$updateRepository"
+        buildConfigField("String", "UPDATE_API_URL", "\"$updateApiUrl\"")
     }
 
     signingConfigs {
@@ -66,8 +66,8 @@ android {
     buildTypes {
         debug {
             // Debug builds are signed with another key and cannot install releases: they only
-            // look for updates when testing with -PupdateFeedUrl.
-            buildConfigField("boolean", "UPDATE_CHECKS", hasProperty("updateFeedUrl").toString())
+            // look for updates when testing with -PupdateApiUrl.
+            buildConfigField("boolean", "UPDATE_CHECKS", hasProperty("updateApiUrl").toString())
         }
         release {
             buildConfigField("boolean", "UPDATE_CHECKS", "true")

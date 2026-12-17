@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.IntentCompat
 import org.json.JSONArray
+import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -86,8 +87,8 @@ object AppUpdater {
     private const val CHECK_INTERVAL_MS = 60 * 60 * 1000L
     private const val HINT_INTERVAL_MS = 24 * 60 * 60 * 1000L
 
-    /** Pages of releases to read at most: extension releases (v…) come far more often than app releases. */
-    private const val MAX_PAGES = 5
+    /** Tags to try when the newest ones have no release (yet). */
+    private const val MAX_TAGS = 3
 
     /** Hosts of GitHub's API and release downloads, including the redirects to its storage. */
     private val allowedHosts = setOf(
@@ -219,34 +220,42 @@ object AppUpdater {
         }
     }
 
-    /** The newest release with an APK, from the GitHub API's list of releases, newest first. */
+    /**
+     * The newest release with an APK. Reads the android-v… tags first (about 1 KB, where the list
+     * of releases is about 300 KB, mostly extension releases), then the release of the newest.
+     * A tag can come before its release, while the release workflow runs or when it failed:
+     * then the next tag counts.
+     */
     private fun newestRelease(): AppRelease? {
-        var url: String? = BuildConfig.UPDATE_FEED_URL
-        repeat(MAX_PAGES) {
-            val page = fetchPage(url ?: return null)
-            // The first page with an app release holds the newest one.
-            appReleases(JSONArray(page.body)).maxWithOrNull { a, b -> compareVersions(a.version, b.version) }
-                ?.let { return it }
-            url = page.next
+        val refs = JSONArray(fetchText("${BuildConfig.UPDATE_API_URL}/git/matching-refs/tags/$TAG_PREFIX"))
+        val versions = (0 until refs.length())
+            .map { refs.getJSONObject(it).optString("ref").removePrefix("refs/tags/$TAG_PREFIX") }
+            .filter { versionParts(it) != null }
+            .sortedWith { a, b -> compareVersions(b, a) }
+        for (version in versions.take(MAX_TAGS)) {
+            val release = try {
+                JSONObject(fetchText("${BuildConfig.UPDATE_API_URL}/releases/tags/$TAG_PREFIX$version"))
+            } catch (e: HttpException) {
+                if (e.code == HttpURLConnection.HTTP_NOT_FOUND) continue else throw e
+            }
+            appRelease(release)?.let { return it }
         }
         return null
     }
 
-    private fun appReleases(releases: JSONArray): List<AppRelease> = (0 until releases.length())
-        .map { releases.getJSONObject(it) }
-        .filter { !it.optBoolean("draft") && !it.optBoolean("prerelease") }
-        .filter { it.optString("tag_name").startsWith(TAG_PREFIX) }
-        .mapNotNull { release ->
-            val assets = release.optJSONArray("assets") ?: return@mapNotNull null
-            val apk = (0 until assets.length()).map { assets.getJSONObject(it) }
-                .firstOrNull { it.optString("name").endsWith(".apk") } ?: return@mapNotNull null
-            AppRelease(
-                version = release.getString("tag_name").removePrefix(TAG_PREFIX),
-                apkUrl = apk.getString("browser_download_url"),
-                sha256 = apk.optString("digest").takeIf { it.startsWith("sha256:") }?.removePrefix("sha256:"),
-            )
-        }
-        .filter { versionParts(it.version) != null }
+    /** The release with its APK, unless it is a draft or prerelease or has no APK. */
+    private fun appRelease(release: JSONObject): AppRelease? {
+        if (release.optBoolean("draft") || release.optBoolean("prerelease")) return null
+        val version = release.optString("tag_name").removePrefix(TAG_PREFIX).takeIf { versionParts(it) != null } ?: return null
+        val assets = release.optJSONArray("assets") ?: return null
+        val apk = (0 until assets.length()).map { assets.getJSONObject(it) }
+            .firstOrNull { it.optString("name").endsWith(".apk") } ?: return null
+        return AppRelease(
+            version = version,
+            apkUrl = apk.getString("browser_download_url"),
+            sha256 = apk.optString("digest").takeIf { it.startsWith("sha256:") }?.removePrefix("sha256:"),
+        )
+    }
 
     /**
      * Streams the APK of [release] into a new installer session while hashing it, and commits
@@ -313,23 +322,16 @@ object AppUpdater {
         }
     }
 
-    private class Page(val body: String, val next: String?)
+    private class HttpException(val code: Int, host: String) : IOException("HTTP $code from $host")
 
-    private fun fetchPage(url: String): Page {
+    private fun fetchText(url: String): String {
         val connection = open(url)
         try {
-            val body = connection.inputStream.bufferedReader().use { it.readText() }
-            return Page(body, nextLink(connection.getHeaderField("Link")))
+            return connection.inputStream.bufferedReader().use { it.readText() }
         } finally {
             connection.disconnect()
         }
     }
-
-    /** The rel="next" address of GitHub's Link header, e.g. `<https://…&page=2>; rel="next", <…>; rel="last"`. */
-    private fun nextLink(header: String?): String? = header?.split(",")
-        ?.map { it.trim() }
-        ?.firstOrNull { it.endsWith("rel=\"next\"") }
-        ?.substringAfter("<")?.substringBefore(">")
 
     /** Opens [url], following redirects only to [allowedHosts] over https. */
     private fun open(url: String): HttpURLConnection {
@@ -351,14 +353,14 @@ object AppUpdater {
                 }
                 else -> {
                     connection.disconnect()
-                    throw IOException("HTTP $code from ${current.host}")
+                    throw HttpException(code, current.host)
                 }
             }
         }
         throw IOException("Too many redirects")
     }
 
-    // Debug builds may test with a local server (-PupdateFeedUrl), see android-app/README.md.
+    // Debug builds may test with a local server (-PupdateApiUrl), see android-app/README.md.
     private fun isAllowed(url: URL) =
         (url.protocol == "https" && url.host in allowedHosts) || (BuildConfig.DEBUG && url.host == "10.0.2.2")
 

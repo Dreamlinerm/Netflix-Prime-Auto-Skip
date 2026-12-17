@@ -1,4 +1,5 @@
-# Builds the Chrome and Firefox extension and publishes them as the latest GitHub release,
+# Builds the Chrome and Firefox extension and publishes them as a GitHub release (not marked
+# "Latest": that stays the Android TV app, which the website links as releases/latest),
 # with the version's section of CHANGELOG.md as release notes.
 # Start it by pushing a tag v<version> (like android-v<version> for the app) that matches "version" in package.json. See develop.md, "Releasing".
 name: Extension release
@@ -68,4 +69,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" "dist/chrome-$VERSION.zip" "dist/firefox-$VERSION.zip" \
             --title "Browser extension $VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md" \
-            --latest
+            --latest=false

@@ -3,7 +3,10 @@ import {
   PageHeading,
   StoreLinks,
 } from "@/pages_streaming/StreamingShared";
-import { androidTvStore } from "@/pages_streaming/StreamingData";
+import {
+  androidTvStore,
+  newestTagVersions,
+} from "@/pages_streaming/StreamingData";
 import { useLocale } from "@/i18n/locale";
 import { useEffect, useState } from "react";
 
@@ -29,32 +32,44 @@ function isRelease(item: unknown): item is GitHubRelease {
   );
 }
 
-/** Page of the newest Android TV release, or the releases page until it loads. */
+/** Tags to try when the newest ones have no release (yet). */
+const maxTags = 3;
+
+/**
+ * Page of the newest Android TV release, or the releases page until it loads.
+ * A tag can come before its release, while the release workflow runs or when
+ * it failed: then the next tag counts.
+ */
+async function loadAndroidReleaseUrl(signal: AbortSignal): Promise<string> {
+  const { apiUrl, tagPrefix } = androidTvStore;
+  const headers = { Accept: "application/vnd.github+json" };
+  const refs = await fetch(`${apiUrl}/git/matching-refs/tags/${tagPrefix}`, {
+    signal,
+    headers,
+  });
+  if (!refs.ok) throw new Error(`Tag request failed: ${refs.status}`);
+  const versions = newestTagVersions(await refs.json(), tagPrefix);
+  for (const version of versions.slice(0, maxTags)) {
+    const response = await fetch(
+      `${apiUrl}/releases/tags/${tagPrefix}${version}`,
+      { signal, headers },
+    );
+    if (response.status === 404) continue;
+    if (!response.ok)
+      throw new Error(`Release request failed: ${response.status}`);
+    const release: unknown = await response.json();
+    if (isRelease(release)) return release.html_url;
+  }
+  throw new Error("No Android TV release found");
+}
+
 function useAndroidReleaseUrl() {
   const [href, setHref] = useState(androidTvStore.href);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(androidTvStore.releasesApiUrl, {
-      signal: controller.signal,
-      headers: { Accept: "application/vnd.github+json" },
-    })
-      .then((response) => {
-        if (!response.ok)
-          throw new Error(`Release request failed: ${response.status}`);
-        return response.json() as Promise<unknown>;
-      })
-      .then((data) => {
-        if (!Array.isArray(data)) throw new Error("Unexpected release list");
-        // GitHub lists the newest releases first.
-        const release = data.find(
-          (item): item is GitHubRelease =>
-            isRelease(item) &&
-            item.tag_name.startsWith(androidTvStore.tagPrefix),
-        );
-        if (!release) throw new Error("No Android TV release found");
-        setHref(release.html_url);
-      })
+    loadAndroidReleaseUrl(controller.signal)
+      .then(setHref)
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         console.error("Unable to load the Android TV release", error);

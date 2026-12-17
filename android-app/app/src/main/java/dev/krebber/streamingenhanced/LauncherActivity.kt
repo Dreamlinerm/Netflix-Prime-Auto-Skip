@@ -265,8 +265,15 @@ private fun SettingsScreen(
                     )
                 }
             }
-            Button(onClick = onCheckUpdates, modifier = Modifier.padding(top = 16.dp)) {
-                Text(stringResource(R.string.update_search))
+            // A found update replaces the search, as on the home screen.
+            Box(modifier = Modifier.padding(top = 16.dp)) {
+                if (AppUpdater.state == AppUpdater.State.UpToDate) {
+                    Button(onClick = onCheckUpdates) {
+                        Text(stringResource(R.string.update_search))
+                    }
+                } else {
+                    UpdateButton(stacked = true)
+                }
             }
         }
         Spacer(Modifier.width(32.dp))
@@ -365,9 +372,12 @@ private fun SitePicker(service: StreamingService, current: String?, onPick: (Str
     }
 }
 
-/** Offers a newer release (see [AppUpdater]) and shows how its installation goes. */
+/**
+ * Offers a newer release (see [AppUpdater]) and shows how its installation goes. [stacked]
+ * puts an error below the button instead of beside it, for the narrow column of the settings.
+ */
 @Composable
-private fun UpdateButton() {
+private fun UpdateButton(stacked: Boolean = false) {
     val context = LocalContext.current
     when (val state = AppUpdater.state) {
         AppUpdater.State.UpToDate -> Unit
@@ -387,18 +397,32 @@ private fun UpdateButton() {
                 Text(stringResource(R.string.update_installing))
             }
         }
-        is AppUpdater.State.Failed -> Row(verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = { AppUpdater.install(context, state.release) }) {
-                Text(stringResource(R.string.update_failed))
+        is AppUpdater.State.Failed -> {
+            val button = @Composable {
+                Button(onClick = { AppUpdater.install(context, state.release) }) {
+                    Text(stringResource(R.string.update_failed))
+                }
             }
-            Spacer(Modifier.width(16.dp))
-            Text(
-                state.message,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            val message = @Composable {
+                Text(
+                    state.message,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (stacked) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    button()
+                    message()
+                }
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    button()
+                    message()
+                }
+            }
         }
     }
 }
