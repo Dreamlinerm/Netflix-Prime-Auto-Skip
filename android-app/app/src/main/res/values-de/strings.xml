@@ -14,4 +14,7 @@
     <string name="update_downloading">Update wird geladen… %1$d %%</string>
     <string name="update_installing">Update wird installiert…</string>
     <string name="update_failed">Update fehlgeschlagen, erneut versuchen</string>
+    <string name="update_search">Nach Updates suchen</string>
+    <string name="update_up_to_date">Du hast die neueste Version</string>
+    <string name="update_check_failed">Updates konnten nicht geprüft werden</string>
 </resources>

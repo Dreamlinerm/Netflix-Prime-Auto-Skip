@@ -105,6 +105,7 @@ class LauncherActivity : ComponentActivity() {
                                     openAfterPick = false
                                     pickSiteFor = it
                                 },
+                                onCheckUpdates = { AppUpdater.checkNow(this@LauncherActivity) },
                             )
                             BackHandler {
                                 // Opened from a site with the Menu button: go back to it.
@@ -228,6 +229,7 @@ private fun SettingsScreen(
     selected: String?,
     onSelect: (String) -> Unit,
     onPickSite: (StreamingService) -> Unit,
+    onCheckUpdates: () -> Unit,
 ) {
     // General first: the switches for all services, like the extension's Shared Settings.
     val groupIds = listOf(SettingsSchema.VIDEO_GROUP) + schema.serviceGroups.map { it.id }
@@ -243,7 +245,7 @@ private fun SettingsScreen(
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(start = 12.dp, bottom = 16.dp),
             )
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 items(groupIds) { id ->
                     ListItem(
                         selected = id == selected,
@@ -254,6 +256,9 @@ private fun SettingsScreen(
                             .then(if (id == selected) Modifier.focusRequester(initialFocus) else Modifier),
                     )
                 }
+            }
+            Button(onClick = onCheckUpdates, modifier = Modifier.padding(top = 16.dp)) {
+                Text(stringResource(R.string.update_search))
             }
         }
         Spacer(Modifier.width(32.dp))

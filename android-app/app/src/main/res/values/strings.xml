@@ -15,4 +15,7 @@
     <string name="update_downloading">Downloading update… %1$d%%</string>
     <string name="update_installing">Installing update…</string>
     <string name="update_failed">Update failed, try again</string>
+    <string name="update_search">Search for updates</string>
+    <string name="update_up_to_date">You have the latest version</string>
+    <string name="update_check_failed">Could not check for updates</string>
 </resources>

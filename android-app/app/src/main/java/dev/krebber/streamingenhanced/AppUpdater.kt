@@ -25,7 +25,7 @@ data class AppRelease(val version: String, val apkUrl: String, val sha256: Strin
 
 /**
  * Updates for sideloaded installs. Reads the GitHub releases tagged android-v<version>
- * (at most every [CHECK_INTERVAL_MS]), downloads the APK of a newer one when the user asks,
+ * at most once an hour when the app resumes (or on request), downloads the APK of a newer one when the user asks,
  * checks its SHA-256 from GitHub and hands it to the package installer. Android installs
  * it only when it is signed with the same key as the installed app, after the user confirms.
  */
@@ -43,8 +43,8 @@ object AppUpdater {
 
     private const val TAG = "AppUpdater"
     private const val TAG_PREFIX = "android-v"
-    private const val CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000L
     private const val TIMEOUT_MS = 30_000
+    private const val CHECK_INTERVAL_MS = 60 * 60 * 1000L
 
     /** Hosts of GitHub's API and release downloads, including the redirects to its storage. */
     private val allowedHosts = setOf(
@@ -58,24 +58,39 @@ object AppUpdater {
     private val main = Handler(Looper.getMainLooper())
     private var checking = false
 
-    /** Looks for a newer release when the last check is old enough. */
+    /** Looks for a newer release when the last check is an hour old. Called when the app resumes. */
     fun checkIfDue(context: Context) {
-        if (!BuildConfig.UPDATE_CHECKS || checking || state is State.Downloading || state is State.Installing) return
         val prefs = context.getSharedPreferences("updater", Context.MODE_PRIVATE)
         if (System.currentTimeMillis() - prefs.getLong("lastCheck", 0) < CHECK_INTERVAL_MS) return
+        check(context, manual = false)
+    }
+
+    /** Looks for a newer release now, as requested in the settings. */
+    fun checkNow(context: Context) = check(context, manual = true)
+
+    private fun check(context: Context, manual: Boolean) {
+        if (!BuildConfig.UPDATE_CHECKS || checking || state is State.Downloading || state is State.Installing) return
         checking = true
+        val appContext = context.applicationContext
         executor.execute {
             val result = runCatching { newestRelease() }
             result.exceptionOrNull()?.let { Log.w(TAG, "Update check failed", it) }
             main.post {
                 checking = false
                 val release = result.getOrNull()
-                if (release != null && isNewer(release.version, BuildConfig.VERSION_NAME)) {
-                    // Not remembered as checked: the update is offered again on every start.
-                    if (state !is State.Failed) state = State.Available(release)
-                } else if (result.isSuccess) {
-                    // A failed check is tried again on the next start.
-                    prefs.edit().putLong("lastCheck", System.currentTimeMillis()).apply()
+                val newer = release != null && isNewer(release.version, BuildConfig.VERSION_NAME)
+                if (result.isSuccess) {
+                    appContext.getSharedPreferences("updater", Context.MODE_PRIVATE).edit()
+                        .putLong("lastCheck", System.currentTimeMillis()).apply()
+                }
+                if (release != null && newer && state !is State.Failed) state = State.Available(release)
+                if (manual) {
+                    val text = when {
+                        result.isFailure -> appContext.getString(R.string.update_check_failed)
+                        release != null && newer -> appContext.getString(R.string.update_available, release.version)
+                        else -> appContext.getString(R.string.update_up_to_date)
+                    }
+                    Toast.makeText(appContext, text, Toast.LENGTH_LONG).show()
                 }
             }
         }

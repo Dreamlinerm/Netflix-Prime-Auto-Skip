@@ -26,7 +26,7 @@ fun keystoreValue(key: String): String? = System.getenv(key) ?: keystore.getProp
 
 // The only place for the version: releases are tagged android-v<versionName>, and the
 // version code follows from it (1.2.3 → 10203).
-val appVersion = "1.1.1"
+val appVersion = "1.1.2"
 val appVersionCode = appVersion.split(".").map { it.toInt() }.let { (major, minor, patch) ->
     major * 10000 + minor * 100 + patch
 }
