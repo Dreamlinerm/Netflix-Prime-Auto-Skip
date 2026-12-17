@@ -63,9 +63,8 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        # Not marked as latest: the latest release stays the browser extension's.
         run: |
           gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/StreamingEnhanced-$VERSION.apk" \
             --title "Android TV app $VERSION" \
             --notes "Streaming Enhanced for Android TV $VERSION. Installed apps offer this update on their home screen. To install it for the first time, sideload StreamingEnhanced-$VERSION.apk." \
-            --latest=false
+            --latest

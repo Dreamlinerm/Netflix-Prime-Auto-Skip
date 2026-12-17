@@ -44,7 +44,7 @@ For each release:
 
 1. Raise `appVersion` in `app/build.gradle.kts` (the version code follows from it) and commit.
 2. Tag the commit and push the tag: `git tag android-v1.1.1 && git push origin android-v1.1.1`.
-3. The "Android release" workflow builds the signed APK and creates the release with `StreamingEnhanced-<version>.apk`. It is not marked as the latest release, which stays the extension's.
+3. The "Android release" workflow builds the signed APK and creates the release with `StreamingEnhanced-<version>.apk`.
 
 To build a signed APK locally, put the same values in `android-app/keystore.properties` (ignored by git) as `ANDROID_KEYSTORE_FILE` (relative to `android-app/`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`, and run `./gradlew assembleRelease`.
 
