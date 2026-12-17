@@ -1,5 +1,6 @@
 # Builds the signed Android TV app and publishes it as a GitHub release, which the
-# installed apps offer as an update (android-app/app/src/main/java/.../AppUpdater.kt).
+# installed apps offer as an update (android-app/app/src/main/java/.../AppUpdater.kt),
+# with the version's section of android-app/CHANGELOG.md as release notes.
 # Start it by pushing a tag android-v<version> that matches appVersion in
 # android-app/app/build.gradle.kts. See android-app/README.md, "Releasing".
 name: Android release
@@ -26,6 +27,22 @@ jobs:
             exit 1
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Read the changelog
+        # The lines below "# <version>" up to the next heading, then how to install
+        run: |
+          awk -v heading="# $VERSION" '
+            $0 == heading { found = 1; next }
+            found && /^# / { exit }
+            found { print }
+          ' android-app/CHANGELOG.md | sed '/./,$!d' > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::android-app/CHANGELOG.md has no entries under \"# $VERSION\""
+            exit 1
+          fi
+          sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$RUNNER_TEMP/notes.md"
+          printf '\nInstalled apps offer this update on their home screen. To install it for the first time, sideload `StreamingEnhanced-%s.apk`.\n' "$VERSION" >> "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
 
       - uses: actions/setup-node@v4
         with:
@@ -66,5 +83,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/StreamingEnhanced-$VERSION.apk" \
             --title "Android TV app $VERSION" \
-            --notes "Streaming Enhanced for Android TV $VERSION. Installed apps offer this update on their home screen. To install it for the first time, sideload StreamingEnhanced-$VERSION.apk." \
+            --notes-file "$RUNNER_TEMP/notes.md" \
             --latest
