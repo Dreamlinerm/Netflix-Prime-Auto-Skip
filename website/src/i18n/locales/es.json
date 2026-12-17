@@ -74,7 +74,9 @@
   },
   "install": {
     "title": "Elige tu navegador",
-    "subtitle": "Consigue Streaming Enhanced en la tienda de extensiones de tu navegador."
+    "subtitle": "Consigue Streaming Enhanced en la tienda de extensiones de tu navegador.",
+    "androidTitle": "Android TV",
+    "androidSubtitle": "Descarga la app de Android TV desde la última versión en GitHub."
   },
   "help": {
     "title": "Solución de problemas",

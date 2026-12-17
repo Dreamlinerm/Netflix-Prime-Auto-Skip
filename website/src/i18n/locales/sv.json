@@ -74,7 +74,9 @@
   },
   "install": {
     "title": "Välj din webbläsare",
-    "subtitle": "Hämta Streaming Enhanced från din webbläsares tilläggsbutik."
+    "subtitle": "Hämta Streaming Enhanced från din webbläsares tilläggsbutik.",
+    "androidTitle": "Android TV",
+    "androidSubtitle": "Hämta Android TV-appen från den senaste utgåvan på GitHub."
   },
   "help": {
     "title": "Felsökning",

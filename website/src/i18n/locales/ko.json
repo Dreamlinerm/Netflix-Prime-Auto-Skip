@@ -74,7 +74,9 @@
   },
   "install": {
     "title": "브라우저 선택",
-    "subtitle": "브라우저의 확장 프로그램 스토어에서 Streaming Enhanced를 받으세요."
+    "subtitle": "브라우저의 확장 프로그램 스토어에서 Streaming Enhanced를 받으세요.",
+    "androidTitle": "Android TV",
+    "androidSubtitle": "최신 GitHub 릴리스에서 Android TV 앱을 다운로드하세요."
   },
   "help": {
     "title": "문제 해결",

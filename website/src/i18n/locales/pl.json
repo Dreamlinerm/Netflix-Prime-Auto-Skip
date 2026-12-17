@@ -74,7 +74,9 @@
   },
   "install": {
     "title": "Wybierz przeglądarkę",
-    "subtitle": "Pobierz Streaming Enhanced ze sklepu z rozszerzeniami swojej przeglądarki."
+    "subtitle": "Pobierz Streaming Enhanced ze sklepu z rozszerzeniami swojej przeglądarki.",
+    "androidTitle": "Android TV",
+    "androidSubtitle": "Pobierz aplikację na Android TV z najnowszego wydania na GitHubie."
   },
   "help": {
     "title": "Rozwiązywanie problemów",

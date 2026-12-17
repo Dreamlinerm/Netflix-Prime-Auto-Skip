@@ -1,3 +1,4 @@
+import androidLogo from "@/assets/browsers/android.svg";
 import chromeLogo from "@/assets/browsers/chrome.svg";
 import firefoxLogo from "@/assets/browsers/firefox.svg";
 import edgeLogo from "@/assets/browsers/microsoft-edge.svg";
@@ -30,6 +31,20 @@ export const stores = [
     href: "https://microsoftedge.microsoft.com/addons/detail/streaming-enhanced-netfli/dhfpagghjamocfaaignghcljfpppelff",
   },
 ];
+
+/**
+ * Android TV app, from the newest GitHub release whose tag starts with
+ * `tagPrefix`. The install page looks it up at `releasesApiUrl`; `href` is
+ * shown until then, or if that fails.
+ */
+export const androidTvStore = {
+  name: "Android TV",
+  logo: androidLogo,
+  href: `${repositoryUrl}/releases/latest`,
+  releasesApiUrl:
+    "https://api.github.com/repos/Dreamlinerm/Netflix-Prime-Auto-Skip/releases?per_page=100",
+  tagPrefix: "android-v",
+};
 
 export const services = [
   "Netflix",

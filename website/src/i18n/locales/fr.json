@@ -74,7 +74,9 @@
   },
   "install": {
     "title": "Choisissez votre navigateur",
-    "subtitle": "Obtenez Streaming Enhanced dans la boutique d’extensions de votre navigateur."
+    "subtitle": "Obtenez Streaming Enhanced dans la boutique d’extensions de votre navigateur.",
+    "androidTitle": "Android TV",
+    "androidSubtitle": "Téléchargez l’application Android TV depuis la dernière version sur GitHub."
   },
   "help": {
     "title": "Dépannage",

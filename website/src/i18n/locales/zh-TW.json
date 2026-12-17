@@ -74,7 +74,9 @@
   },
   "install": {
     "title": "選擇你的瀏覽器",
-    "subtitle": "從瀏覽器的擴充功能商店取得 Streaming Enhanced。"
+    "subtitle": "從瀏覽器的擴充功能商店取得 Streaming Enhanced。",
+    "androidTitle": "Android TV",
+    "androidSubtitle": "從 GitHub 最新發行版本下載 Android TV 應用程式。"
   },
   "help": {
     "title": "疑難排解",

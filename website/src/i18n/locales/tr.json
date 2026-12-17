@@ -74,7 +74,9 @@
   },
   "install": {
     "title": "Tarayıcını seç",
-    "subtitle": "Streaming Enhanced'ı tarayıcının eklenti mağazasından edin."
+    "subtitle": "Streaming Enhanced'ı tarayıcının eklenti mağazasından edin.",
+    "androidTitle": "Android TV",
+    "androidSubtitle": "Android TV uygulamasını GitHub'daki en son sürümden indirin."
   },
   "help": {
     "title": "Sorun giderme",
