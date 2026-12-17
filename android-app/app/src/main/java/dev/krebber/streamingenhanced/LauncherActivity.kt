@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Looper
+import android.webkit.WebSettings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -67,6 +69,12 @@ class LauncherActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Loading WebView's code takes a while on TVs. Do it while the user picks a service, so
+        // the site opens sooner.
+        Looper.myQueue().addIdleHandler {
+            WebSettings.getDefaultUserAgent(this)
+            false
+        }
         val storage = ExtensionStorage(this)
         val schema = SettingsSchema.load(this)
         val settingsFor = intent.getStringExtra(EXTRA_SETTINGS_FOR)

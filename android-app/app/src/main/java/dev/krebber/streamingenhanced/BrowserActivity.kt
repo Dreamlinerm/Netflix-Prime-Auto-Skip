@@ -14,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.net.http.SslError
 import android.webkit.SslErrorHandler
@@ -61,11 +62,9 @@ class BrowserActivity : ComponentActivity() {
         loadedStartUrl = storage.startUrl(service)
 
         root = FrameLayout(this)
-        webView = WebView(this)
-        root.addView(webView, FrameLayout.LayoutParams(MATCH, MATCH))
         setContentView(root)
         hideSystemBars()
-        setUpWebView()
+        createWebView()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = goBack()
         })
@@ -76,7 +75,14 @@ class BrowserActivity : ComponentActivity() {
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    private fun setUpWebView() {
+    private fun createWebView() {
+        webView = WebView(this)
+        // Below the update hint. Black like the sites, instead of a white flash while loading.
+        webView.setBackgroundColor(Color.BLACK)
+        root.addView(webView, 0, FrameLayout.LayoutParams(MATCH, MATCH))
+        // The site fills the screen: its renderer gets the same priority as the app, so Android
+        // kills it later when memory runs low. Not while the app is in the background.
+        webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true)
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
         with(webView.settings) {
@@ -136,6 +142,14 @@ class BrowserActivity : ComponentActivity() {
                 showError(getString(R.string.ssl_error, error.url))
             }
 
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                // TVs have little memory, and Android kills the renderer first when it runs out.
+                // Without this, the whole app would crash with it.
+                Log.w(TAG, "WebView renderer gone (crashed: ${detail.didCrash()}), starting a new one")
+                replaceWebView(view)
+                return true
+            }
+
             override fun onPageFinished(view: WebView, url: String) {
                 if (!injectAfterLoad) return
                 // Old WebViews: the scripts guard against running twice per page.
@@ -166,6 +180,19 @@ class BrowserActivity : ComponentActivity() {
             override fun onHideCustomView() = removeFullscreenView()
         }
         webView.requestFocus()
+    }
+
+    /** A WebView whose renderer is gone cannot be used anymore: reloads its page in a new one. */
+    private fun replaceWebView(dead: WebView) {
+        if (dead !== webView) return
+        val url = dead.url?.takeIf { it.startsWith("https://") } ?: storage.startUrl(service)
+        fullscreenView?.let { root.removeView(it) }
+        fullscreenView = null
+        fullscreenCallback = null
+        root.removeView(dead)
+        dead.destroy()
+        createWebView()
+        webView.loadUrl(url)
     }
 
     /** WebView shows an empty page when loading fails; the user would only see black. */
@@ -330,8 +357,11 @@ class BrowserActivity : ComponentActivity() {
         }
     }
 
-    private fun asset(name: String): String =
+    private val assetCache = HashMap<String, String>()
+
+    private fun asset(name: String): String = assetCache.getOrPut(name) {
         assets.open("extension/$name").bufferedReader().use { it.readText() }
+    }
 
     companion object {
         private const val TAG = "BrowserActivity"
