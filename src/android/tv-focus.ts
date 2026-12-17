@@ -5,7 +5,6 @@ import {
 	deepContains,
 	deepQueryAll,
 	elementAt,
-	nativeLeave,
 	nativePointer,
 	overlayParent,
 	parentOf,
@@ -46,7 +45,7 @@ const HOVER_STILL_FRAMES = 3
  * the mouse with heavy work (Prime Video enlarges cards and loads their details, up to a
  * second on TV devices): moving through a row skips it, like TV apps show details on a stop.
  */
-const HOVER_DELAY_MS = 700
+const HOVER_DELAY_MS = 500
 /** The previous element and the direction that left it, so the opposite direction returns to it. */
 let previous: { element: Element; direction: Direction } | null = null
 
@@ -84,6 +83,63 @@ let hideWhen: () => boolean = () => false
 
 export function setHideCheck(check: () => boolean) {
 	hideWhen = check
+}
+
+/**
+ * The element the mouse was moved onto, and its size before. Sites open details on hover
+ * (Prime Video enlarges the card and shows its buttons below it), over the elements around it.
+ */
+let hovered: { element: Element; rect: Rect } | null = null
+/** How long a move waits at most for what the hover opened to close. */
+const UNHOVER_MAX_MS = 500
+
+/** A place without clickable elements for the mouse: the edges of the window next to the element. */
+function emptyPoint(): { x: number; y: number } | null {
+	const point = focusPoint()
+	const y = Math.min(Math.max(point?.y ?? window.innerHeight / 2, 1), window.innerHeight - 2)
+	for (const [x, py] of [
+		[1, y],
+		[window.innerWidth - 2, y],
+		[1, window.innerHeight - 2],
+	]) {
+		const hit = elementAt(x, py)
+		if (hit && !hit.closest(CANDIDATES) && !(hovered && deepContains(hovered.element, hit))) return { x, y: py }
+	}
+	return null
+}
+
+/** Moves the mouse off the hovered element, so the site closes what it opened. */
+function leaveHovered() {
+	hovered = null
+	const point = emptyPoint()
+	if (point) nativePointer("move", point.x, point.y)
+}
+
+function sameSize(a: Rect, b: Rect): boolean {
+	return Math.abs(a.width - b.width) < 2 && Math.abs(a.height - b.height) < 2
+}
+
+/**
+ * Before a move from the hovered element: moves the mouse away and waits until the element
+ * is back to its size, so the move does not go to the buttons the hover opened, which then
+ * close, or skip the elements they cover.
+ */
+export async function unhover(): Promise<void> {
+	const element = focused()
+	if (!hovered || hovered.element !== element || hoverAtOnce()) return
+	const before = hovered.rect
+	leaveHovered()
+	const start = performance.now()
+	while (performance.now() - start < UNHOVER_MAX_MS) {
+		if (sameSize(toRect(element!.getBoundingClientRect()), before)) return
+		await new Promise((resolve) => requestAnimationFrame(resolve))
+	}
+}
+
+/** Whether a move first waits for what the hover opened to close. */
+export function hoverOpen(): boolean {
+	const element = focused()
+	return !!hovered && hovered.element === element && !hoverAtOnce()
 }
 
 /** Set by the caller: whether the mouse follows the highlight at once (in the player). */
@@ -185,6 +241,7 @@ export function reparentRing() {
 export function clearFocus() {
 	hideRing()
 	hoverPending = false
+	hovered = null
 	clearTimeout(hoverTimer)
 	hoverTimer = undefined
 	current = null
@@ -298,6 +355,9 @@ function isReachable(element: Element, rect: Rect): boolean {
 	for (const [px, py] of points) {
 		const hit = elementAt(px, py)
 		if (!hit) continue
+		// Nothing on top: sites turn off pointer events while the page scrolls (Prime Video),
+		// then the hit goes through everything to the page.
+		if (hit === document.documentElement || hit === document.body) return true
 		if (hit === element || deepContains(element, hit)) return true
 		// Some cards put a transparent button or link over each other: either one is fine.
 		if (deepContains(hit, element) && hit.matches(CANDIDATES)) return true
@@ -526,7 +586,7 @@ export function focusElement(element: Element, direction?: Direction) {
 	}
 	// Off the previous element at once: sites close what they opened on hover, such as
 	// Prime Video's details, which cover the cards around it and so also where the mouse goes next.
-	nativeLeave()
+	if (hovered && hovered.element !== element) leaveHovered()
 	hoverTimer = setTimeout(() => {
 		hoverTimer = undefined
 		// Still scrolling: the ring sends it once the page stops.
@@ -551,8 +611,11 @@ export function hoverPoint(): { x: number; y: number } | null {
 /** Moves the mouse onto the element, for sites that show details or controls on hover. */
 export function hoverFocused() {
 	const point = hoverPoint()
-	if (point && point.x >= 0 && point.y >= 0 && point.x < window.innerWidth && point.y < window.innerHeight)
+	const element = focused()
+	if (point && point.x >= 0 && point.y >= 0 && point.x < window.innerWidth && point.y < window.innerHeight) {
+		if (element) hovered = { element, rect: toRect(element.getBoundingClientRect()) }
 		nativePointer("move", point.x, point.y)
+	}
 }
 
 /** The reachable element nearest to (x, y), to start from. */
@@ -575,7 +638,15 @@ export function focusNearest(x: number, y: number, within?: (element: Element) =
 }
 
 /** Moves the highlight. Returns false when nothing is in that direction. */
-export function moveFocus(direction: Direction, within?: (element: Element) => boolean): boolean {
+/** The footer of the page. */
+const FOOTER = "footer, [role='contentinfo']"
+
+/**
+ * Moves the highlight. Returns false when nothing is in that direction. Down does not go
+ * into the footer of the page unless [enterFooter]: sites load more rows when the page
+ * scrolls near its end (Prime Video), and the footer is only where the page ends for now.
+ */
+export function moveFocus(direction: Direction, within?: (element: Element) => boolean, enterFooter = false): boolean {
 	const element = focused()
 	if (!element) {
 		if (location.href === focusUrl) {
@@ -596,17 +667,22 @@ export function moveFocus(direction: Direction, within?: (element: Element) => b
 		return focusNearest(window.innerWidth * 0.1, window.innerHeight * 0.4, within)
 	}
 	const from = toRect(element.getBoundingClientRect())
+	const skipFooter = !enterFooter && direction === "down" && !element.closest(FOOTER)
+	const allowed = skipFooter ? (each: Element) => !each.closest(FOOTER) && (!within || within(each)) : within
 	// First among the elements near the window, where moves almost always go. A target out
 	// of line may mean that the one in line is further out, such as the next card of a carousel.
 	const near = candidates(true)
-	if (near.some((candidate) => candidate.element === element) && moveFrom(element, from, near, direction, within, true))
+	if (
+		near.some((candidate) => candidate.element === element) &&
+		moveFrom(element, from, near, direction, allowed, true)
+	)
 		return true
 	const all = candidates()
 	// A dialog opened over the element: continue in the dialog.
 	if (!all.some((candidate) => candidate.element === element)) {
 		return focusNearest(from.left + from.width / 2, from.top + from.height / 2, within)
 	}
-	return moveFrom(element, from, all, direction, within)
+	return moveFrom(element, from, all, direction, allowed)
 }
 
 function moveFrom(

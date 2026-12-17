@@ -15,18 +15,12 @@ import org.json.JSONObject
 /**
  * Turns the remote cursor of src/android/tv-navigation.ts into real mouse input, so sites
  * react as to a mouse: hover menus, player controls, and clicks that check `isTrusted`.
- * Messages are `{ action: "move" | "click", x, y }` with x and y as fractions of the window,
- * and `{ action: "leave" }`, which moves the mouse out of the page: sites close what they
- * opened on hover.
+ * Messages are `{ action: "move" | "click", x, y }` with x and y as fractions of the window.
  * It also remembers the navigation mode (focus or cursor) across pages: `{ action: "getMode" }`
  * replies `{ mode }`, and `{ action: "setMode", mode }` stores it.
  */
 class MousePointer(private val prefs: SharedPreferences, private val target: () -> View) :
     WebViewCompat.WebMessageListener {
-    /** Where the mouse is, as the page leaves it there. */
-    private var lastX = 0f
-    private var lastY = 0f
-
     override fun onPostMessage(
         view: WebView,
         message: WebMessageCompat,
@@ -46,10 +40,6 @@ class MousePointer(private val prefs: SharedPreferences, private val target: () 
                 if (mode == "focus" || mode == "cursor") prefs.edit().putString(MODE_KEY, mode).apply()
                 return
             }
-            "leave" -> {
-                target().dispatchGenericMotionEvent(event(MotionEvent.ACTION_HOVER_EXIT, lastX, lastY, 0))
-                return
-            }
         }
         val x = json.optDouble("x", Double.NaN)
         val y = json.optDouble("y", Double.NaN)
@@ -57,8 +47,6 @@ class MousePointer(private val prefs: SharedPreferences, private val target: () 
         val targetView = target()
         val px = (x * targetView.width).toFloat()
         val py = (y * targetView.height).toFloat()
-        lastX = px
-        lastY = py
         when (json.optString("action")) {
             "move" -> targetView.dispatchGenericMotionEvent(event(MotionEvent.ACTION_HOVER_MOVE, px, py, 0))
             "click" -> click(targetView, px, py)

@@ -45,6 +45,8 @@ let idleTimer: ReturnType<typeof setTimeout> | undefined
 let keepControlsTimer: ReturnType<typeof setInterval> | undefined
 let wiggle = 1
 let lastSeek = 0
+/** Whether a move waits for the site to close what the mouse opened. Presses meanwhile are dropped. */
+let unhovering = false
 /** When the last move of the highlight was done. Repeats of a held key that arrived before are dropped. */
 let navigatedAt = 0
 
@@ -293,6 +295,19 @@ function navigate(direction: focusMode.Direction, repeat: boolean) {
 		cursorMode.moveCursor(dx, dy, repeat, cursorHideDelay())
 		return
 	}
+	if (focusMode.hoverOpen()) {
+		// The site's details for the hovered element cover the elements around it: wait until they closed.
+		unhovering = true
+		void focusMode.unhover().then(() => {
+			unhovering = false
+			moveFocused(direction)
+		})
+		return
+	}
+	moveFocused(direction)
+}
+
+function moveFocused(direction: focusMode.Direction) {
 	const within = withinPlayer()
 	if (!focusMode.focused()) {
 		// The first press on a page. Some pages hide their buttons until the mouse moves
@@ -341,7 +356,7 @@ function onKeyDown(event: KeyboardEvent) {
 			}
 		} else if (editing && (!vertical || mode === "cursor")) {
 			handled = false
-		} else if (event.repeat && mode === "focus" && event.timeStamp < navigatedAt) {
+		} else if (unhovering || (event.repeat && mode === "focus" && event.timeStamp < navigatedAt)) {
 			// Held keys repeat faster than slow pages find the next element. Repeats that
 			// queued up meanwhile would keep moving the highlight after the key is released.
 		} else {
