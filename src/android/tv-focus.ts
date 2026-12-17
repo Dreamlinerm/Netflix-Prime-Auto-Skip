@@ -34,6 +34,11 @@ let stillFrames = 0
 let lastShownCheck = 0
 /** What the ring shows, to only touch its style when that changes. */
 let ringBox = ""
+/** Whether the next change of the ring is a move to another element, which slides. */
+let slideNext = false
+/** Whether the mouse still has to go onto the element, once it stops moving. */
+let hoverPending = false
+const HOVER_STILL_FRAMES = 3
 /** The previous element and the direction that left it, so the opposite direction returns to it. */
 let previous: { element: Element; direction: Direction } | null = null
 
@@ -105,10 +110,21 @@ function updateRing() {
 	if (box !== ringBox) {
 		ringBox = box
 		stillFrames = 0
+		// Only a move to another element slides. While the page scrolls, a transition
+		// restarting every frame would trail behind the element.
+		const transition = slideNext ? RING_TRANSITION : "none"
+		if (ring.style.transition !== transition) ring.style.transition = transition
 		ring.style.transform = `translate(${x}px,${y}px)`
 		ring.style.width = `${width}px`
 		ring.style.height = `${height}px`
 	} else stillFrames++
+	slideNext = false
+	// The mouse goes onto the element once the page stopped scrolling, else it would hover
+	// what scrolls under it (Prime Video enlarges cards under the mouse).
+	if (hoverPending && stillFrames >= HOVER_STILL_FRAMES) {
+		hoverPending = false
+		hoverFocused()
+	}
 	// Follow scrolling and animations of the page every frame while it moves, else check now and then.
 	if (stillFrames < STILL_FRAMES) ringFrame = requestAnimationFrame(updateRing)
 	else ringTimer = setTimeout(updateRing, IDLE_CHECK_MS)
@@ -130,12 +146,10 @@ function showRing() {
 	element.style.display = "block"
 	lastShownCheck = 0
 	// From where it was hidden, the ring would slide across the screen.
+	slideNext = !hidden
 	if (hidden) {
-		element.style.transition = "none"
 		ringBox = ""
 		updateRing()
-		void element.offsetWidth
-		element.style.transition = RING_TRANSITION
 	}
 	followElement()
 }
@@ -155,6 +169,7 @@ export function reparentRing() {
 
 export function clearFocus() {
 	hideRing()
+	hoverPending = false
 	current = null
 	previous = null
 }
@@ -330,10 +345,46 @@ function modalRoot(all: { element: Element; rect: Rect }[]): Element | null {
 	return null
 }
 
-function candidates(): { element: Element; rect: Rect }[] {
+/**
+ * Whether elements lie within a window's size of the window, kept up to date by the
+ * browser. Measuring each element is slow on TV devices, and start pages have hundreds
+ * of links: moves measure only these. `scrollMargin` lets cards just outside a carousel count.
+ */
+const nearWindow = new WeakMap<Element, boolean>()
+let nearObserver: IntersectionObserver | null | undefined
+
+function nearFilter(): ((element: Element) => boolean) | null {
+	if (nearObserver === undefined) {
+		// Without scrollMargin, cards outside a carousel would never count as near.
+		nearObserver =
+			"IntersectionObserver" in window && "scrollMargin" in IntersectionObserver.prototype
+				? new IntersectionObserver(
+						(entries) => {
+							for (const entry of entries) nearWindow.set(entry.target, entry.isIntersecting)
+						},
+						{ rootMargin: "100%", scrollMargin: "100%" } as IntersectionObserverInit,
+					)
+				: null
+	}
+	const observer = nearObserver
+	if (!observer) return null
+	return (element) => {
+		const near = nearWindow.get(element)
+		if (near !== undefined) return near
+		// New elements are measured until the observer has checked them.
+		nearWindow.set(element, true)
+		observer.observe(element)
+		return true
+	}
+}
+
+/** The clickable elements, measured. With [nearOnly], only those near the window. */
+function candidates(nearOnly = false): { element: Element; rect: Rect }[] {
+	const near = nearOnly ? nearFilter() : null
 	const all: { element: Element; rect: Rect }[] = []
 	for (const element of deepQueryAll(CANDIDATES)) {
 		if (element.id === "streaming-enhanced-focus") continue
+		if (near && !near(element)) continue
 		const rect = element.getBoundingClientRect()
 		if (rect.width < MIN_SIZE || rect.height < MIN_SIZE) continue
 		all.push({ element, rect: toRect(rect) })
@@ -426,7 +477,8 @@ export function focusElement(element: Element, direction?: Direction) {
 	focusUrl = location.href
 	const rect = element.getBoundingClientRect()
 	const margin = window.innerHeight * 0.08
-	if (!isVisibleInWindow(rect, margin)) {
+	const scrolls = !isVisibleInWindow(rect, margin)
+	if (scrolls) {
 		// Fixed headers cover the top edge.
 		const verticallyVisible = rect.top >= margin && rect.bottom <= window.innerHeight - margin
 		const horizontallyVisible = rect.left >= 0 && rect.right <= window.innerWidth
@@ -440,7 +492,8 @@ export function focusElement(element: Element, direction?: Direction) {
 	// Site styles for keyboard focus. Text fields would open the keyboard: OK does that.
 	if (element instanceof HTMLElement && !isEditable(element)) element.focus({ preventScroll: true })
 	showRing()
-	hoverFocused()
+	hoverPending = scrolls && ring?.style.display !== "none"
+	if (!hoverPending) hoverFocused()
 }
 
 /**
@@ -502,11 +555,27 @@ export function moveFocus(direction: Direction, within?: (element: Element) => b
 		return focusNearest(window.innerWidth * 0.1, window.innerHeight * 0.4, within)
 	}
 	const from = toRect(element.getBoundingClientRect())
+	// First among the elements near the window, where moves almost always go. A target out
+	// of line may mean that the one in line is further out, such as the next card of a carousel.
+	const near = candidates(true)
+	if (near.some((candidate) => candidate.element === element) && moveFrom(element, from, near, direction, within, true))
+		return true
 	const all = candidates()
 	// A dialog opened over the element: continue in the dialog.
 	if (!all.some((candidate) => candidate.element === element)) {
 		return focusNearest(from.left + from.width / 2, from.top + from.height / 2, within)
 	}
+	return moveFrom(element, from, all, direction, within)
+}
+
+function moveFrom(
+	element: Element,
+	from: Rect,
+	all: { element: Element; rect: Rect }[],
+	direction: Direction,
+	within?: (element: Element) => boolean,
+	inBeamOnly = false,
+): boolean {
 	// Back to where the opposite direction came from, like rows that remember their position.
 	if (
 		previous &&
@@ -533,10 +602,18 @@ export function moveFocus(direction: Direction, within?: (element: Element) => b
 	scored.sort((a, b) => a.score - b.score)
 	for (const candidate of scored) {
 		if (!isReachable(candidate.element, candidate.rect)) continue
+		if (inBeamOnly && !inBeam(from, candidate.rect, direction)) return false
 		focusElement(candidate.element, direction)
 		return true
 	}
 	return false
+}
+
+/** Whether [to] overlaps [from] across [direction], like the next card of a row. */
+function inBeam(from: Rect, to: Rect, direction: Direction): boolean {
+	return direction === "left" || direction === "right"
+		? overlap(from.top, from.bottom, to.top, to.bottom) > 0
+		: overlap(from.left, from.right, to.left, to.right) > 0
 }
 
 /** Clicks the highlighted element like a mouse. */
