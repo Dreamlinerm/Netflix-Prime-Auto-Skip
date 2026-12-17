@@ -60,6 +60,17 @@ async function startAmazon() {
 			video.playbackRate = videoSpeed.value
 		}
 	}, 200)
+	// keeps the speed slider in sync when the speed is changed with Amazon's own UI
+	document.addEventListener(
+		"ratechange",
+		(event: Event) => {
+			const video = event.target as HTMLVideoElement
+			if (settings.value.Amazon?.speedSlider && video instanceof HTMLVideoElement) {
+				videoSpeed.value = video.playbackRate
+			}
+		},
+		true,
+	)
 	if (settings.value?.Video?.doubleClick) Amazon_doubleClick()
 	if (settings.value.Amazon?.speedSlider) Amazon_SpeedKeyboard()
 	AmazonObserver.observe(document, config)
