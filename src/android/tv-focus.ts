@@ -34,8 +34,22 @@ let stillFrames = 0
 let lastShownCheck = 0
 /** What the ring shows, to only touch its style when that changes. */
 let ringBox = ""
-/** Whether the next change of the ring is a move to another element, which slides. */
-let slideNext = false
+/**
+ * Where the element ends up while the page scrolls to it: the ring waits there, instead of
+ * appearing where the element was and riding along with the scroll.
+ */
+let scrollTarget: ScrollTarget | null = null
+interface ScrollTarget {
+	element: Element
+	top: number
+	until: number
+	/** The element's last top, and in how many frames since then it did not move after it started to. */
+	lastTop: number
+	moved: boolean
+	stillFrames: number
+}
+/** How long the ring waits at the target at most, in case the page scrolls somewhere else. */
+const SCROLL_TARGET_MS = 1500
 /** Whether the mouse still has to go onto the element, once it rested there and stopped moving. */
 let hoverPending = false
 let hoverTimer: ReturnType<typeof setTimeout> | undefined
@@ -60,14 +74,12 @@ export function focusPoint(): { x: number; y: number } | null {
 	return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
 }
 
-const RING_TRANSITION = "transform .12s ease-out,width .12s ease-out,height .12s ease-out"
-
 function ensureRing(): HTMLDivElement {
 	if (!ring) {
 		ring = document.createElement("div")
 		ring.id = "streaming-enhanced-focus"
 		// Moved with transform, in its own layer, so following the element does not lay out or repaint the page.
-		ring.style.cssText = `position:fixed;left:0;top:0;box-sizing:border-box;border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 2px rgba(0,174,239,.9),0 0 18px 4px rgba(0,174,239,.55);z-index:2147483647;pointer-events:none;display:none;contain:strict;will-change:transform;transition:${RING_TRANSITION};`
+		ring.style.cssText = `position:fixed;left:0;top:0;box-sizing:border-box;border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 2px rgba(0,174,239,.9),0 0 18px 4px rgba(0,174,239,.55);z-index:2147483647;pointer-events:none;display:none;contain:strict;will-change:transform;`
 		window.addEventListener("scroll", followElement, { capture: true, passive: true })
 		window.addEventListener("resize", followElement, { passive: true })
 	}
@@ -173,23 +185,34 @@ function updateRing() {
 		return
 	}
 	lastRect = rect!
+	let top = rect!.top
+	if (scrollTarget) {
+		const target = scrollTarget
+		const arrived = Math.abs(rect!.top - target.top) < 2
+		if (rect!.top !== target.lastTop) {
+			target.moved = true
+			target.stillFrames = 0
+			target.lastTop = rect!.top
+		} else if (target.moved) target.stillFrames++
+		// The scroll ended elsewhere, as the page changed meanwhile: the ring goes to the element.
+		const stopped = target.stillFrames >= HOVER_STILL_FRAMES
+		if (target.element !== element || arrived || stopped || now > target.until) scrollTarget = null
+		else top = target.top
+	}
 	const x = Math.round(rect!.left - RING_PADDING)
-	const y = Math.round(rect!.top - RING_PADDING)
+	const y = Math.round(top - RING_PADDING)
 	const width = Math.round(rect!.width + RING_PADDING * 2)
 	const height = Math.round(rect!.height + RING_PADDING * 2)
 	const box = `${x},${y},${width},${height}`
 	if (box !== ringBox) {
 		ringBox = box
 		stillFrames = 0
-		// Only a move to another element slides. While the page scrolls, a transition
-		// restarting every frame would trail behind the element.
-		const transition = slideNext ? RING_TRANSITION : "none"
-		if (ring.style.transition !== transition) ring.style.transition = transition
+		// No transition: the ring jumps to the new element, which is quicker on slow devices.
 		ring.style.transform = `translate(${x}px,${y}px)`
 		ring.style.width = `${width}px`
 		ring.style.height = `${height}px`
-	} else stillFrames++
-	slideNext = false
+	} else if (scrollTarget) stillFrames = 0
+	else stillFrames++
 	// The mouse goes onto the element once the page stopped scrolling, else it would hover
 	// what scrolls under it.
 	if (hoverPending && !hoverTimer && stillFrames >= HOVER_STILL_FRAMES) {
@@ -216,8 +239,6 @@ function showRing() {
 	const hidden = element.style.display === "none"
 	element.style.display = "block"
 	lastShownCheck = 0
-	// From where it was hidden, the ring would slide across the screen.
-	slideNext = !hidden
 	if (hidden) {
 		ringBox = ""
 		updateRing()
@@ -242,6 +263,7 @@ export function clearFocus() {
 	hideRing()
 	hoverPending = false
 	hovered = null
+	scrollTarget = null
 	clearTimeout(hoverTimer)
 	hoverTimer = undefined
 	current = null
@@ -540,6 +562,34 @@ function score(from: Rect, to: Rect, direction: Direction): number | null {
 	return major + gap * 3 + offset * 0.2 + outOfBeam
 }
 
+/**
+ * Where scrollIntoView with `block: "center"` puts the element, when the page itself scrolls
+ * to it. Null when a container inside the page scrolls instead.
+ */
+function windowScrollTarget(element: Element, rect: DOMRect): ScrollTarget | null {
+	for (
+		let el = element.parentElement;
+		el && el !== document.body && el !== document.documentElement;
+		el = el.parentElement
+	) {
+		if (el.scrollHeight > el.clientHeight && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return null
+	}
+	const page = document.scrollingElement ?? document.documentElement
+	const maxScroll = page.scrollHeight - window.innerHeight
+	const scroll = Math.max(
+		-window.scrollY,
+		Math.min(maxScroll - window.scrollY, rect.top - (window.innerHeight - rect.height) / 2),
+	)
+	return {
+		element,
+		top: rect.top - scroll,
+		until: performance.now() + SCROLL_TARGET_MS,
+		lastTop: rect.top,
+		moved: false,
+		stillFrames: 0,
+	}
+}
+
 function isVisibleInWindow(rect: Rect, margin: number): boolean {
 	return (
 		rect.top >= margin &&
@@ -557,6 +607,7 @@ export function focusElement(element: Element, direction?: Direction) {
 	const rect = element.getBoundingClientRect()
 	const margin = window.innerHeight * 0.08
 	const scrolls = !isVisibleInWindow(rect, margin)
+	scrollTarget = null
 	if (scrolls) {
 		// Fixed headers cover the top edge.
 		const verticallyVisible = rect.top >= margin && rect.bottom <= window.innerHeight - margin
@@ -567,6 +618,7 @@ export function focusElement(element: Element, direction?: Direction) {
 			block: verticallyVisible ? "nearest" : "center",
 			inline: horizontallyVisible ? "nearest" : "center",
 		})
+		if (!verticallyVisible) scrollTarget = windowScrollTarget(element, rect)
 	}
 	// Site styles for keyboard focus. Text fields would open the keyboard: OK does that.
 	if (element instanceof HTMLElement && !isEditable(element)) element.focus({ preventScroll: true })
