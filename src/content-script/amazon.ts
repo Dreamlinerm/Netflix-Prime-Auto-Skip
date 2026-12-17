@@ -51,7 +51,12 @@ async function startAmazon() {
 	setInterval(() => {
 		const video = document.querySelector(AmazonVideoClass) as HTMLVideoElement | null
 		const adTimer = document.querySelector(".dv-player-fullscreen .atvwebplayersdk-ad-timer-remaining-time")
-		if (video && !adTimer?.checkVisibility() && video.playbackRate !== videoSpeed.value) {
+		if (
+			settings.value.Amazon?.speedSlider &&
+			video &&
+			!adTimer?.checkVisibility() &&
+			video.playbackRate !== videoSpeed.value
+		) {
 			video.playbackRate = videoSpeed.value
 		}
 	}, 200)

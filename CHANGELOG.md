@@ -3,6 +3,7 @@
 # 1.1.115
 
 - Netflix: fix ad skipping for some regions.
+- Prime video: fix bug cannot change speed with amazon ui.
 
 # 1.1.114
 
