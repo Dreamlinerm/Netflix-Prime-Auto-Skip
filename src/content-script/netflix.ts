@@ -220,7 +220,7 @@ function Netflix_SkipAdInterval() {
 		}
 		const video = document.querySelector("video")
 		// .default-ltr-cache-mmvz9h or ltr-mmvz9h
-		const adLength = parseAdTime(document.querySelector('span[class*="mmvz9h"]')?.textContent)
+		const adLength = parseAdTime(document.querySelector('[data-uia="ads-info-time"]')?.textContent)
 		// 16 max but too fast
 		if (video && (adLength || lastAdTimeText)) {
 			let playBackRate = 8

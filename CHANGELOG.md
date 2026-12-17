@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.1.115
+
+- Netflix: fix ad skipping for some regions.
+
 # 1.1.114
 
 - Crunchyroll: Now saves and reapplies calendar button states and removes obsolete watchlist setting.
