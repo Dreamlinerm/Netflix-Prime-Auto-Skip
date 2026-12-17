@@ -50,6 +50,8 @@ interface ScrollTarget {
 }
 /** How long the ring waits at the target at most, in case the page scrolls somewhere else. */
 const SCROLL_TARGET_MS = 1500
+/** Frames in which a smooth scroll starts to move the page. */
+const SCROLL_START_FRAMES = 6
 /** Whether the mouse still has to go onto the element, once it rested there and stopped moving. */
 let hoverPending = false
 let hoverTimer: ReturnType<typeof setTimeout> | undefined
@@ -193,9 +195,10 @@ function updateRing() {
 			target.moved = true
 			target.stillFrames = 0
 			target.lastTop = rect!.top
-		} else if (target.moved) target.stillFrames++
+		} else target.stillFrames++
 		// The scroll ended elsewhere, as the page changed meanwhile: the ring goes to the element.
-		const stopped = target.stillFrames >= HOVER_STILL_FRAMES
+		// Also when the page did not start to scroll at all.
+		const stopped = target.stillFrames >= (target.moved ? HOVER_STILL_FRAMES : SCROLL_START_FRAMES)
 		if (target.element !== element || arrived || stopped || now > target.until) scrollTarget = null
 		else top = target.top
 	}
@@ -246,6 +249,114 @@ function showRing() {
 	followElement()
 }
 
+/**
+ * Whether elements of a kind show keyboard focus themselves (see focusLook), learned from
+ * the first of them: the ring then stays invisible on them, but still follows them for the mouse.
+ */
+const ownFocus = new Map<string, boolean>()
+const OWN_FOCUS_CHECK_MS = 300
+
+/** Elements of the same kind, such as the cards of a row, share tag, classes and role. */
+function focusKind(element: Element): string {
+	return `${location.host} ${element.tagName} ${element.getAttribute("class") ?? ""} ${element.getAttribute("role") ?? ""}`
+}
+
+/**
+ * The elements whose styles can show the element's focus: the element and the wrappers and
+ * children of about its size (Disney+ draws the frame on a child), and its other first
+ * descendants. Larger ancestors such as rows and carousels are left out: they also move for
+ * other reasons.
+ */
+function focusLookElements(element: Element): { boxes: Element[]; inside: Element[] } {
+	const rect = element.getBoundingClientRect()
+	const sameSize = (el: Element) => {
+		const box = el.getBoundingClientRect()
+		return (
+			box.width <= rect.width * 1.3 + 16 &&
+			box.height <= rect.height * 1.3 + 16 &&
+			box.width >= rect.width * 0.7 &&
+			box.height >= rect.height * 0.7
+		)
+	}
+	const boxes = [element]
+	for (
+		let el = element.parentElement, i = 0;
+		el && i < FOCUS_WRAPPER_LEVELS && sameSize(el);
+		el = el.parentElement, i++
+	) {
+		boxes.push(el)
+	}
+	const inside: Element[] = []
+	for (const el of Array.from(element.querySelectorAll("*")).slice(0, 12)) (sameSize(el) ? boxes : inside).push(el)
+	return { boxes, inside }
+}
+const FOCUS_WRAPPER_LEVELS = 8
+
+/**
+ * The styles that show focus, each as "none" or a value: an outline, a shadow or a thick
+ * border anywhere, and on the element and its wrappers also a frame (pseudo-element) that
+ * fades in and a scale. Other scales and fades are left out, as carousels change them too.
+ */
+function focusLook({ boxes, inside }: { boxes: Element[]; inside: Element[] }): string[] {
+	const looks: string[] = []
+	const lines = (style: CSSStyleDeclaration) => {
+		// The browser's own outline (auto) is thin, and sites often hide it in other ways.
+		const outline =
+			style.outlineStyle !== "none" && style.outlineStyle !== "auto" && style.outlineColor !== "rgba(0, 0, 0, 0)"
+		looks.push(
+			outline ? `${style.outlineStyle} ${style.outlineWidth} ${style.outlineColor}` : "none",
+			style.boxShadow,
+			parseFloat(style.borderTopWidth) >= 2 ? `${style.borderTopWidth} ${style.borderTopColor}` : "none",
+		)
+	}
+	for (const el of boxes) {
+		const style = getComputedStyle(el)
+		lines(style)
+		const scale = new DOMMatrixReadOnly(style.transform === "none" ? undefined : style.transform).a
+		looks.push(scale >= 1.02 ? "scaled" : "none")
+		for (const pseudo of ["::before", "::after"]) {
+			const pseudoStyle = getComputedStyle(el, pseudo)
+			const shown =
+				pseudoStyle.content !== "none" && parseFloat(pseudoStyle.opacity) >= 0.5 && pseudoStyle.visibility !== "hidden"
+			looks.push(shown ? "shown" : "none")
+			if (shown) lines(pseudoStyle)
+			else looks.push("none", "none", "none")
+		}
+	}
+	for (const el of inside) lines(getComputedStyle(el))
+	return looks
+}
+
+/** Whether a style that shows focus appeared or changed, other than going away. */
+function showsFocus(before: string[], after: string[]): boolean {
+	return after.some((value, i) => value !== before[i] && value !== "none" && !value.startsWith("0px"))
+}
+
+/**
+ * The element whose browser focus outline is turned off: the browser draws a thin line
+ * (orange on Android) where sites do not style focus, inside the ring.
+ */
+let noOutline: Element | null = null
+const NO_OUTLINE_ATTRIBUTE = "data-streaming-enhanced-no-outline"
+
+function hideBrowserOutline(element: Element | null) {
+	noOutline?.removeAttribute(NO_OUTLINE_ATTRIBUTE)
+	noOutline = null
+	if (!element || getComputedStyle(element).outlineStyle !== "auto") return
+	if (!document.getElementById(NO_OUTLINE_ATTRIBUTE)) {
+		const style = document.createElement("style")
+		style.id = NO_OUTLINE_ATTRIBUTE
+		style.textContent = `[${NO_OUTLINE_ATTRIBUTE}]:focus { outline: none !important; }`
+		;(document.head ?? document.documentElement).appendChild(style)
+	}
+	element.setAttribute(NO_OUTLINE_ATTRIBUTE, "")
+	noOutline = element
+}
+
+function setRingVisible(visible: boolean) {
+	if (ring) ring.style.visibility = visible ? "" : "hidden"
+}
+
 export function hideRing() {
 	if (ring) ring.style.display = "none"
 	cancelAnimationFrame(ringFrame)
@@ -264,6 +375,7 @@ export function clearFocus() {
 	hoverPending = false
 	hovered = null
 	scrollTarget = null
+	hideBrowserOutline(null)
 	clearTimeout(hoverTimer)
 	hoverTimer = undefined
 	current = null
@@ -567,12 +679,15 @@ function score(from: Rect, to: Rect, direction: Direction): number | null {
  * to it. Null when a container inside the page scrolls instead.
  */
 function windowScrollTarget(element: Element, rect: DOMRect): ScrollTarget | null {
+	// Fixed and sticky elements, such as headers, do not move with the page.
 	for (
-		let el = element.parentElement;
+		let el: Element | null = element;
 		el && el !== document.body && el !== document.documentElement;
 		el = el.parentElement
 	) {
-		if (el.scrollHeight > el.clientHeight && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return null
+		const style = getComputedStyle(el)
+		if (style.position === "fixed" || style.position === "sticky") return null
+		if (el !== element && el.scrollHeight > el.clientHeight && /(auto|scroll)/.test(style.overflowY)) return null
 	}
 	const page = document.scrollingElement ?? document.documentElement
 	const maxScroll = page.scrollHeight - window.innerHeight
@@ -621,8 +736,24 @@ export function focusElement(element: Element, direction?: Direction) {
 		if (!verticallyVisible) scrollTarget = windowScrollTarget(element, rect)
 	}
 	// Site styles for keyboard focus. Text fields would open the keyboard: OK does that.
-	if (element instanceof HTMLElement && !isEditable(element)) element.focus({ preventScroll: true })
+	const focuses = element instanceof HTMLElement && !isEditable(element)
+	const kind = focusKind(element)
+	const lookElements =
+		focuses && !ownFocus.has(kind) && !element.contains(document.activeElement) ? focusLookElements(element) : null
+	const before = lookElements && focusLook(lookElements)
+	if (focuses) element.focus({ preventScroll: true })
+	hideBrowserOutline(focuses ? element : null)
 	showRing()
+	setRingVisible(!(focuses && ownFocus.get(kind)))
+	if (before) {
+		// Sites animate their focus styles: compare once the transition is mostly done.
+		setTimeout(() => {
+			if (ownFocus.has(kind)) return
+			const shows = showsFocus(before, focusLook(lookElements!))
+			ownFocus.set(kind, shows)
+			if (current === element) setRingVisible(!shows)
+		}, OWN_FOCUS_CHECK_MS)
+	}
 	if (ring?.style.display === "none") {
 		hoverFocused()
 		return
