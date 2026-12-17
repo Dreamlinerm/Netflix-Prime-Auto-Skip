@@ -14,6 +14,8 @@
     <string name="update_available">Update to %1$s</string>
     <string name="update_downloading">Downloading update… %1$d%%</string>
     <string name="update_installing">Installing update…</string>
+    <string name="update_confirm">Install update %1$s</string>
+    <string name="update_hint">Update %1$s available: hold Back to install it</string>
     <string name="update_failed">Update failed, try again</string>
     <string name="update_search">Search for updates</string>
     <string name="update_up_to_date">You have the latest version</string>

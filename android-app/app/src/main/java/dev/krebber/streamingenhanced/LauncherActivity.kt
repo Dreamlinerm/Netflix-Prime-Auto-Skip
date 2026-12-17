@@ -62,7 +62,7 @@ class LauncherActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         resumes++
-        AppUpdater.checkIfDue(this)
+        AppUpdater.onResume(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -369,8 +369,15 @@ private fun UpdateButton() {
         is AppUpdater.State.Downloading -> Button(onClick = {}, enabled = false) {
             Text(stringResource(R.string.update_downloading, state.percent))
         }
-        is AppUpdater.State.Installing -> Button(onClick = {}, enabled = false) {
-            Text(stringResource(R.string.update_installing))
+        // The installer's confirmation does not open while the app is in the background: offer it here.
+        is AppUpdater.State.Installing -> if (state.confirm != null) {
+            Button(onClick = { AppUpdater.confirm(context) }) {
+                Text(stringResource(R.string.update_confirm, state.release.version))
+            }
+        } else {
+            Button(onClick = {}, enabled = false) {
+                Text(stringResource(R.string.update_installing))
+            }
         }
         is AppUpdater.State.Failed -> Row(verticalAlignment = Alignment.CenterVertically) {
             Button(onClick = { AppUpdater.install(context, state.release) }) {

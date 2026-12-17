@@ -49,7 +49,7 @@ android {
         buildConfigField("String", "MAL_CLIENT_ID", "\"${envValue("MAL_CLIENT_ID")}\"")
         // Debug builds can read releases from elsewhere to test updates: -PupdateFeedUrl=…
         val updateFeedUrl = (findProperty("updateFeedUrl") as String?)
-            ?: "https://api.github.com/repos/$updateRepository/releases?per_page=30"
+            ?: "https://api.github.com/repos/$updateRepository/releases?per_page=100"
         buildConfigField("String", "UPDATE_FEED_URL", "\"$updateFeedUrl\"")
     }
 

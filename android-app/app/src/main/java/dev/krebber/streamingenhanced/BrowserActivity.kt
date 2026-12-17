@@ -3,8 +3,12 @@ package dev.krebber.streamingenhanced
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.util.Log
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -19,6 +23,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.WindowCompat
@@ -39,6 +44,10 @@ class BrowserActivity : ComponentActivity() {
     private var loadedRevision = 0
     private var loadedStartUrl = ""
     private val injectAfterLoad = !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
+    private var updateHint: TextView? = null
+
+    /** Shows the update hint when a check that started on resume finds one. */
+    private val updateListener: (AppUpdater.State) -> Unit = { showUpdateHint() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -241,6 +250,10 @@ class BrowserActivity : ComponentActivity() {
         super.onResume()
         webView.onResume()
         hideSystemBars()
+        // The app often returns to a site rather than to the home screen with the update button.
+        AppUpdater.addListener(updateListener)
+        AppUpdater.onResume(this)
+        showUpdateHint()
         // Most settings only take effect when the scripts start.
         if (storage.revision != loadedRevision) {
             loadedRevision = storage.revision
@@ -256,6 +269,7 @@ class BrowserActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        AppUpdater.removeListener(updateListener)
         webView.onPause()
         CookieManager.getInstance().flush()
         super.onPause()
@@ -274,6 +288,40 @@ class BrowserActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    /** Points out an available update for a few seconds; it installs from the home screen. */
+    private fun showUpdateHint() {
+        val release = (AppUpdater.state as? AppUpdater.State.Available)?.release ?: return
+        // Not over a playing video.
+        if (fullscreenView != null || updateHint != null || !AppUpdater.takeSiteHint(this, release)) return
+        val dp = resources.displayMetrics.density
+        val hint = TextView(this).apply {
+            text = getString(R.string.update_hint, release.version)
+            setTextColor(Color.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+            setPadding((20 * dp).toInt(), (12 * dp).toInt(), (20 * dp).toInt(), (12 * dp).toInt())
+            background = GradientDrawable().apply {
+                setColor(0xE6202024.toInt())
+                cornerRadius = 12 * dp
+                setStroke((2 * dp).toInt(), 0xFF00AEEF.toInt())
+            }
+            elevation = 8 * dp
+            isFocusable = false
+        }
+        // Inside the TV's safe area.
+        root.addView(
+            hint,
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
+                .apply { setMargins(0, (27 * dp).toInt(), (48 * dp).toInt(), 0) },
+        )
+        updateHint = hint
+        hint.postDelayed({
+            hint.animate().alpha(0f).withEndAction {
+                root.removeView(hint)
+                updateHint = null
+            }
+        }, HINT_DURATION_MS)
+    }
+
     private fun hideSystemBars() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).apply {
@@ -289,6 +337,7 @@ class BrowserActivity : ComponentActivity() {
         private const val TAG = "BrowserActivity"
         private const val EXTRA_SERVICE = "service"
         private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
+        private const val HINT_DURATION_MS = 8_000L
 
         fun intent(context: Context, service: StreamingService): Intent =
             Intent(context, BrowserActivity::class.java).putExtra(EXTRA_SERVICE, service.id)
