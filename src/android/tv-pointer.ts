@@ -23,6 +23,11 @@ export function nativePointer(action: "move" | "click", x: number, y: number): b
 	return true
 }
 
+/** Moves the mouse out of the page, so sites close what they opened on hover. */
+export function nativeLeave() {
+	nativeTv()?.postMessage(JSON.stringify({ action: "leave" }))
+}
+
 export function dispatchMouse(target: Element, type: string, x: number, y: number) {
 	const init = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, view: window }
 	if (type.startsWith("pointer")) target.dispatchEvent(new PointerEvent(type, { ...init, pointerType: "mouse" }))

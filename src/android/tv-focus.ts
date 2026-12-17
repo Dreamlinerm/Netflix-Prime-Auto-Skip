@@ -5,6 +5,7 @@ import {
 	deepContains,
 	deepQueryAll,
 	elementAt,
+	nativeLeave,
 	nativePointer,
 	overlayParent,
 	parentOf,
@@ -36,9 +37,16 @@ let lastShownCheck = 0
 let ringBox = ""
 /** Whether the next change of the ring is a move to another element, which slides. */
 let slideNext = false
-/** Whether the mouse still has to go onto the element, once it stops moving. */
+/** Whether the mouse still has to go onto the element, once it rested there and stopped moving. */
 let hoverPending = false
+let hoverTimer: ReturnType<typeof setTimeout> | undefined
 const HOVER_STILL_FRAMES = 3
+/**
+ * How long the highlight rests on an element before the mouse goes there. Sites react to
+ * the mouse with heavy work (Prime Video enlarges cards and loads their details, up to a
+ * second on TV devices): moving through a row skips it, like TV apps show details on a stop.
+ */
+const HOVER_DELAY_MS = 700
 /** The previous element and the direction that left it, so the opposite direction returns to it. */
 let previous: { element: Element; direction: Direction } | null = null
 
@@ -76,6 +84,13 @@ let hideWhen: () => boolean = () => false
 
 export function setHideCheck(check: () => boolean) {
 	hideWhen = check
+}
+
+/** Set by the caller: whether the mouse follows the highlight at once (in the player). */
+let hoverAtOnce: () => boolean = () => false
+
+export function setHoverAtOnceCheck(check: () => boolean) {
+	hoverAtOnce = check
 }
 
 /** After this many frames without movement, the ring checks less often. */
@@ -120,8 +135,8 @@ function updateRing() {
 	} else stillFrames++
 	slideNext = false
 	// The mouse goes onto the element once the page stopped scrolling, else it would hover
-	// what scrolls under it (Prime Video enlarges cards under the mouse).
-	if (hoverPending && stillFrames >= HOVER_STILL_FRAMES) {
+	// what scrolls under it.
+	if (hoverPending && !hoverTimer && stillFrames >= HOVER_STILL_FRAMES) {
 		hoverPending = false
 		hoverFocused()
 	}
@@ -170,6 +185,8 @@ export function reparentRing() {
 export function clearFocus() {
 	hideRing()
 	hoverPending = false
+	clearTimeout(hoverTimer)
+	hoverTimer = undefined
 	current = null
 	previous = null
 }
@@ -492,8 +509,32 @@ export function focusElement(element: Element, direction?: Direction) {
 	// Site styles for keyboard focus. Text fields would open the keyboard: OK does that.
 	if (element instanceof HTMLElement && !isEditable(element)) element.focus({ preventScroll: true })
 	showRing()
-	hoverPending = scrolls && ring?.style.display !== "none"
-	if (!hoverPending) hoverFocused()
+	if (ring?.style.display === "none") {
+		hoverFocused()
+		return
+	}
+	clearTimeout(hoverTimer)
+	hoverTimer = undefined
+	hoverPending = true
+	// Players hide their controls when the mouse leaves: there, it goes along at once.
+	if (hoverAtOnce()) {
+		if (!scrolls) {
+			hoverPending = false
+			hoverFocused()
+		}
+		return
+	}
+	// Off the previous element at once: sites close what they opened on hover, such as
+	// Prime Video's details, which cover the cards around it and so also where the mouse goes next.
+	nativeLeave()
+	hoverTimer = setTimeout(() => {
+		hoverTimer = undefined
+		// Still scrolling: the ring sends it once the page stops.
+		if (hoverPending && stillFrames >= HOVER_STILL_FRAMES) {
+			hoverPending = false
+			hoverFocused()
+		}
+	}, HOVER_DELAY_MS)
 }
 
 /**

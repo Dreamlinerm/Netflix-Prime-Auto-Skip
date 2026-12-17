@@ -413,6 +413,7 @@ function start() {
 		focusMode.reparentRing()
 	})
 	focusMode.setHideCheck(inPlayer)
+	focusMode.setHoverAtOnceCheck(() => !!playerVideo())
 	document.addEventListener("playing", enterFullscreen, true)
 	;(globalThis as { __seTv?: unknown }).__seTv = { back }
 	// The app remembers the mode.
