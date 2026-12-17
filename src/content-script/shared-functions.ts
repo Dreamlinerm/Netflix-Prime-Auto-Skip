@@ -434,6 +434,24 @@ function isElementVisible(el: HTMLElement): boolean {
 	return visible
 }
 
+/**
+ * Whether a card is in the window. Rating checks run every second over all cards without
+ * a rating, which on start pages are hundreds out of view: measuring each one every time
+ * makes the page stutter (on TV devices). Each card is measured once, then the browser
+ * reports when it comes into view.
+ */
+const cardsInView = new WeakMap<Element, boolean>()
+let cardObserver: IntersectionObserver | undefined
+function isCardInView(card: HTMLElement): boolean {
+	const known = cardsInView.get(card)
+	if (known !== undefined) return known
+	cardObserver ??= new IntersectionObserver((entries) => {
+		for (const entry of entries) cardsInView.set(entry.target, entry.isIntersecting)
+	})
+	cardObserver.observe(card)
+	return isElementVisible(card)
+}
+
 async function addRating(showRating: boolean, optionHideTitles: boolean) {
 	url = globalThis.location.href
 	const AllTitleCardsTypes = getAllTitleCardsTypes()
@@ -489,7 +507,7 @@ async function addRating(showRating: boolean, optionHideTitles: boolean) {
 						useDBCache(title, card, media_type)
 					}
 					// if element is not visible skip it
-					else if (!isElementVisible(card)) {
+					else if (!isCardInView(card)) {
 						if (isNetflix || isDisney || isHotstar || isHBO || isParamount) card.classList.remove("imdb")
 						else if (isPrimeVideo) {
 							if (type == 0) card?.closest("li")?.classList.remove("imdb")
@@ -497,6 +515,7 @@ async function addRating(showRating: boolean, optionHideTitles: boolean) {
 						}
 						continue
 					} else {
+						cardObserver?.unobserve(card)
 						getMovieInfo(title, card, media_type)
 						updateDBCache = true
 					}
