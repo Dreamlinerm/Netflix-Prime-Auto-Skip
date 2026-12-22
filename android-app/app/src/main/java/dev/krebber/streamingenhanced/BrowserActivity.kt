@@ -20,6 +20,7 @@ import android.net.http.SslError
 import android.webkit.SslErrorHandler
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -119,6 +120,16 @@ class BrowserActivity : ComponentActivity() {
         }
 
         webView.webViewClient = object : WebViewClient() {
+            /** The page being loaded: SslError does not tell whether it is for the page or for a part of it. */
+            @Volatile
+            private var pageUrl: String? = null
+
+            // Runs on a background thread, and not for redirects (see shouldOverrideUrlLoading).
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                if (request.isForMainFrame) pageUrl = request.url.toString()
+                return null
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val scheme = request.url.scheme
                 // Some sites redirect to http:// (Disney+ to http://www.disneyplus.com/home),
@@ -128,7 +139,9 @@ class BrowserActivity : ComponentActivity() {
                     return true
                 }
                 // Links to apps (intent:, market:, …) would leave the app.
-                return scheme != "https"
+                if (scheme != "https") return true
+                if (request.isForMainFrame) pageUrl = request.url.toString()
+                return false
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -139,6 +152,9 @@ class BrowserActivity : ComponentActivity() {
 
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
                 handler.cancel()
+                Log.w(TAG, "Insecure connection to ${error.url} (error ${error.primaryError})")
+                // The page works without a third-party script (cookie banner, tracker, …).
+                if (error.url != pageUrl) return
                 showError(getString(R.string.ssl_error, error.url))
             }
 
