@@ -1,5 +1,7 @@
 package dev.krebber.streamingenhanced
 
+import android.net.Uri
+
 /**
  * A streaming site the app opens, and the content script from src/content-script
  * (bundled into assets/extension by `npm run build:android`) that runs on it.
@@ -18,12 +20,28 @@ data class StreamingService(
      */
     val sites: List<String>,
     val color: Long,
+    /**
+     * Start of the paths, after an optional country (/de/account/…), that get the WebView's own
+     * user agent: the site refuses the desktop one there.
+     */
+    val webViewUserAgentPath: String? = null,
 ) {
     val originRules: Set<String>
         get() = hosts.flatMap { listOf("https://$it", "https://*.$it") }.toSet()
 
     val hasSiteChoice: Boolean
         get() = sites.size > 1
+
+    fun needsWebViewUserAgent(url: String): Boolean {
+        val uri = Uri.parse(url)
+        val host = uri.host ?: return false
+        return webViewUserAgentPath != null &&
+            hosts.any { host == it || host.endsWith(".$it") } &&
+            uri.pathSegments.let { path ->
+                path.firstOrNull() == webViewUserAgentPath ||
+                    (path.firstOrNull()?.length == 2 && path.getOrNull(1) == webViewUserAgentPath)
+            }
+    }
 
     companion object {
         val all = listOf(
@@ -79,6 +97,8 @@ data class StreamingService(
                 hosts = listOf("paramountplus.com"),
                 sites = listOf("https://www.paramountplus.com/"),
                 color = 0xFF0064FF,
+                // Sign-in and registration answer 403 to the desktop user agent.
+                webViewUserAgentPath = "account",
             ),
         )
 

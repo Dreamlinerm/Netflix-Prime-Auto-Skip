@@ -50,7 +50,7 @@ To build a signed APK locally, put the same values in `android-app/keystore.prop
 
 ## Limits
 
-- The sites get the desktop Chrome user agent for Windows. With Linux instead, Prime Video plays at most 480p. Video quality depends on the device's Widevine level in the WebView, which is often lower than in the official apps.
+- The sites get the desktop Chrome user agent for Windows. With Linux instead, Prime Video plays at most 480p. Paramount+'s account pages (sign-in, registration) are the exception: they answer 403 to it, so they get the WebView's own user agent (`webViewUserAgentPath` in `StreamingService.kt`). Video quality depends on the device's Widevine level in the WebView, which is often lower than in the official apps.
 - Netflix is not supported. Its player uses Widevine for its own key exchange, and Netflix's servers reject Android's Widevine for the web player (error M7111-1957-205064, "Invalid device state for renewal"). Tested with the Windows user agent and with a consistent Linux identity (user agent, client hints and `navigator.platform`).
 - Some sites redirect to `http://` (Disney+). The app loads those over `https://` and never loads unencrypted pages.
 - Accounts often only work on the site of their country: Prime Video (primevideo.com or amazon.com, .de, .co.uk, .co.jp) and Disney+ (disneyplus.com or hotstar.com). The app asks for the site the first time a service opens, and it can be changed in the service's settings.

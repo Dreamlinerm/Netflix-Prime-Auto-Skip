@@ -71,7 +71,7 @@ class BrowserActivity : ComponentActivity() {
         })
 
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
-            webView.loadUrl(storage.startUrl(service))
+            loadPage(storage.startUrl(service))
         }
     }
 
@@ -95,8 +95,7 @@ class BrowserActivity : ComponentActivity() {
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             useWideViewPort = true
             loadWithOverviewMode = true
-            // The sites only offer their players to desktop browsers.
-            userAgentString = desktopUserAgent(WebSettings.getDefaultUserAgent(this@BrowserActivity))
+            userAgentString = desktopUserAgent
         }
 
         val allOrigins = StreamingService.all.flatMap { it.originRules }.toSet()
@@ -140,8 +139,20 @@ class BrowserActivity : ComponentActivity() {
                 }
                 // Links to apps (intent:, market:, …) would leave the app.
                 if (scheme != "https") return true
-                if (request.isForMainFrame) pageUrl = request.url.toString()
+                if (request.isForMainFrame) {
+                    val url = request.url.toString()
+                    pageUrl = url
+                    if (userAgentFor(url) != view.settings.userAgentString) {
+                        loadPage(url)
+                        return true
+                    }
+                }
                 return false
+            }
+
+            // Also called when the site changes the page itself (history.pushState), without a request.
+            override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) {
+                if (url.startsWith("https://") && userAgentFor(url) != view.settings.userAgentString) loadPage(url)
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -208,7 +219,26 @@ class BrowserActivity : ComponentActivity() {
         root.removeView(dead)
         dead.destroy()
         createWebView()
+        loadPage(url)
+    }
+
+    /** The sites only offer their players to desktop browsers. */
+    private val desktopUserAgent by lazy { desktopUserAgent(WebSettings.getDefaultUserAgent(this)) }
+
+    private fun userAgentFor(url: String): String =
+        if (service.needsWebViewUserAgent(url)) WebSettings.getDefaultUserAgent(this) else desktopUserAgent
+
+    private fun loadPage(url: String) {
+        webView.settings.userAgentString = userAgentFor(url)
         webView.loadUrl(url)
+    }
+
+    private fun goBackInHistory() {
+        val history = webView.copyBackForwardList()
+        history.getItemAtIndex(history.currentIndex - 1)?.let {
+            webView.settings.userAgentString = userAgentFor(it.url)
+        }
+        webView.goBack()
     }
 
     /** WebView shows an empty page when loading fails; the user would only see black. */
@@ -239,7 +269,7 @@ class BrowserActivity : ComponentActivity() {
                 result == "\"handled\"" -> Unit
                 result == "\"escape\"" -> pressEscape()
                 fullscreenView != null -> exitFullscreen()
-                webView.canGoBack() -> webView.goBack()
+                webView.canGoBack() -> goBackInHistory()
                 else -> finish()
             }
         }
@@ -304,7 +334,7 @@ class BrowserActivity : ComponentActivity() {
             val startUrl = storage.startUrl(service)
             if (startUrl != loadedStartUrl) {
                 loadedStartUrl = startUrl
-                webView.loadUrl(startUrl)
+                loadPage(startUrl)
             } else {
                 webView.reload()
             }
