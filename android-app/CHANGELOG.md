@@ -1,5 +1,10 @@
 # Changelog
 
+# 1.1.5
+
+- Fixes the Paramount+ sign-in and registration pages, which did not load.
+- Keeps the page open when only a third-party script on it has a certificate error.
+
 # 1.1.4
 
 - Opens primevideo.com and disneyplus.com without asking for the site first.

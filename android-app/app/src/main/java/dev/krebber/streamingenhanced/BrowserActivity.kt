@@ -123,6 +123,9 @@ class BrowserActivity : ComponentActivity() {
             @Volatile
             private var pageUrl: String? = null
 
+            /** The user agent that the page on screen needs, or null before the first page. */
+            private var visitedUserAgent: String? = null
+
             // Runs on a background thread, and not for redirects (see shouldOverrideUrlLoading).
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 if (request.isForMainFrame) pageUrl = request.url.toString()
@@ -134,7 +137,7 @@ class BrowserActivity : ComponentActivity() {
                 // Some sites redirect to http:// (Disney+ to http://www.disneyplus.com/home),
                 // which the app does not load. Browsers upgrade those, so do the same.
                 if (scheme == "http" && request.isForMainFrame) {
-                    view.loadUrl(request.url.buildUpon().scheme("https").build().toString())
+                    loadPage(request.url.buildUpon().scheme("https").build().toString())
                     return true
                 }
                 // Links to apps (intent:, market:, …) would leave the app.
@@ -152,7 +155,13 @@ class BrowserActivity : ComponentActivity() {
 
             // Also called when the site changes the page itself (history.pushState), without a request.
             override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) {
-                if (url.startsWith("https://") && userAgentFor(url) != view.settings.userAgentString) loadPage(url)
+                if (!url.startsWith("https://")) return
+                val userAgent = userAgentFor(url)
+                // The page may still change its address while the next one loads, whose user agent
+                // is already set. Loading the page again would cancel that.
+                if (userAgent == visitedUserAgent) return
+                visitedUserAgent = userAgent
+                if (userAgent != view.settings.userAgentString) loadPage(url)
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
