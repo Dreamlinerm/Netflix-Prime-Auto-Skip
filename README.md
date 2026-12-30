@@ -54,7 +54,7 @@ The DRM for each streaming service will be installed automatically when a video 
 > [!WARNING]
 > The Android TV app is in beta. Expect bugs, and please report them in the [issues](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues).
 
-The app opens the streaming websites with the extension's features built in, and you control them with the remote. It needs Android TV or Google TV 8.0 or newer. It supports Prime Video, Disney+, Crunchyroll, HBO Max and Paramount+, but not Netflix.
+The app opens the streaming websites with the extension's features built in, and you control them with the remote. It needs Android TV or Google TV 8.0 or newer. It supports Prime Video, Disney+, Crunchyroll and HBO Max, but not Netflix and Paramount+, whose servers refuse to play videos in the app.
 
 1. Download `StreamingEnhanced-<version>.apk` from the newest Android release on the [releases page](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/releases?q=android-v&expanded=true) (tagged `android-v…`).
 2. Get the APK onto your TV, for example:

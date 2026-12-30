@@ -21,13 +21,12 @@ const entries: Record<string, string> = {
 	disney: "src/content-script/disney.ts",
 	crunchyroll: "src/content-script/crunchyroll.ts",
 	max: "src/content-script/max.ts",
-	paramount: "src/content-script/paramount.ts",
 	"tv-navigation": "src/android/tv-navigation.ts",
 }
 
-// Settings groups shown in the app, in this order. Netflix is left out: its servers reject
-// the WebView's Widevine, so its videos do not play in the app.
-const settingsGroups = ["Amazon", "Disney", "Crunchyroll", "HBO", "Paramount", "Video"] as const
+// Settings groups shown in the app, in this order. Netflix and Paramount+ are left out: their
+// servers reject the WebView's Widevine, so their videos do not play in the app.
+const settingsGroups = ["Amazon", "Disney", "Crunchyroll", "HBO", "Video"] as const
 
 async function buildEntry(name: string, entry: string) {
 	await build({

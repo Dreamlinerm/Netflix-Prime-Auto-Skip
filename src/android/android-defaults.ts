@@ -16,7 +16,6 @@ export const androidDefaultOverrides: Overrides = {
 	Disney: { hideTitles: false, speedSlider: false },
 	Crunchyroll: { speedSlider: false },
 	HBO: { speedSlider: false },
-	Paramount: { speedSlider: false },
 	Video: { playOnFullScreen: false, doubleClick: false, scrollVolume: false },
 }
 

@@ -71,15 +71,6 @@ data class StreamingService(
                 sites = listOf("https://play.hbomax.com/"),
                 color = 0xFF002BE7,
             ),
-            StreamingService(
-                id = "paramount",
-                name = "Paramount+",
-                settingsGroup = "Paramount",
-                script = "paramount.js",
-                hosts = listOf("paramountplus.com"),
-                sites = listOf("https://www.paramountplus.com/"),
-                color = 0xFF0064FF,
-            ),
         )
 
         fun byId(id: String?): StreamingService? = all.firstOrNull { it.id == id }

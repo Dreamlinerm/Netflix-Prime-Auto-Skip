@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.1.5
+
+- Removes Paramount+: its servers refuse to play videos in the app. Use the official Paramount+ app instead.
+
 # 1.1.4
 
 - Opens primevideo.com and disneyplus.com without asking for the site first.

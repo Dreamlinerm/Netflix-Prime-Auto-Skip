@@ -50,7 +50,25 @@ To build a signed APK locally, put the same values in `android-app/keystore.prop
 
 ## Limits
 
-- The sites get the desktop Chrome user agent for Windows. With Linux instead, Prime Video plays at most 480p. Video quality depends on the device's Widevine level in the WebView, which is often lower than in the official apps.
+- The sites get the desktop Chrome user agent for Windows. With Linux instead, Prime Video plays at most 480p. Video quality can be lower than in the official apps, because the WebView only offers Widevine L3 (see [DRM](#drm)).
 - Netflix is not supported. Its player uses Widevine for its own key exchange, and Netflix's servers reject Android's Widevine for the web player (error M7111-1957-205064, "Invalid device state for renewal"). Tested with the Windows user agent and with a consistent Linux identity (user agent, client hints and `navigator.platform`).
+- Paramount+ is not supported. Its sign-in page answers 403 to the desktop user agent, and also for a signed-in account its license server answers 403 ("The clients' platform status (noVerification) is restricted") and the player shows error 3304. The emulator and a Chromecast with Google TV get the same answer. With the WebView's own user agent, the site opens the Play Store instead of the player.
 - Some sites redirect to `http://` (Disney+). The app loads those over `https://` and never loads unencrypted pages.
 - Accounts often only work on the site of their country: Prime Video (primevideo.com or amazon.com, .de, .co.uk, .co.jp) and Disney+ (disneyplus.com or hotstar.com). The app asks for the site the first time a service opens, and it can be changed in the service's settings.
+
+### DRM
+
+The app only gets Widevine L3 (software), also on devices with L1 (hardware). Measured in December 2026 on a Chromecast with Google TV (4K, Android 14) with WebView 159 and GeckoView 162, Firefox's engine:
+
+|                               | Device                         | WebView    | GeckoView          |
+| ----------------------------- | ------------------------------ | ---------- | ------------------ |
+| Widevine level                | **L1**                         | **L3**     | **L3**             |
+| `SW_SECURE_CRYPTO`            |                                | Accepted   | Accepted           |
+| `SW_SECURE_DECODE`            |                                | Rejected   | Accepted, still L3 |
+| `HW_SECURE_CRYPTO` and higher |                                | Rejected   | Rejected           |
+| HDCP                          | 2.3                            | Restricted | Not tested         |
+| Secure hardware decoders      | H.264, HEVC, VP9, Dolby Vision | Not used   | Not used           |
+
+- WebView turns off the overlay video that Chromium needs for hardware DRM ([`aw_field_trials.cc`](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/android_webview/browser/aw_field_trials.cc), [`key_system_support_android.cc`](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/content/browser/media/key_system_support_android.cc)). An app cannot turn it on.
+- GeckoView always sets L3 on Android ([`GeckoMediaDrmBridge.java`](https://github.com/mozilla-firefox/firefox/blob/main/mobile/android/geckoview/src/main/java/org/mozilla/gecko/media/GeckoMediaDrmBridge.java)), so replacing the WebView with it would not help.
+- Chrome for Android supports L1, but an app cannot embed it and run the content scripts.
