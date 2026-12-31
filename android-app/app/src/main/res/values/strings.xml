@@ -20,4 +20,6 @@
     <string name="update_search">Search for updates</string>
     <string name="update_up_to_date">You have the latest version</string>
     <string name="update_check_failed">Could not check for updates</string>
+    <string name="diagnostics">Playback diagnostics</string>
+    <string name="diagnostics_description">Shows technical details of the device and the video over the site, to report playback problems.</string>
 </resources>

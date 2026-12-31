@@ -19,4 +19,6 @@
     <string name="update_search">Nach Updates suchen</string>
     <string name="update_up_to_date">Du hast die neueste Version</string>
     <string name="update_check_failed">Updates konnten nicht geprüft werden</string>
+    <string name="diagnostics">Wiedergabe-Diagnose</string>
+    <string name="diagnostics_description">Zeigt technische Daten zu Gerät und Video über der Seite an, um Wiedergabeprobleme zu melden.</string>
 </resources>

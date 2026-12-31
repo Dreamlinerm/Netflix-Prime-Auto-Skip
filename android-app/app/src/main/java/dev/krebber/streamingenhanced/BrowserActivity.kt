@@ -31,6 +31,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 
@@ -47,6 +48,8 @@ class BrowserActivity : ComponentActivity() {
     private var loadedStartUrl = ""
     private val injectAfterLoad = !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
     private var updateHint: TextView? = null
+    private lateinit var diagnostics: PlaybackDiagnostics
+    private var diagnosticsScript: ScriptHandler? = null
 
     /** Shows the update hint when a check that started on resume finds one. */
     private val updateListener: (AppUpdater.State) -> Unit = { showUpdateHint() }
@@ -65,6 +68,7 @@ class BrowserActivity : ComponentActivity() {
         root = FrameLayout(this)
         setContentView(root)
         hideSystemBars()
+        diagnostics = PlaybackDiagnostics(root) { webView }
         createWebView()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = goBack()
@@ -118,6 +122,9 @@ class BrowserActivity : ComponentActivity() {
                 WebViewCompat.addDocumentStartJavaScript(webView, asset(each.script), each.originRules)
             }
         }
+        // The new WebView has no scripts yet.
+        diagnosticsScript = null
+        updateDiagnosticsScript()
 
         webView.webViewClient = object : WebViewClient() {
             /** The page being loaded: SslError does not tell whether it is for the page or for a part of it. */
@@ -168,6 +175,7 @@ class BrowserActivity : ComponentActivity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 if (!injectAfterLoad) return
+                if (storage.diagnostics) view.evaluateJavascript(asset(PlaybackDiagnostics.SCRIPT), null)
                 // Old WebViews: the scripts guard against running twice per page.
                 view.evaluateJavascript(asset("tv-navigation.js"), null)
                 val host = android.net.Uri.parse(url).host ?: return
@@ -190,12 +198,26 @@ class BrowserActivity : ComponentActivity() {
                 fullscreenView = view
                 fullscreenCallback = callback
                 root.addView(view, FrameLayout.LayoutParams(MATCH, MATCH))
+                diagnostics.bringToFront()
                 view.requestFocus()
             }
 
             override fun onHideCustomView() = removeFullscreenView()
         }
         webView.requestFocus()
+    }
+
+    /** Adds or removes the script of the diagnostics; it takes effect when a page loads. */
+    private fun updateDiagnosticsScript() {
+        if (injectAfterLoad) return
+        if (!storage.diagnostics) {
+            diagnosticsScript?.remove()
+            diagnosticsScript = null
+        } else if (diagnosticsScript == null) {
+            val origins = StreamingService.all.flatMap { it.originRules }.toSet()
+            diagnosticsScript =
+                WebViewCompat.addDocumentStartJavaScript(webView, asset(PlaybackDiagnostics.SCRIPT), origins)
+        }
     }
 
     /** A WebView whose renderer is gone cannot be used anymore: reloads its page in a new one. */
@@ -297,9 +319,11 @@ class BrowserActivity : ComponentActivity() {
         AppUpdater.addListener(updateListener)
         AppUpdater.onResume(this)
         showUpdateHint()
+        if (storage.diagnostics) diagnostics.start() else diagnostics.stop()
         // Most settings only take effect when the scripts start.
         if (storage.revision != loadedRevision) {
             loadedRevision = storage.revision
+            updateDiagnosticsScript()
             // A different site for this service (changed in the settings) starts over there.
             val startUrl = storage.startUrl(service)
             if (startUrl != loadedStartUrl) {
@@ -313,6 +337,7 @@ class BrowserActivity : ComponentActivity() {
 
     override fun onPause() {
         AppUpdater.removeListener(updateListener)
+        diagnostics.stop()
         webView.onPause()
         CookieManager.getInstance().flush()
         super.onPause()

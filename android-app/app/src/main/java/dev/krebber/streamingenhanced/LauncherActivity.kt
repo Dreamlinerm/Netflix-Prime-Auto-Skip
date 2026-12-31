@@ -295,6 +295,14 @@ private fun SettingsScreen(
                         version++
                     }
                 }
+                // Of the app itself, not an extension setting.
+                item(key = "app.diagnostics") {
+                    val checked = storage.diagnostics.also { version }
+                    SettingRow(stringResource(R.string.diagnostics), stringResource(R.string.diagnostics_description), checked) {
+                        storage.diagnostics = !checked
+                        version++
+                    }
+                }
                 return@LazyColumn
             }
             val group = selected?.let { schema.group(it) } ?: return@LazyColumn

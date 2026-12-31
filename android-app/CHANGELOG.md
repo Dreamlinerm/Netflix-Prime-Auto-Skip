@@ -2,6 +2,7 @@
 
 # 1.1.5
 
+- Adds playback diagnostics (Settings > General, off by default): shows technical details over the video, to report playback problems.
 - Removes Paramount+: its servers refuse to play videos in the app. Use the official Paramount+ app instead.
 
 # 1.1.4

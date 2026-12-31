@@ -22,7 +22,11 @@ const entries: Record<string, string> = {
 	crunchyroll: "src/content-script/crunchyroll.ts",
 	max: "src/content-script/max.ts",
 	"tv-navigation": "src/android/tv-navigation.ts",
+	diagnostics: "src/android/diagnostics.ts",
 }
+
+// Scripts that must run before the site's own scripts, not after the DOM is parsed.
+const documentStart = new Set(["diagnostics"])
 
 // Settings groups shown in the app, in this order. Netflix and Paramount+ are left out: their
 // servers reject the WebView's Widevine, so their videos do not play in the app.
@@ -70,6 +74,10 @@ async function buildEntry(name: string, entry: string) {
 	const file = path.join(outDir, `${name}.js`)
 	const code = fs.readFileSync(file, "utf8")
 	const guard = `__streamingEnhanced_${name.replace(/\W/g, "_")}`
+	const start = documentStart.has(name)
+		? "run()"
+		: `if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true })
+else run()`
 	fs.writeFileSync(
 		file,
 		`(function () {
@@ -78,8 +86,7 @@ window.${guard} = true
 const run = function () {
 ${code}
 }
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true })
-else run()
+${start}
 })()
 `,
 	)

@@ -79,6 +79,14 @@ class ExtensionStorage(context: Context) {
     val revision: Int
         get() = app.getInt("revision", 0)
 
+    /** Whether to show the playback diagnostics over the sites (see [PlaybackDiagnostics]). */
+    var diagnostics: Boolean
+        get() = app.getBoolean("diagnostics", false)
+        set(value) {
+            app.edit().putBoolean("diagnostics", value).apply()
+            markChangedByApp()
+        }
+
     private fun markChangedByApp() = app.edit().putInt("revision", revision + 1).apply()
 
     /** The site the user picked for [service], or null when not picked yet. */
