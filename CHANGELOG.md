@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.1.116
+
+- HBO Max: fix most functions, because of changed UI.
+
 # 1.1.115
 
 - Netflix: fix ad skipping for some regions.

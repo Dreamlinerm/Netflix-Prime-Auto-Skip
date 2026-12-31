@@ -646,7 +646,7 @@ function getCleanTitle(card: HTMLElement, type: number): string | undefined {
 			href.includes("topical") ||
 			href.includes("standalone")
 		) {
-			title = card.querySelector("p[class*='md_strong-']")?.textContent ?? ""
+			title = card.querySelector("p[class*='StyledTileBackupImageText-']")?.textContent ?? ""
 		}
 	} else if (isParamount) title = card.getAttribute("title") ?? ""
 	return title

@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.1.6
+
+- HBO Max: fix most functions, because of changed UI.
+
 # 1.1.5
 
 - Adds playback diagnostics (Settings > General, off by default): shows technical details over the video, to report playback problems.
