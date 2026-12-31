@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import OptionalPermission from "@/components/OptionalPermission.vue"
 import SettingItem from "@/components/SettingItem.vue"
 import type { StreamingService as BaseStreamingService } from "@/constants/streamingServices"
 
@@ -132,6 +133,7 @@ watch(hasDisabledSetting, (value) => {
 			</p>
 		</div>
 
+		<OptionalPermission class="mb-4" />
 		<div class="category-grid">
 			<section
 				v-if="disabledSharedSettings.length || disabledVideoSettings.length"

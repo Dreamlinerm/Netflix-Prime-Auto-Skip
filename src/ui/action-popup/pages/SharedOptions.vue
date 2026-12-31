@@ -1,4 +1,9 @@
 <template>
+	<!-- without the tabs permission, the popup always opens on this page -->
+	<OptionalPermission
+		compact
+		class="mb-3"
+	/>
 	<div class="page-title">
 		<RouterLinkUp />
 		<h1 class="min-w-0 leading-tight">{{ $t("sharedPageTitle") }}</h1>
@@ -96,6 +101,7 @@
 	</a>
 </template>
 <script setup lang="ts">
+import OptionalPermission from "@/components/OptionalPermission.vue"
 import SettingItem from "@/components/SettingItem.vue"
 import { streamingServices } from "@/constants/streamingServices"
 
