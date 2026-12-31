@@ -3,6 +3,10 @@
 # 1.1.6
 
 - HBO Max: fix most functions, because of changed UI.
+- Prime Video: pages load in about half the time on slow devices and need less memory, as the video player only loads when needed.
+- Prime Video: no more trailers playing by themselves in banners and behind title pages. Resting on a title still plays its preview, now with sound.
+- Prime Video: details of a title now also open after moving to another row.
+- Less work in the background on all services, which leaves more of the processor for the site and the video.
 
 # 1.1.5
 

@@ -10,6 +10,7 @@ import {
 	parentOf,
 	syntheticClick,
 } from "./tv-pointer"
+import { loadPlayer, playerHeld, waitsForPlayer } from "./player-hold"
 
 export type Direction = "left" | "right" | "up" | "down"
 type Rect = { left: number; top: number; right: number; bottom: number; width: number; height: number }
@@ -218,13 +219,21 @@ function updateRing() {
 	else stillFrames++
 	// The mouse goes onto the element once the page stopped scrolling, else it would hover
 	// what scrolls under it.
-	if (hoverPending && !hoverTimer && stillFrames >= HOVER_STILL_FRAMES) {
-		hoverPending = false
-		hoverFocused()
-	}
+	hoverOnceStill()
 	// Follow scrolling and animations of the page every frame while it moves, else check now and then.
 	if (stillFrames < STILL_FRAMES) ringFrame = requestAnimationFrame(updateRing)
 	else ringTimer = setTimeout(updateRing, IDLE_CHECK_MS)
+}
+
+/** Moves the mouse onto the element if it rested there for long enough and the page is still. */
+function hoverOnceStill() {
+	if (!hoverPending || hoverTimer || stillFrames < HOVER_STILL_FRAMES) return
+	// Prime Video turns off pointer events for the page until shortly after a scroll. The mouse
+	// would hit nothing and not hover later either: the ring tries again.
+	const point = hoverPoint()
+	if (point && elementAt(point.x, point.y) === document.documentElement) return
+	hoverPending = false
+	hoverFocused()
 }
 
 /** Follows the element every frame again, as the page scrolls. */
@@ -400,6 +409,8 @@ function isEditable(element: Element): boolean {
 }
 
 function isDisabled(element: Element): boolean {
+	// Play buttons that wait for the player: resting on one loads it.
+	if (waitsForPlayer(element)) return false
 	return (element as HTMLButtonElement).disabled === true || element.getAttribute("aria-disabled") === "true"
 }
 
@@ -476,6 +487,8 @@ function isReachable(element: Element, rect: Rect): boolean {
 		return false
 	if (clippedAway(element, rect)) return false
 	if (isCarouselArrow(element, rect)) return false
+	// The site turns off pointer events on these, so they cannot be found by their position.
+	if (waitsForPlayer(element)) return true
 	// Elements in the window must not be covered. Others are checked once scrolled into view.
 	const points = [
 		[rect.left + rect.width / 2, rect.top + rect.height / 2],
@@ -714,11 +727,20 @@ function isVisibleInWindow(rect: Rect, margin: number): boolean {
 	)
 }
 
+/**
+ * How long the highlight rests on a play button before the site's player loads, which keeps
+ * the page busy for seconds: not when the user only passes it. OK loads it at once.
+ */
+const PLAYER_REST_MS = 1500
+let playerTimer: ReturnType<typeof setTimeout> | undefined
+
 export function focusElement(element: Element, direction?: Direction) {
 	if (direction && current && current !== element && current.isConnected) previous = { element: current, direction }
 	else if (!direction) previous = null
 	current = element
 	focusUrl = location.href
+	clearTimeout(playerTimer)
+	if (playerHeld() && waitsForPlayer(element)) playerTimer = setTimeout(loadPlayer, PLAYER_REST_MS)
 	const rect = element.getBoundingClientRect()
 	const margin = window.innerHeight * 0.08
 	const scrolls = !isVisibleInWindow(rect, margin)
@@ -775,10 +797,7 @@ export function focusElement(element: Element, direction?: Direction) {
 	hoverTimer = setTimeout(() => {
 		hoverTimer = undefined
 		// Still scrolling: the ring sends it once the page stops.
-		if (hoverPending && stillFrames >= HOVER_STILL_FRAMES) {
-			hoverPending = false
-			hoverFocused()
-		}
+		hoverOnceStill()
 	}, HOVER_DELAY_MS)
 }
 
@@ -905,10 +924,31 @@ function inBeam(from: Rect, to: Rect, direction: Direction): boolean {
 		: overlap(from.left, from.right, to.left, to.right) > 0
 }
 
+/** How long OK on a play button waits for the player at most. */
+const PLAYER_WAIT_MS = 30_000
+let playerWait: ReturnType<typeof setInterval> | undefined
+
+/** Clicks a play button once the player has loaded, unless the user moved on. */
+function clickWhenReady(element: Element) {
+	const until = performance.now() + PLAYER_WAIT_MS
+	clearInterval(playerWait)
+	playerWait = setInterval(() => {
+		const waits = waitsForPlayer(element)
+		if (waits && focused() === element && performance.now() < until) return
+		clearInterval(playerWait)
+		if (!waits && focused() === element) clickFocused()
+	}, 100)
+}
+
 /** Clicks the highlighted element like a mouse. */
 export function clickFocused(): boolean {
 	const element = focused()
 	if (!element) return false
+	if (waitsForPlayer(element)) {
+		loadPlayer()
+		clickWhenReady(element)
+		return true
+	}
 	// Covered by a dialog that opened since: the caller moves the focus into it instead.
 	const candidate = candidates().find((each) => each.element === element)
 	if (!candidate || !isReachable(element, candidate.rect)) return false

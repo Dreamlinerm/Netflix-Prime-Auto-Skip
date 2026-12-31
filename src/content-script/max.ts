@@ -3,6 +3,7 @@ import {
 	createSlider,
 	Platforms,
 	getCurrentEpisodeNumber,
+	onPageChange,
 } from "@/content-script/shared-functions"
 import { sendMessage } from "webext-bridge/content-script"
 // Global Variables
@@ -40,7 +41,7 @@ async function addSkippedTime(startTime: number, endTime: number, key: Statistic
 
 // #region HBO
 // HBO functions
-const HBOObserver = new MutationObserver(HBO)
+const HBOObserver = new MutationObserver(onPageChange(HBO))
 async function HBO() {
 	const video: HTMLVideoElement = document.querySelector("video") as HTMLVideoElement
 	const time = video?.currentTime

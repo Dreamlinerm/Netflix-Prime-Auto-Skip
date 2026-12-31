@@ -54,6 +54,24 @@ export async function startSharedFunctions(platform: Platforms) {
 	if (settings.value.Video.playOnFullScreen) startPlayOnFullScreen()
 	getDBCache()
 }
+/**
+ * A MutationObserver callback that runs at most every 250 ms in the TV app. Sites change the
+ * page many times a second while they load, scroll and play, and each run searches the whole
+ * page, which is too much for the processors of TV devices.
+ */
+export function onPageChange(callback: () => void): () => void {
+	if (!__ANDROID__) return callback
+	let lastRun = -Infinity
+	let timer: ReturnType<typeof setTimeout> | undefined
+	const run = () => {
+		timer = undefined
+		callback()
+		lastRun = performance.now()
+	}
+	return () => {
+		timer ??= setTimeout(run, Math.max(0, lastRun + 250 - performance.now()))
+	}
+}
 export function getCurrentEpisodeNumber(title: string | null | undefined) {
 	if (!title) return null
 
@@ -107,8 +125,10 @@ async function getDBCache() {
 		if (areaName === "local" && changes?.DBCache) DBCache = changes.DBCache.newValue as DBCacheType
 	})
 }
+let saveTimer: ReturnType<typeof setTimeout> | undefined
 // set DB Cache if cache size under 5MB
 async function setDBCache() {
+	saveTimer = undefined
 	const size = new TextEncoder().encode(JSON.stringify(DBCache)).length
 	const kiloBytes = size / 1024
 	const megaBytes = kiloBytes / 1024
@@ -441,6 +461,8 @@ function isElementVisible(el: HTMLElement): boolean {
  * reports when it comes into view.
  */
 const cardsInView = new WeakMap<Element, boolean>()
+/** Cards whose rating is being fetched, which can take longer than the time between two checks. */
+const cardsLoading = new WeakSet<Element>()
 let cardObserver: IntersectionObserver | undefined
 function isCardInView(card: HTMLElement): boolean {
 	const known = cardsInView.get(card)
@@ -463,6 +485,8 @@ async function addRating(showRating: boolean, optionHideTitles: boolean) {
 		const titleCards = AllTitleCardsTypes[type]
 		for (let i = 0; i < titleCards.length; i++) {
 			const card = titleCards[i] as HTMLElement
+			// Known to be out of view without a rating in the cache, or already being fetched.
+			if (cardsInView.get(card) === false || cardsLoading.has(card)) continue
 			// add seen class
 			if (isNetflix || isDisney || isHotstar || isHBO || isParamount) card.classList.add("imdb")
 			else if (isPrimeVideo) {
@@ -516,18 +540,16 @@ async function addRating(showRating: boolean, optionHideTitles: boolean) {
 						continue
 					} else {
 						cardObserver?.unobserve(card)
-						getMovieInfo(title, card, media_type)
+						cardsLoading.add(card)
+						getMovieInfo(title, card, media_type).finally(() => cardsLoading.delete(card))
 						updateDBCache = true
 					}
 				}
 			}
 		}
 	}
-	if (updateDBCache) {
-		setTimeout(function () {
-			setDBCache()
-		}, 5000)
-	}
+	// One save for all titles that came into view meanwhile: the cache is large.
+	if (updateDBCache) saveTimer ??= setTimeout(setDBCache, 5000)
 }
 function addHideTitleButton(card: HTMLElement, title: string, mediaType: MediaType, cardType = 0) {
 	let target: HTMLElement

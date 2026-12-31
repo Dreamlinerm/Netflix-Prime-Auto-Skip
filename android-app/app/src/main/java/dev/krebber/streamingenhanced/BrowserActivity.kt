@@ -119,6 +119,7 @@ class BrowserActivity : ComponentActivity() {
         if (!injectAfterLoad) {
             WebViewCompat.addDocumentStartJavaScript(webView, asset("tv-navigation.js"), setOf("*"))
             for (each in StreamingService.all) {
+                each.startScript?.let { WebViewCompat.addDocumentStartJavaScript(webView, asset(it), each.originRules) }
                 WebViewCompat.addDocumentStartJavaScript(webView, asset(each.script), each.originRules)
             }
         }

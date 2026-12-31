@@ -5,6 +5,7 @@ import {
 	createSlider,
 	Platforms,
 	getCurrentEpisodeNumber,
+	onPageChange,
 } from "@/content-script/shared-functions"
 const isFirefox = typeof browser !== "undefined"
 const { data: settings, promise } = useBrowserSyncStorage<settingsType>("settings", defaultSettings)
@@ -58,7 +59,7 @@ async function startDisney() {
 
 // #region Disney
 // Disney Observers
-const DisneyObserver = new MutationObserver(Disney)
+const DisneyObserver = new MutationObserver(onPageChange(Disney))
 function Disney() {
 	// first ad not first video
 	const video = Array.from(document.querySelectorAll("video")).find((v) => v.checkVisibility()) as HTMLVideoElement

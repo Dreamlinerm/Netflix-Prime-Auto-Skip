@@ -21,9 +21,13 @@ import org.json.JSONTokener
  */
 class ExtensionBridge(private val storage: ExtensionStorage) : WebViewCompat.WebMessageListener {
     private val executor = Executors.newSingleThreadExecutor()
+
+    /** One thread, so requests keep their order, and apart from slow fetches. */
+    private val storageExecutor = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
 
     /** Number of segments the scripts skipped in this session (the extension's badge). */
+    @Volatile
     var skippedSegments = 0
         private set
 
@@ -34,21 +38,39 @@ class ExtensionBridge(private val storage: ExtensionStorage) : WebViewCompat.Web
         isMainFrame: Boolean,
         replyProxy: JavaScriptReplyProxy,
     ) {
-        val request = runCatching { JSONObject(message.data ?: return) }.getOrNull() ?: return
+        // Off the UI thread, which draws the site: the cache of ratings takes long to parse.
+        val data = message.data ?: return
+        storageExecutor.execute { handle(data, sourceOrigin, replyProxy) }
+    }
+
+    private fun handle(data: String, sourceOrigin: Uri, replyProxy: JavaScriptReplyProxy) {
+        val request = runCatching { JSONObject(data) }.getOrNull() ?: return
         val id = request.optInt("id")
         val params = request.optJSONObject("params") ?: JSONObject()
 
         fun reply(result: Any?, error: String? = null) {
             val response = JSONObject().put("id", id)
             if (error != null) response.put("error", error) else response.put("result", result ?: JSONObject.NULL)
-            replyProxy.postMessage(response.toString())
+            val text = response.toString()
+            mainHandler.post { replyProxy.postMessage(text) }
+        }
+
+        /** [json] is already JSON text. */
+        fun replyJson(json: String) {
+            mainHandler.post { replyProxy.postMessage("{\"id\":$id,\"result\":$json}") }
         }
 
         try {
             when (val method = request.optString("method")) {
-                "storage.get" -> reply(storage.get(params.getString("area"), params.optJSONArray("keys")?.toStringList()))
-                "storage.set" -> reply(storage.set(params.getString("area"), params.getJSONObject("items")))
-                "storage.remove" -> reply(storage.remove(params.getString("area"), params.getJSONArray("keys").toStringList()))
+                "storage.get" -> replyJson(storage.getJson(params.getString("area"), params.optJSONArray("keys")?.toStringList()))
+                "storage.set" -> {
+                    storage.set(params.getString("area"), params.getJSONObject("items"))
+                    reply(null)
+                }
+                "storage.remove" -> {
+                    storage.remove(params.getString("area"), params.getJSONArray("keys").toStringList())
+                    reply(null)
+                }
                 "increaseBadge" -> {
                     skippedSegments++
                     reply(null)
@@ -57,7 +79,7 @@ class ExtensionBridge(private val storage: ExtensionStorage) : WebViewCompat.Web
                     // Like the background script, failures are returned as { error } results.
                     val result = runCatching { fetchJson(params.getString("url"), params.optString("type")) }
                         .getOrElse { JSONObject().put("error", it.message ?: it.toString()) }
-                    mainHandler.post { reply(result) }
+                    reply(result)
                 }
                 else -> reply(null, "Unknown method: $method")
             }

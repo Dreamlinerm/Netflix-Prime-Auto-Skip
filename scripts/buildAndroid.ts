@@ -23,10 +23,11 @@ const entries: Record<string, string> = {
 	max: "src/content-script/max.ts",
 	"tv-navigation": "src/android/tv-navigation.ts",
 	diagnostics: "src/android/diagnostics.ts",
+	"amazon-performance": "src/android/amazon-performance.ts",
 }
 
 // Scripts that must run before the site's own scripts, not after the DOM is parsed.
-const documentStart = new Set(["diagnostics"])
+const documentStart = new Set(["diagnostics", "amazon-performance"])
 
 // Settings groups shown in the app, in this order. Netflix and Paramount+ are left out: their
 // servers reject the WebView's Widevine, so their videos do not play in the app.

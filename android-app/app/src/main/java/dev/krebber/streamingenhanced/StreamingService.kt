@@ -18,6 +18,8 @@ data class StreamingService(
      */
     val sites: List<String>,
     val color: Long,
+    /** Script that runs before the site's own, to make the site lighter. */
+    val startScript: String? = null,
 ) {
     val originRules: Set<String>
         get() = hosts.flatMap { listOf("https://$it", "https://*.$it") }.toSet()
@@ -42,6 +44,7 @@ data class StreamingService(
                     "https://www.amazon.co.jp/gp/video/storefront",
                 ),
                 color = 0xFF00A8E1,
+                startScript = "amazon-performance.js",
             ),
             StreamingService(
                 id = "disney",

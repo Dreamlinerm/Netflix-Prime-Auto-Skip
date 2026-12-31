@@ -7,6 +7,7 @@ import {
 	getColorForRating,
 	getIsTransparent,
 	getDiffInDays,
+	onPageChange,
 } from "@/content-script/shared-functions"
 startSharedFunctions(Platforms.Crunchyroll)
 // Global Variables
@@ -247,7 +248,7 @@ async function startMALRatingInterval() {
 // #endregion
 // #region Crunchyroll
 // Crunchyroll functions
-const CrunchyrollObserver = new MutationObserver(Crunchyroll)
+const CrunchyrollObserver = new MutationObserver(onPageChange(Crunchyroll))
 async function Crunchyroll() {
 	if (settings.value.Crunchyroll?.profile) Crunchyroll_profile()
 	const video = document.querySelector("video")

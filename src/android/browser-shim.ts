@@ -4,7 +4,8 @@ import { withAndroidDefaults } from "./android-defaults"
 import { callNative } from "./native-bridge"
 
 type AreaName = "sync" | "local"
-type StorageChange = { oldValue?: unknown; newValue?: unknown }
+/** Without `oldValue`, which no content script uses: the app would have to read and send it. */
+type StorageChange = { newValue?: unknown }
 type ChangeListener = (changes: Record<string, StorageChange>, areaName: string) => void
 
 const changeListeners = new Set<ChangeListener>()
@@ -35,18 +36,16 @@ function createArea(areaName: AreaName) {
 			return result
 		},
 		async set(items: Record<string, unknown>): Promise<void> {
-			const oldValues = await callNative<Record<string, unknown>>("storage.set", { area: areaName, items })
+			await callNative("storage.set", { area: areaName, items })
 			const changes: Record<string, StorageChange> = {}
-			for (const [key, newValue] of Object.entries(items)) changes[key] = { oldValue: oldValues[key], newValue }
+			for (const [key, newValue] of Object.entries(items)) changes[key] = { newValue }
 			notify(changes, areaName)
 		},
 		async remove(keys: string | string[]): Promise<void> {
-			const oldValues = await callNative<Record<string, unknown>>("storage.remove", {
-				area: areaName,
-				keys: toKeyList(keys),
-			})
+			const keyList = toKeyList(keys) ?? []
+			await callNative("storage.remove", { area: areaName, keys: keyList })
 			const changes: Record<string, StorageChange> = {}
-			for (const [key, oldValue] of Object.entries(oldValues)) changes[key] = { oldValue }
+			for (const key of keyList) changes[key] = {}
 			notify(changes, areaName)
 		},
 	}

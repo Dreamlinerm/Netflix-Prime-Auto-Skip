@@ -5,6 +5,7 @@ import {
 	createSlider,
 	Platforms,
 	getCurrentEpisodeNumber,
+	onPageChange,
 } from "@/content-script/shared-functions"
 // Global Variables
 
@@ -63,14 +64,10 @@ async function startAmazon() {
 	await promise
 	logStartOfAddon()
 	setInterval(() => {
+		if (!settings.value.Amazon?.speedSlider) return
 		const video = document.querySelector(AmazonVideoClass) as HTMLVideoElement | null
 		const adTimer = document.querySelector(".dv-player-fullscreen .atvwebplayersdk-ad-timer-remaining-time")
-		if (
-			settings.value.Amazon?.speedSlider &&
-			video &&
-			!adTimer?.checkVisibility() &&
-			video.playbackRate !== videoSpeed.value
-		) {
+		if (video && !adTimer?.checkVisibility() && video.playbackRate !== videoSpeed.value) {
 			video.playbackRate = videoSpeed.value
 		}
 	}, 200)
@@ -103,7 +100,7 @@ async function startAmazon() {
 // #region Amazon
 // Amazon Observers
 const AmazonVideoClass = ".dv-player-fullscreen video"
-const AmazonObserver = new MutationObserver(Amazon)
+const AmazonObserver = new MutationObserver(onPageChange(Amazon))
 
 function Amazon() {
 	if (settings.value.Amazon?.filterPaid) Amazon_FilterPaid()
@@ -433,7 +430,7 @@ async function Amazon_selfAdTimeout() {
 						// wait for 100ms before skipping to make sure the button is not pressed too fast, or there will be infinite loading
 						setTimeout(() => {
 							button.click()
-							if (typeof adTime === "number") settings.value.Statistics.AmazonAdTimeSkipped += adTime
+							if (!Number.isNaN(adTime)) settings.value.Statistics.AmazonAdTimeSkipped += adTime
 							settings.value.Statistics.SegmentsSkipped++
 							sendMessage("increaseBadge", {}, "background")
 							console.log("Self Ad skipped, length:", adTime, button)

@@ -22,6 +22,18 @@ class ExtensionStorage(context: Context) {
 
     private fun encode(value: Any?): String = JSONArray().put(value ?: JSONObject.NULL).toString()
 
+    /**
+     * Like [get], but as JSON text put together from the stored text: parsing the cache of
+     * ratings (hundreds of KB) only to write it again takes long on TV devices.
+     */
+    fun getJson(areaName: String, keys: List<String>?): String {
+        val prefs = area(areaName)
+        return (keys ?: prefs.all.keys.toList()).mapNotNull { key ->
+            // Stored as an array with one element, see encode.
+            prefs.getString(key, null)?.let { JSONObject.quote(key) + ":" + it.substring(1, it.length - 1) }
+        }.joinToString(",", "{", "}")
+    }
+
     /** Values of [keys], or of all keys when null. Missing keys are left out, like in the extension. */
     fun get(areaName: String, keys: List<String>?): JSONObject {
         val prefs = area(areaName)
@@ -32,30 +44,16 @@ class ExtensionStorage(context: Context) {
         return result
     }
 
-    /** Stores [items] and returns the previous values. */
-    fun set(areaName: String, items: JSONObject): JSONObject {
-        val prefs = area(areaName)
-        val oldValues = JSONObject()
-        val editor = prefs.edit()
-        for (key in items.keys()) {
-            prefs.getString(key, null)?.let { oldValues.put(key, decode(it)) }
-            editor.putString(key, encode(items.opt(key)))
-        }
+    fun set(areaName: String, items: JSONObject) {
+        val editor = area(areaName).edit()
+        for (key in items.keys()) editor.putString(key, encode(items.opt(key)))
         editor.apply()
-        return oldValues
     }
 
-    /** Removes [keys] and returns their previous values. */
-    fun remove(areaName: String, keys: List<String>): JSONObject {
-        val prefs = area(areaName)
-        val oldValues = JSONObject()
-        val editor = prefs.edit()
-        for (key in keys) {
-            prefs.getString(key, null)?.let { oldValues.put(key, decode(it)) }
-            editor.remove(key)
-        }
+    fun remove(areaName: String, keys: List<String>) {
+        val editor = area(areaName).edit()
+        for (key in keys) editor.remove(key)
         editor.apply()
-        return oldValues
     }
 
     /** The extension settings object as stored; values missing here use the defaults. */
