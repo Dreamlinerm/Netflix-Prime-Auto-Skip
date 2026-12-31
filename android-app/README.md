@@ -63,12 +63,14 @@ To build a signed APK locally, put the same values in `android-app/keystore.prop
 
 The highest quality each service played, measured in December 2026 with the playback diagnostics on the `Television_1080p` emulator (Android 14, WebView 158). Other titles, accounts and devices can get less.
 
-| Service     | Highest quality | Video size | Title                   |
-| ----------- | --------------- | ---------- | ----------------------- |
-| Prime Video | **1080p**       | 1920x960   | Reacher S2 E1           |
-| Crunchyroll | **1080p**       | 1920x1080  | Shangri-La Frontier E1  |
-| HBO Max     | **720p**        | 1280x534   | Dune                    |
-| Disney+     | **480p**        | 854x480    | Top Gun: Maverick       |
+| Service     | Highest quality in the app | Video size | Title                  | Usual limit of the cheapest plan |
+| ----------- | -------------------------- | ---------- | ---------------------- | -------------------------------- |
+| Prime Video | **1080p**                  | 1920x960   | Reacher S2 E1          | 1080p (with ads, US)             |
+| Crunchyroll | **1080p**                  | 1920x1080  | Shangri-La Frontier E1 | 1080p (Fan)                      |
+| HBO Max     | **720p**                   | 1280x534   | Dune                   | 1080p (Basic with Ads)           |
+| Disney+     | **480p**                   | 854x480    | Top Gun: Maverick      | 1080p (Standard with Ads)        |
+
+The plan limits were looked up in December 2026, not tested, and apply to devices the service fully supports. They can differ by country: Prime Video limited its plan with ads to 1080p in the US in April 2026, and included 4K before.
 
 What the sites saw of the browser in this test. The app only replaces the user agent, the rest comes from the WebView:
 
