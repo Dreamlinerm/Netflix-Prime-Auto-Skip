@@ -567,6 +567,17 @@ function isCalendarReleasePastOnCurrentWeekday(time: string, now: Date) {
 	return release.getHours() * 60 + release.getMinutes() <= now.getHours() * 60 + now.getMinutes()
 }
 
+// episodes sometimes air late, so wait this long before treating a missing one as not aired
+const calendarLateBufferMinutes = 60
+const minutesPerWeek = 7 * 24 * 60
+export function isCalendarReleaseInLateBuffer(time: string, now = new Date()) {
+	const release = new Date(time)
+	if (Number.isNaN(release.getTime())) return false
+	const getMinuteOfWeek = (date: Date) => (date.getDay() * 24 + date.getHours()) * 60 + date.getMinutes()
+	const minutesSinceRelease = (getMinuteOfWeek(now) - getMinuteOfWeek(release) + minutesPerWeek) % minutesPerWeek
+	return minutesSinceRelease < calendarLateBufferMinutes
+}
+
 export function isCalendarReleaseOnPastDay(time: string, columns: HTMLElement[], locale: string, now = new Date()) {
 	const releaseWeekday = new Date(time).getDay()
 	const currentColumnIndex = columns.findIndex((column) => {
@@ -610,18 +621,27 @@ export function mergeCalendarItems(
 	locale: string,
 	now = new Date(),
 ): CrunchyList {
+	const liveTitles = new Set(liveItems.map((item) => item.name ?? ""))
 	const retainedItems = savedItems.filter((item) => {
 		if (!item.href || !item.name) return false
+		// the live card replaces the saved one, also when the episode aired at another time than usual
+		if (isCalendarReleaseAlreadyShown(item.name, liveTitles, locale)) return false
 		const alreadyShown = isCalendarReleaseAlreadyShown(item.name, shownTitles, locale)
-		if (isCalendarReleaseOnPastDay(item.time, columns, locale, now)) return alreadyShown
-		if (isCalendarReleasePastOnCurrentWeekday(item.time, now)) return true
+		if (isCalendarReleaseInLateBuffer(item.time, now)) return true
+		// its airtime is over but no episode is listed: the show has most likely finished airing
+		if (
+			isCalendarReleaseOnPastDay(item.time, columns, locale, now) ||
+			isCalendarReleasePastOnCurrentWeekday(item.time, now)
+		)
+			return alreadyShown
 		return isCalendarReleaseUpcoming(item.time, now) && !alreadyShown
 	})
+	const savedBanners = new Map(savedItems.map((item) => [item.href, item.banner]))
 	const itemsByKey = new Map<string, CrunchyList[number]>()
-	;[...retainedItems, ...liveItems.filter((item) => isCalendarReleaseUpcoming(item.time, now))].forEach((item) => {
+	;[...retainedItems, ...liveItems].forEach((item) => {
 		const key = getCalendarItemKey(item)
-		// live cards carry no banner, so keep the one already saved for this release
-		const banner = item.banner ?? itemsByKey.get(key)?.banner
+		// live cards carry no banner, so keep the one already saved for this show
+		const banner = item.banner ?? savedBanners.get(item.href)
 		const { href, name, time } = item
 		itemsByKey.set(key, banner ? { href, name, time, banner } : { href, name, time })
 	})
@@ -635,11 +655,9 @@ export function shouldDisplaySavedCalendarItem(
 	locale: string,
 	now = new Date(),
 ) {
-	return (
-		isCalendarReleaseUpcoming(item.time, now) &&
-		!isCalendarReleaseOnPastDay(item.time, columns, locale, now) &&
-		!isCalendarReleaseAlreadyShown(item.name, shownTitles, locale)
-	)
+	if (isCalendarReleaseAlreadyShown(item.name, shownTitles, locale)) return false
+	if (isCalendarReleaseInLateBuffer(item.time, now)) return true
+	return isCalendarReleaseUpcoming(item.time, now) && !isCalendarReleaseOnPastDay(item.time, columns, locale, now)
 }
 
 const calendarImageRegex = /\/catalog\/crunchyroll\/([\w-]+\.\w+)(?:[?#]|$)/
@@ -1119,6 +1137,8 @@ document.addEventListener("visibilitychange", () => {
 	if (document.visibilityState !== "visible" || !location.pathname.includes("/releasecalendar")) return
 	calendarIdsRequested.clear()
 	markWatchedCalendarEpisodes()
+	// shows can pass their airtime while the tab is in the background
+	if (calendarObserver) syncReleaseCalendar()
 })
 // #endregion
 

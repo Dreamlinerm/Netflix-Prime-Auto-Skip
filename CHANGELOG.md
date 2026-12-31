@@ -4,6 +4,8 @@
 
 - HBO Max: fix most functions, because of changed UI.
 - Show missing permissions at the top of the shared settings in the popup and the disabled settings page.
+- Crunchyroll: Release calendar removes shows that have finished airing.
+- performance improvements
 
 # 1.1.115
 

@@ -260,26 +260,60 @@ describe("release calendar", () => {
 		expect(shouldDisplaySavedCalendarItem(upcoming, new Set(), columns, "en", now)).toBe(true)
 	})
 
-	it("retains an aired Sunday show until the calendar rolls over, even when it is no longer listed", () => {
+	describe("shows whose airtime is over", () => {
 		const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 		const columns = weekdays.map((weekday) => {
 			const column = document.createElement("section")
 			column.innerHTML = `<span class="day-weekday">${weekday}</span>`
 			return column
 		})
-		const lastSunday = new Date(2026, 10, 22, 10, 0).toISOString()
+		// aired last Sunday at 10:00
 		const savedShow = {
-			href: "https://www.crunchyroll.com/series/sunday-show",
+			href: "https://www.crunchyroll.com/series/GT1/sunday-show",
 			name: "Sunday Show",
-			time: lastSunday,
+			time: new Date(2026, 10, 22, 10, 0).toISOString(),
+			banner: "banner.png",
 		}
-		const sundayAfterAirtime = new Date(2026, 10, 29, 12, 0)
-		const nextMonday = new Date(2026, 10, 30, 12, 0)
+		const listed = new Set(["Sunday Show"])
+		const sunday = (hours: number, minutes: number) => new Date(2026, 10, 29, hours, minutes)
 
-		const retained = mergeCalendarItems([savedShow], [], new Set(), columns, "en", sundayAfterAirtime)
-		expect(retained).toEqual([savedShow])
-		expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", sundayAfterAirtime)).toBe(false)
-		expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", nextMonday)).toBe(true)
+		it("keeps and displays a late show for one hour", () => {
+			for (const now of [sunday(10, 0), sunday(10, 59)]) {
+				expect(mergeCalendarItems([savedShow], [], new Set(), columns, "en", now)).toEqual([savedShow])
+				expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", now)).toBe(true)
+			}
+		})
+
+		it("removes the show once the hour is over and no episode is listed", () => {
+			const now = sunday(11, 0)
+			expect(mergeCalendarItems([savedShow], [], new Set(), columns, "en", now)).toEqual([])
+			expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", now)).toBe(false)
+		})
+
+		it("keeps the show for next week if its episode is listed", () => {
+			const now = sunday(12, 0)
+			expect(mergeCalendarItems([savedShow], [], listed, columns, "en", now)).toEqual([savedShow])
+			expect(shouldDisplaySavedCalendarItem(savedShow, listed, columns, "en", now)).toBe(false)
+			expect(shouldDisplaySavedCalendarItem(savedShow, new Set(), columns, "en", new Date(2026, 10, 30, 12, 0))).toBe(
+				true,
+			)
+		})
+
+		it("saves an aired episode from the page, once and with its banner, even if it aired late", () => {
+			const live = { href: savedShow.href, name: savedShow.name, time: sunday(10, 45).toISOString() }
+			const now = sunday(12, 0)
+			expect(mergeCalendarItems([], [live], listed, columns, "en", now)).toEqual([live])
+			expect(mergeCalendarItems([savedShow], [live], listed, columns, "en", now)).toEqual([
+				{ ...live, banner: "banner.png" },
+			])
+		})
+
+		it("applies the hour across midnight", () => {
+			const lateShow = { ...savedShow, time: new Date(2026, 10, 24, 23, 30).toISOString() }
+			const merge = (now: Date) => mergeCalendarItems([lateShow], [], new Set(), columns, "en", now)
+			expect(merge(new Date(2026, 10, 25, 0, 15))).toEqual([lateShow])
+			expect(merge(new Date(2026, 10, 25, 0, 30))).toEqual([])
+		})
 	})
 
 	it("matches already shown releases by show title, regardless of URL or airtime", () => {
