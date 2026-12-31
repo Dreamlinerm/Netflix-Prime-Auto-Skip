@@ -53,11 +53,37 @@ To build a signed APK locally, put the same values in `android-app/keystore.prop
 
 ## Limits
 
-- The sites get the desktop Chrome user agent for Windows. With Linux instead, Prime Video plays at most 480p. Video quality can be lower than in the official apps, because the WebView only offers Widevine L3 (see [DRM](#drm)).
+- The sites get the desktop Chrome user agent for Windows. With Linux instead, Prime Video plays at most 480p. Video quality can be lower than in the official apps, because the WebView only offers Widevine L3 (see [Video quality](#video-quality) and [DRM](#drm)).
 - Netflix is not supported. Its player uses Widevine for its own key exchange, and Netflix's servers reject Android's Widevine for the web player (error M7111-1957-205064, "Invalid device state for renewal"). Tested with the Windows user agent and with a consistent Linux identity (user agent, client hints and `navigator.platform`).
 - Paramount+ is not supported. Its sign-in page answers 403 to the desktop user agent, and also for a signed-in account its license server answers 403 ("The clients' platform status (noVerification) is restricted") and the player shows error 3304. The emulator and a Chromecast with Google TV get the same answer. With the WebView's own user agent, the site opens the Play Store instead of the player.
 - Some sites redirect to `http://` (Disney+). The app loads those over `https://` and never loads unencrypted pages.
 - Accounts often only work on the site of their country: Prime Video (primevideo.com or amazon.com, .de, .co.uk, .co.jp) and Disney+ (disneyplus.com or hotstar.com). The app asks for the site the first time a service opens, and it can be changed in the service's settings.
+
+### Video quality
+
+The highest quality each service played, measured in December 2026 with the playback diagnostics on the `Television_1080p` emulator (Android 14, WebView 158). Other titles, accounts and devices can get less.
+
+| Service     | Highest quality | Video size | Title                   |
+| ----------- | --------------- | ---------- | ----------------------- |
+| Prime Video | **1080p**       | 1920x960   | Reacher S2 E1           |
+| Crunchyroll | **1080p**       | 1920x1080  | Shangri-La Frontier E1  |
+| HBO Max     | **720p**        | 1280x534   | Dune                    |
+| Disney+     | **480p**        | 854x480    | Top Gun: Maverick       |
+
+What the sites saw of the browser in this test. The app only replaces the user agent, the rest comes from the WebView:
+
+| Property                        | Value                                                                                                                  |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `navigator.userAgent`           | `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.92 Safari/537.36` |
+| `navigator.platform`            | `Linux i686` (from the emulator's processor, other devices differ)                                                     |
+| `navigator.vendor`              | `Google Inc.`                                                                                                          |
+| `navigator.userAgentData`       | Chromium 158, Not.A/Brand 24, Android WebView 158; platform `Android`; `mobile: true`                                 |
+| `navigator.maxTouchPoints`      | `5`                                                                                                                    |
+| `navigator.hardwareConcurrency` | `4`                                                                                                                    |
+| `navigator.deviceMemory`        | `2`                                                                                                                    |
+| `screen`                        | 960x540 at a `devicePixelRatio` of 2                                                                                   |
+| Codecs                          | H.264, HEVC, VP9, AV1                                                                                                  |
+| Widevine robustness             | `SW_SECURE_CRYPTO`                                                                                                     |
 
 ### DRM
 
