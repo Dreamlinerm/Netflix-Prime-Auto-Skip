@@ -2,6 +2,113 @@
 
 An Android TV app that opens the streaming sites in a WebView and runs the extension's own content scripts (`src/content-script`) on them, so ad skipping and the other features work like in the browser.
 
+For users: [Install](#install) | [Updating](#updating) | [Troubleshooting](#troubleshooting) | [Using the remote](#using-the-remote)
+
+For developers: [How it works](#how-it-works) | [Build and run](#build-and-run) | [Releasing](#releasing) | [Limits](#limits)
+
+## Install
+
+> [!WARNING]
+> The app is in beta. Expect bugs, and please report them in the [issues](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues).
+
+[**⬇ Download the latest APK**](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/releases/latest) (`StreamingEnhanced-<version>.apk`, under "Assets")
+
+> [!IMPORTANT]
+> Only download the app from this repository's releases. It is not in any app store, and copies on other sites may contain malware.
+
+### Device support
+
+- **Supported:** TVs, sticks and boxes with Android TV or Google TV, version 8.0 or newer.
+- **Not supported:** TVs without Android, such as Samsung (Tizen), LG (webOS) and Apple TV. You can connect an Android TV stick or box to them.
+
+### Ways to install
+
+You only need to do this once, since the app [updates itself](#updating). Choose one of these ways:
+
+#### Allow unknown apps
+
+Android blocks apps from outside the Play Store until you allow the app you install with (Downloader or the file manager). The names of the menus differ between devices:
+
+1. Go to _Settings > Apps > Security & restrictions > Unknown sources_ and turn on the app you install with.
+2. If that setting is missing or grayed out, such as on the Chromecast with Google TV, turn on the developer options first: go to _Settings > System > About_ and press OK on _Android TV OS build_ until a message says that you are a developer.
+
+<details open>
+  <summary><b>Downloader app (no other device needed)</b></summary>
+
+1. Install [Downloader by AFTVnews](https://play.google.com/store/apps/details?id=com.esaba.downloader) from the Play Store on your TV.
+2. Open it and enter this address:
+
+   ```text
+   github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/releases/latest
+   ```
+
+3. On the page that opens, select `StreamingEnhanced-<version>.apk` under "Assets". If Downloader cannot open web pages on your TV, enter the full link of the APK instead.
+4. Select "Install". If Android blocks it, [allow Downloader to install unknown apps](#allow-unknown-apps) and try again.
+
+Tip: with the Google TV app on your phone as the remote, you can use the phone's keyboard to enter the address.
+
+</details>
+
+<details>
+  <summary><b>Send the APK from your phone or computer</b></summary>
+
+1. Install [Send Files to TV](https://sendfilestotv.app/) on your TV and on your phone or computer. Both must be in the same network.
+2. Download the APK on your phone or computer and send it to the TV.
+3. Open the received file on the TV. If nothing happens, open it with a file manager such as [X-plore](https://play.google.com/store/apps/details?id=com.lonelycatgames.Xplore).
+4. If Android blocks it, [allow the app you opened the file with to install unknown apps](#allow-unknown-apps) and try again.
+
+</details>
+
+<details>
+  <summary><b>USB stick</b></summary>
+
+1. Download the APK on your computer, copy it to a USB stick and plug the stick into your TV.
+2. Open the APK on the TV with a file manager such as [X-plore](https://play.google.com/store/apps/details?id=com.lonelycatgames.Xplore).
+3. If Android blocks it, [allow the file manager to install unknown apps](#allow-unknown-apps) and try again.
+
+</details>
+
+<details>
+  <summary><b>ADB (advanced)</b></summary>
+
+1. Install [adb](https://developer.android.com/tools/adb) on your computer and download the APK.
+2. On the TV, [turn on the developer options](#allow-unknown-apps), and in them USB or network debugging.
+3. Connect and install, and confirm the connection on the TV when it asks:
+
+   ```sh
+   adb connect <tv-ip>
+   adb install StreamingEnhanced-<version>.apk
+   ```
+
+   If your TV only offers "Wireless debugging", pair first with `adb pair <tv-ip>:<port>` and the code it shows, then connect to the address and port on that screen.
+
+</details>
+
+### Updating
+
+The app looks for updates by itself and shows an "Update to …" button on its home screen. Select it to install the update. The first time, Android asks you to allow Streaming Enhanced to install apps. The TV returns to its home screen after an update, so open the app again. Your settings are kept.
+
+### Troubleshooting
+
+- **The installation fails:** free up some storage on the TV and download the APK again, as the download may be incomplete.
+- **"App not installed" when updating by hand:** the installed app may come from another source, such as a build of your own. Uninstall it first. This deletes its settings.
+- **The video quality is low or no video is showing:** the app cannot use the TV's hardware DRM, so the quality can be lower than in the official apps. See the [measured quality of each service](#video-quality). At the bottom of General settings there is a debug screen open that on the video and make a screenshot.
+- **Something else:** search the [issues](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues) or ask on [Discord](https://discord.gg/5fBYathA7d).
+
+### Using the remote
+
+| Button                 | What it does                                                         |
+| ---------------------- | -------------------------------------------------------------------- |
+| Arrow keys             | Move between buttons and titles                                      |
+| OK                     | Open the highlighted button or title                                 |
+| Hold OK                | Switch between the arrow key navigation and a mouse cursor           |
+| Left / Right (player)  | Seek                                                                 |
+| OK (player)            | Play or pause                                                        |
+| Up / Down (player)     | Show the controls                                                    |
+| Back                   | Close the player or go back                                          |
+| Hold Back              | Return to the app's home screen, where the settings are              |
+| Menu                   | Open the settings of the current service                             |
+
 ## How it works
 
 - `npm run build:android` (`scripts/buildAndroid.ts`) bundles each content script into `app/src/main/assets/extension/<service>.js`. `webextension-polyfill` and `webext-bridge` are replaced by shims in `src/android/` that talk to the app. It also writes `settings.json` with the default settings and their labels from `src/locales`. A few defaults differ from the browser extension (`src/android/android-defaults.ts`): features made for a mouse, a keyboard or a browser window are off, such as the button that hides a title on its card, the speed slider and the fullscreen options.

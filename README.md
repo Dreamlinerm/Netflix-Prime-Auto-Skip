@@ -54,28 +54,12 @@ The DRM for each streaming service will be installed automatically when a video 
 > [!WARNING]
 > The Android TV app is in beta. Expect bugs, and please report them in the [issues](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues).
 
-The app opens the streaming websites with the extension's features built in, and you control them with the remote. It needs Android TV or Google TV 8.0 or newer. It supports Prime Video, Disney+, Crunchyroll and HBO Max, but not Netflix and Paramount+, whose servers refuse to play videos in the app.
+The app opens the streaming websites with the extension's features built in. It needs Android TV or Google TV 8.0 or newer. It currently does not support Netflix or Paramount.
 
-1. Download `StreamingEnhanced-<version>.apk` from the newest Android release on the [releases page](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/releases?q=android-v&expanded=true) (tagged `android-v…`).
-2. Get the APK onto your TV, for example:
-   - With the [Downloader](https://play.google.com/store/apps/details?id=com.esaba.downloader) app from the Play Store: enter the APK's download link and install it.
-   - From a computer with [adb](https://developer.android.com/tools/adb) (turn on developer options and USB or network debugging on the TV): `adb connect <tv-ip>`, then `adb install StreamingEnhanced-<version>.apk`.
-3. When Android asks, allow the app you install with (Downloader, or the file manager) to install unknown apps.
+- [**Download the latest APK**](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/releases/latest)
+- [**How to install and use it**](android-app/README.md#install)
 
-<details>
-  <summary>Using the remote:</summary>
-
-
-- The arrow keys move between buttons and titles, and OK opens them.
-- Hold OK to switch between the arrow key navigation and a mouse cursor.
-- In the player, Left and Right seek, OK pauses, and Up or Down show the controls.
-- Hold Back to return to the app's home screen, where the settings are.
-
-Video quality depends on your TV's DRM support in its web view and can be lower than in the official apps.
-
-</details>
-
-### Supported Streaming Services
+## Supported Streaming Services
 
 <p align="center">
   <img src="docs/Logos/netflix.svg" width="14.5%" align="middle" alt="Netflix">&ensp;
