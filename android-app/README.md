@@ -2,35 +2,39 @@
 
 An Android TV app that opens the streaming sites in a WebView and runs the extension's own content scripts (`src/content-script`) on them, so ad skipping and the other features work like in the browser.
 
-For users: [Install](#install) | [Updating](#updating) | [Troubleshooting](#troubleshooting) | [Using the remote](#using-the-remote)
-
-For developers: [How it works](#how-it-works) | [Build and run](#build-and-run) | [Releasing](#releasing) | [Limits](#limits)
-
-## Install
-
 > [!WARNING]
 > The app is in beta. Expect bugs, and please report them in the [issues](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/issues).
-
-[**⬇ Download the latest APK**](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/releases/latest) (`StreamingEnhanced-<version>.apk`, under "Assets")
-
-> [!IMPORTANT]
-> Only download the app from this repository's releases. It is not in any app store, and copies on other sites may contain malware.
 
 ### Device support
 
 - **Supported:** TVs, sticks and boxes with Android TV or Google TV, version 8.0 or newer.
 - **Not supported:** TVs without Android, such as Samsung (Tizen), LG (webOS) and Apple TV. You can connect an Android TV stick or box to them.
 
-### Ways to install
+## Supported Streaming Services
+<p align="center">
+  <img src="../docs/Logos/prime-video.svg" width="18%" align="middle" alt="Prime Video">&ensp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../docs/Logos/disney.svg">
+    <img src="../docs/Logos/disney-dark.svg" width="18%" align="middle" alt="Disney+">
+  </picture>&ensp;
+  <img src="../docs/Logos/crunchyroll.svg" width="18%" align="middle" alt="Crunchyroll">&ensp;
+  <img src="../docs/Logos/max.svg" width="18%" align="middle" alt="HBO Max">&ensp;
+</p>
 
-You only need to do this once, since the app [updates itself](#updating). Choose one of these ways:
+## Install
+> [!IMPORTANT]
+> Only download the app from this repository's releases. It is not in any app store, and copies on other sites may contain malware.
 
-#### Allow unknown apps
+[**⬇ Download the latest APK**](https://github.com/Dreamlinerm/Netflix-Prime-Auto-Skip/releases/latest) (`StreamingEnhanced-<version>.apk`, under "Assets")
+
+### 1. Allow unknown apps
 
 Android blocks apps from outside the Play Store until you allow the app you install with (Downloader or the file manager). The names of the menus differ between devices:
 
 1. Go to _Settings > Apps > Security & restrictions > Unknown sources_ and turn on the app you install with.
 2. If that setting is missing or grayed out, such as on the Chromecast with Google TV, turn on the developer options first: go to _Settings > System > About_ and press OK on _Android TV OS build_ until a message says that you are a developer.
+
+### 2. Ways to download and install
 
 <details open>
   <summary><b>Downloader app (no other device needed)</b></summary>
